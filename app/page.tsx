@@ -8,7 +8,7 @@ export default function HomePage() {
   return (
     <div className="mx-auto max-w-6xl space-y-16 px-4 py-10">
       {/* Hero: static, shown immediately */}
-      <section aria-labelledby="hero-heading" className="grid gap-8 lg:grid-cols-5">
+      <section aria-labelledby="hero-heading" className="cricket-hero grid gap-8 rounded-3xl p-6 lg:grid-cols-5">
         <div className="flex flex-col justify-center lg:col-span-2">
           <p className="text-sm font-semibold uppercase tracking-widest text-orange-500">
             The smarter side of cricket
@@ -40,6 +40,7 @@ export default function HomePage() {
         </Suspense>
       </section>
 
+      <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{[['Tournament manager','/tournaments','Fixtures, scores and points tables'],['Cricket calculators','/tools','NRR, run rates and more'],['Daily challenge','/games/daily','Ten questions'],['Guess the cricketer','/games/guess','Progressive clues'],['Auction simulator','/games/auction','Build a squad'],['On this day','/history','Cricket history']].map(([name,href,desc])=><Link key={href} href={href} className="rounded-xl border border-navy-700 bg-navy-900 p-5 hover:border-orange-500"><h2 className="text-xl font-bold text-blue-400">{name}</h2><p className="text-ink-400">{desc}</p></Link>)}</section>
       {/* Latest articles: streamed from the database */}
       <Suspense
         fallback={
