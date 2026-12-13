@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import ArticleCard from '@/components/articles/article-card'
 import ArticleFilters from '@/components/articles/article-filters'
 import ArticlePagination from '@/components/articles/article-pagination'
@@ -33,9 +34,9 @@ export default async function ArticleArchive({ searchParams }: Props) {
       {articles.length === 0 ? (
         <div className="mt-6 rounded-xl border border-navy-700 bg-navy-900 p-10 text-center text-ink-400">
           No articles match these filters. Try a different search, or{' '}
-          <a href="/articles" className="text-blue-400 hover:text-blue-300">
+          <Link href="/articles" className="text-blue-400 hover:text-blue-300">
             reset the filters
-          </a>
+          </Link>
           .
         </div>
       ) : (

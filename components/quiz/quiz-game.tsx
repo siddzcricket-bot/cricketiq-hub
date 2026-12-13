@@ -77,10 +77,13 @@ export default function QuizGame({ questions }: { questions: PlayQuestion[] }) {
   )
 
   // Time ran out: count it as an incorrect answer.
+  // Scheduled rather than called directly, so the state updates happen outside the effect body.
   useEffect(() => {
-    if (waiting && secondsLeft === 0) {
+    if (!waiting || secondsLeft !== 0) return
+    const timeout = setTimeout(() => {
       void handleAnswer(null)
-    }
+    }, 0)
+    return () => clearTimeout(timeout)
   }, [waiting, secondsLeft, handleAnswer])
 
   async function save() {

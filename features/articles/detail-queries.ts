@@ -1,7 +1,7 @@
 import { cache } from 'react'
 import { createPublicClient } from '@/lib/supabase/public'
 import type { Article } from '@/types/article'
-import type { ArticleDetail } from '@/types/article-detail'
+import type { ArticleDetail } from '@/types/article-details'
 import { ARTICLE_COLUMNS, toArticle, type ArticleRow } from '@/features/articles/queries'
 
 type DetailRow = ArticleRow & {
