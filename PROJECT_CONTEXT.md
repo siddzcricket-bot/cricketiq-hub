@@ -70,3 +70,9 @@ Demo rows have `is_demo = true` so they can be removed before launch.
 - Pending: bulk import, full edit/delete workflows, image storage, article tag assignment, analytics, pagination, access enforcement for inactive regular users, full build and browser/security testing. Do not mark Phase 7 complete.
 
 - Bulk quiz CSV import added at /admin/quiz/import: template, preview, validation, draft default, batches of 50, row results; uses migration 0010 RPC. Native XLSX and runtime testing pending. Maximum 5000 rows / 5 MB. Existing duplicates checked during import.
+
+## Cricket tools and games expansion
+- Added /tools, /tournaments, /games/daily, /games/guess, /games/auction, /history; navigation and homepage cards, import visual refresh.
+- Tournament MVP: local storage, round robin fixtures, manual date/venue, innings totals, points and aggregate NRR, JSON export. Not cloud shared; no player scorecards, ball-by-ball, DLS-adjusted NRR, automatic time scheduling or restore from export yet.
+- Games use small curated static banks and local daily progress; auction is fictional rule-based demo. History has six curated events. No AI or paid API.
+- Full CMS, XLSX, expanded datasets, public tournament sharing and tests remain pending. Do not mark complete.
