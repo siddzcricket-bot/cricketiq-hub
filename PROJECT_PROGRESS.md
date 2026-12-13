@@ -2,20 +2,28 @@
 
 ## Completed
 - [x] Phase 0: Architecture and planning
-- [x] Phase 1: Tools installed (Node 26, npm 11, Git 2.56), Next.js project created, Git repo on `main`
+- [x] Phase 1: Tools installed (Node 26, npm 11, Git 2.56), Next.js 16.5.1 project, Git on `main`
 - [x] Phase 2.1: Theme tokens, navbar, footer
 - [x] Phase 2.2: Homepage with sample articles (placeholder data in code)
+- [x] Phase 3.1: Supabase project (cloud, region Mumbai), `.env.local`, `.env.example`
+- [x] Phase 3.2: Database schema and RLS (`0001_core_schema.sql`, `0002_quiz_schema.sql`), 12 tables
+- [x] Phase 3.3: Sign up, sign in, sign out (Supabase Auth, server actions, `proxy.ts`)
+- [x] Phase 3.4: Admin role set on owner account; sign-in verified
+- [x] GitHub: private repo `siddzcricket-bot/cricketiq-hub` connected and pushed
 
 ## Known notes
-- Article, quiz and DLS links currently show 404. Expected until Phases 4–6.
-- Next.js 16: `new Date()` cannot be used in server-rendered components. Use fixed values or move dynamic values to client components.
-- Footer copyright year is fixed to 2026 for now.
+- Article, quiz and DLS links show 404 until Phases 4–6.
+- Next.js 16: `cookies()` must be inside `<Suspense>`. Use `proxy.ts`, not `middleware.ts`.
+- Next.js 16: `new Date()` cannot run during server rendering. Use fixed values or client components.
+- Footer year is fixed to 2026.
+- Supabase "Confirm email" is OFF for development. Turn it back on before public launch (Phase 9).
+
+## In progress
+- [ ] Phase 4: Article module (database-driven)
 
 ## Next
-- [ ] Phase 3: Supabase project, environment variables, tables, RLS, auth
-- [ ] Phase 4: Article module (database-driven)
 - [ ] Phase 5: Quiz Arena
 - [ ] Phase 6: DLS calculator
 - [ ] Phase 7: Admin dashboard
 - [ ] Phase 8: Sample content, SEO, tests, polish
-- [ ] Phase 9: GitHub, Vercel deployment (after everything works locally)
+- [ ] Phase 9: Vercel deployment and launch checks

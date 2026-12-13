@@ -25,3 +25,17 @@ lib/ (supabase, auth, validation), types/, tests/, docs/, supabase/migrations/
 
 ## Pending
 - Phase 2 onward (see PROJECT_PROGRESS.md)
+
+## Auth and security (Phase 3)
+- Keys: `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` in `.env.local` (never commit). Never use the service_role key in the project.
+- Server Supabase client: `lib/supabase/server.ts`. Session refresh: `proxy.ts`.
+- Auth actions: `features/auth/actions.ts` (signUp, signIn, signOut run on the server).
+- Roles: `profiles.role` ('user' or 'admin'). Helper `public.is_admin()` is used by all admin RLS policies. Normal users cannot change their own role (trigger `protect_profile_fields_trigger`).
+- New accounts get a profile automatically (trigger `on_auth_user_created`).
+- Quiz answers are stored in `quiz_answer_keys` (not readable by players). Check answers through the `check_answer(question_id, option_id)` function.
+
+## Database tables
+profiles, article_categories, articles, tags, article_tags,
+quiz_categories, quiz_questions, quiz_options, quiz_answer_keys,
+quiz_attempts, quiz_answers, user_achievements.
+Demo rows have `is_demo = true` so they can be removed before launch.
