@@ -1,6 +1,8 @@
 'use server'
 import { requireAdmin } from './auth'
 import { revalidatePath } from 'next/cache'
+
+// Validate a batch and delegate atomic question creation to the database RPC.
 export async function importQuiz(rows: Record<string,string>[], publish:boolean){
  const {supabase}=await requireAdmin()
  if(!Array.isArray(rows)||rows.length>100)throw new Error('Maximum 100 rows per batch')
