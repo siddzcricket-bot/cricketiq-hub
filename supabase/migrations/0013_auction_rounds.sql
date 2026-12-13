@@ -1,3 +1,5 @@
+-- Shared room mutation RPC. Lock the room before validating and applying changes.
+-- The version check prevents concurrent clients from overwriting newer state.
 create or replace function public.manage_cricket_room(p_id uuid,p_version bigint,p_action text,p jsonb) returns bigint language plpgsql security definer set search_path=public as $$
 declare r cricket_rooms%rowtype; m cricket_room_members%rowtype; s jsonb; t text; amount bigint; purse bigint; lot jsonb; uid uuid; role_name text; squad_count int; overseas_count int; increment bigint; reserve bigint;
 begin
@@ -7,6 +9,7 @@ begin
  if p_version is null or r.version<>p_version then raise exception 'Room changed; refresh and retry'; end if;
  select * into m from cricket_room_members where room_id=p_id and user_id=auth.uid();
  s=r.state;
+ -- Membership changes are restricted to the room host.
  if p_action='assign' then
   if r.host<>auth.uid() then raise exception 'Host required'; end if;
   uid=(p->>'user_id')::uuid; role_name=p->>'role'; t=p->>'team';
@@ -17,6 +20,7 @@ begin
   if r.host<>auth.uid() then raise exception 'Tournament host required'; end if;
   if p_action<>'save' or jsonb_typeof(p)<>'object' or octet_length(p::text)>1000000 then raise exception 'Invalid tournament'; end if;
   s=p;
+ -- Validate team ownership, purse, minimum bid and official-mode squad limits.
  elsif p_action='bid' then
   if m.role is null or m.role not in ('owner','co-owner') then raise exception 'Team owner required'; end if;
   t=m.team; lot=s->'lot'; amount=(p->>'amount')::bigint; purse=(s->'teams'->t->>'purse')::bigint;
@@ -39,10 +43,12 @@ begin
    s=s||jsonb_build_object('paused',true);
   elsif p_action='resume' then
    s=s||jsonb_build_object('paused',false,'deadline',now()+interval '20 seconds');
+  -- Defer a complete set without marking its players as sold or unsold.
   elsif p_action='skip_set' then
    if s->'lot'<>'null'::jsonb or coalesce((s->>'recallRound')::boolean,false) then raise exception 'Cannot defer set now'; end if;
    if coalesce(p->>'set','')='' then raise exception 'Set required'; end if;
    s=s||jsonb_build_object('skipped',coalesce(s->'skipped','[]'::jsonb)||(select coalesce(jsonb_agg(x order by ord),'[]'::jsonb) from jsonb_array_elements(s->'players') with ordinality a(x,ord) where coalesce(nullif(x->>'set',''),'General')=p->>'set'),'players',(select coalesce(jsonb_agg(x order by ord),'[]'::jsonb) from jsonb_array_elements(s->'players') with ordinality a(x,ord) where coalesce(nullif(x->>'set',''),'General')<>p->>'set'));
+  -- Recall deferred and unsold players only after the first-round queue is empty.
   elsif p_action='recall' then
    if s->'lot'<>'null'::jsonb or jsonb_array_length(s->'players')>0 or coalesce((s->>'recallRound')::boolean,false) then raise exception 'Recall is available only after the first round'; end if;
    s=s||jsonb_build_object('players',coalesce(s->'skipped','[]'::jsonb)||(s->'unsold'),'unsold','[]'::jsonb,'skipped','[]'::jsonb,'recallRound',true);
@@ -67,6 +73,7 @@ begin
    s=s||'{"lot":null,"bid":0,"leader":null}'::jsonb;
   else raise exception 'Unknown action'; end if;
  end if;
+ -- Persist the mutation and increment the optimistic concurrency version.
  update cricket_rooms set state=s,version=version+1 where id=p_id returning version into p_version;
  return p_version;
 end $$;
