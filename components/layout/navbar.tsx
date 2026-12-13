@@ -1,3 +1,4 @@
+import ThemeToggle from '@/components/layout/theme-toggle'
 import { Suspense } from 'react'
 import Link from 'next/link'
 import { Calculator, Gamepad2, Newspaper } from 'lucide-react'
@@ -17,8 +18,7 @@ export default function Navbar() {
         className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3"
       >
         <Link href="/" className="flex items-center gap-2 text-lg font-bold tracking-tight">
-          <span className="flex h-8 w-8 items-center justify-center rounded-md bg-blue-500 text-sm font-extrabold text-white">
-            CI
+          <span className="flex h-8 w-8 items-center justify-center rounded-full cricket-brand-ball text-white">
           </span>
           <span>
             Cricket<span className="text-orange-500">IQ</span>
@@ -38,6 +38,7 @@ export default function Navbar() {
             </li>
           ))}
 
+          <li><ThemeToggle /></li>
           <li>
             <Suspense
               fallback={
@@ -52,6 +53,7 @@ export default function Navbar() {
           </li>
         </ul>
       </nav>
+      <div className="cricket-stripe" />
     </header>
   )
 }
