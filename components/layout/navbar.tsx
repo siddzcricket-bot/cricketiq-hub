@@ -1,0 +1,42 @@
+import Link from 'next/link'
+import { Calculator, Gamepad2, Newspaper } from 'lucide-react'
+
+const links = [
+  { href: '/articles', label: 'Articles', icon: Newspaper },
+  { href: '/quiz', label: 'Quiz Arena', icon: Gamepad2 },
+  { href: '/dls', label: 'DLS Calculator', icon: Calculator },
+]
+
+export default function Navbar() {
+  return (
+    <header className="sticky top-0 z-50 border-b border-navy-700 bg-navy-900/90 backdrop-blur">
+      <nav
+        aria-label="Main navigation"
+        className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3"
+      >
+        <Link href="/" className="flex items-center gap-2 text-lg font-bold tracking-tight">
+          <span className="flex h-8 w-8 items-center justify-center rounded-md bg-blue-500 text-sm font-extrabold text-white">
+            CI
+          </span>
+          <span>
+            Cricket<span className="text-orange-500">IQ</span>
+          </span>
+        </Link>
+
+        <ul className="flex flex-wrap items-center gap-1 text-sm">
+          {links.map(({ href, label, icon: Icon }) => (
+            <li key={href}>
+              <Link
+                href={href}
+                className="flex items-center gap-1.5 rounded-md px-3 py-2 text-ink-400 transition hover:bg-navy-800 hover:text-white"
+              >
+                <Icon size={16} aria-hidden="true" />
+                {label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </header>
+  )
+}

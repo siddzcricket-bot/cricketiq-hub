@@ -1,26 +1,20 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* CricketIQ design tokens: used as Tailwind classes like bg-navy-900 or text-orange-500 */
+@theme {
+  --color-navy-950: #070b14;
+  --color-navy-900: #0b1220;
+  --color-navy-800: #111a2e;
+  --color-navy-700: #1a2740;
+  --color-blue-500: #3b82f6;
+  --color-blue-400: #60a5fa;
+  --color-orange-500: #f97316;
+  --color-orange-400: #fb923c;
+  --color-ink-100: #e2e8f0;
+  --color-ink-400: #94a3b8;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-navy-950);
+  color: var(--color-ink-100);
 }
