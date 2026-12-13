@@ -1,8 +1,10 @@
+import { connection } from 'next/server'
 import { createServerClient } from '@supabase/ssr'
 import { cookies } from 'next/headers'
 
 // Creates a Supabase client that runs on the server and reads the signed-in user from cookies.
 export async function createClient() {
+  await connection()
   const cookieStore = await cookies()
 
   return createServerClient(
