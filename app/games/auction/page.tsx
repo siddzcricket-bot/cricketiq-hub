@@ -1,3 +1,4 @@
+// Standalone practice auction with fictional player roles; multiplayer uses shared rooms.
 'use client'
 import { useState } from 'react'
 const pool=[['Opening batter',2],['Fast bowler',2],['Wicketkeeper',1],['Spin bowler',1],['All-rounder',2],['Middle-order batter',1],['Death bowler',2],['Finisher',1]] as const
