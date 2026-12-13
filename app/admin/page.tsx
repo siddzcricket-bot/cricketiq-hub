@@ -18,7 +18,7 @@ async function Dashboard() {
     <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
       {results.map((result, i) => <section key={labels[i]} className="rounded-xl border border-navy-700 bg-navy-900 p-5"><h2 className="text-sm text-ink-400">{labels[i]}</h2><p className="mt-2 text-3xl font-bold text-blue-400">{result.error ? 'Unavailable' : result.count ?? 'Unavailable'}</p></section>)}
     </div>
-    <section className="rounded-xl border border-navy-700 bg-navy-900 p-5"><h2 className="text-xl font-bold">Content management</h2><p className="mt-2 text-ink-400">Article editor, quiz question editor and bulk import are planned for the next implementation step.</p></section>
+    <section className="rounded-xl border border-navy-700 bg-navy-900 p-5"><h2 className="text-xl font-bold">Content management</h2><div className="mt-4 grid gap-3 sm:grid-cols-2">{[["Articles","articles"],["Quiz questions","quiz"],["Categories and tags","categories"],["Users","users"]].map(([label,route])=><a key={route} href={"/admin/"+route} className="rounded-lg border border-navy-700 p-4 font-semibold text-blue-400 hover:bg-navy-800">{label} →</a>)}</div></section>
   </div>
 }
 
