@@ -12,7 +12,7 @@
 - [x] GitHub: private repo `siddzcricket-bot/cricketiq-hub` connected and pushed
 
 ## Known notes
-- Article, quiz and DLS links show 404 until Phases 4–6.
+- Article and quiz routes implemented; DLS route implemented on feature branch.
 - Next.js 16: `cookies()` must be inside `<Suspense>`. Use `proxy.ts`, not `middleware.ts`.
 - Next.js 16: `new Date()` cannot run during server rendering. Use fixed values or client components.
 - Footer year is fixed to 2026.
@@ -24,8 +24,9 @@
 - [x] Phase 4.4: Article detail page (Markdown, related articles, share links, SEO metadata, JSON-LD)
 
 ## Next
-- [ ] Phase 5: Quiz Arena
-- [ ] Phase 6: DLS calculator
-- [ ] Phase 7: Admin dashboard
+- [x] Phase 5: Quiz Arena implementation (categories, timed play, answer submission and attempt history; migrations 0005–0009)
+- [x] Phase 6: DLS engine and UI implementation (draft PR #1, feature/dls-calculator)
+- [ ] Phase 6 validation: verify resource table, run nine regression tests, lint, build and browser checks; merge only after review
+- [ ] Phase 7: Admin dashboard (next: protected overview, article management, quiz management, bulk import)
 - [ ] Phase 8: Sample content, SEO, tests, polish
 - [ ] Phase 9: Vercel deployment and launch checks
