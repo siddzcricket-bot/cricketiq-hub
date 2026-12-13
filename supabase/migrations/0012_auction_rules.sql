@@ -21,7 +21,7 @@ begin
   if m.role is null or m.role not in ('owner','co-owner') then raise exception 'Team owner required'; end if;
   t=m.team; lot=s->'lot'; amount=(p->>'amount')::bigint; purse=(s->'teams'->t->>'purse')::bigint;
   increment=case when (s->>'bid')::bigint<100 then 5 when (s->>'bid')::bigint<200 then 10 when (s->>'bid')::bigint<500 then 20 when (s->>'bid')::bigint<1000 then 25 else 50 end;
-  if lot is null or lot='null'::jsonb or purse is null or amount is null or amount>purse or amount<case when s->>'leader' is null then (lot->>'base')::bigint else (s->>'bid')::bigint+increment end or s->>'leader'=t or coalesce((s->>'paused')::boolean,false) then raise exception 'Invalid bid'; end if;
+  if lot is null or lot='null'::jsonb or purse is null or amount is null or amount>purse or amount < (case when s->>'leader' is null then (lot->>'base')::bigint else (s->>'bid')::bigint+increment end) or s->>'leader'=t or coalesce((s->>'paused')::boolean,false) then raise exception 'Invalid bid'; end if;
   if s->>'mode'='ipl2027' then
    select count(*),count(*) filter(where coalesce((x->>'overseas')::boolean,false)) into squad_count,overseas_count from jsonb_array_elements(coalesce(s->'teams'->t->'retained','[]'::jsonb)||(select coalesce(jsonb_agg(x),'[]'::jsonb) from jsonb_array_elements(s->'sold') x where x->>'team'=t)) x;
    reserve=greatest(0,18-squad_count-1)*30;
