@@ -4,9 +4,13 @@ import { calculate, type Break } from '@/features/dls/engine'
 
 const fieldClass='w-full rounded-md border border-navy-700 bg-navy-800 px-3 py-2 text-white'
 const panel='space-y-4 rounded-xl border border-navy-700 bg-navy-900 p-5'
+
+// Reusable labelled input for calculator values.
 function Field({label,value,onChange}:{label:string;value:string;onChange:(s:string)=>void}){
  return <label className="block space-y-1 text-sm"><span>{label}</span><input className={fieldClass} inputMode="decimal" value={value} onChange={e=>onChange(e.target.value)} /></label>
 }
+
+// Edit the ordered list of innings interruptions.
 function Interruptions({items,change}:{items:Break[];change:(b:Break[])=>void}){
  return <div className="space-y-3"><h3 className="font-semibold">Rain interruptions</h3>
  {items.map((item,i)=><div key={i} className="space-y-2 rounded-lg border border-navy-700 p-3">
@@ -14,6 +18,8 @@ function Interruptions({items,change}:{items:Break[];change:(b:Break[])=>void}){
  <div className="grid gap-3 sm:grid-cols-3">{(['at','wickets','revised'] as const).map((k,j)=><Field key={k} label={['Overs bowled','Wickets lost','New total overs'][j]} value={item[k]} onChange={v=>change(items.map((b,n)=>n===i?{...b,[k]:v}:b))}/>)}</div></div>)}
  <button type="button" className="rounded-md border border-navy-700 px-3 py-2 text-blue-400" onClick={()=>change([...items,{at:'0',wickets:'0',revised:''}])}>+ Add interruption</button></div>
 }
+
+// Collect match inputs and display the educational DLS estimate.
 export default function DlsCalculator(){
  const [format,setFormat]=useState('T20')
  const [input,setInput]=useState({score:'180',start1:'20',start2:'20',chase:'80',played:'10',wickets:'2',g50:'245',minimum:'5'})
