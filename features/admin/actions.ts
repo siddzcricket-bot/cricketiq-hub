@@ -3,6 +3,8 @@ import { requireAdmin } from './auth'
 import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
 const val=(f:FormData,k:string)=>String(f.get(k)??'').trim()
+
+// Require administrator access before creating or updating article content.
 export async function saveArticle(f:FormData){
  const {supabase,user}=await requireAdmin()
  const id=val(f,'id'), title=val(f,'title'), slug=val(f,'slug'), status=val(f,'status')
@@ -12,6 +14,8 @@ export async function saveArticle(f:FormData){
  if(result.error) throw new Error(result.error.message)
  revalidatePath('/');revalidatePath('/articles');revalidatePath('/admin');redirect('/admin/articles')
 }
+
+// Maintain article taxonomy through the protected admin workflow.
 export async function saveCategory(f:FormData){
  const {supabase}=await requireAdmin()
  const kind=val(f,'kind'),name=val(f,'name'),slug=val(f,'slug'),id=val(f,'id')
@@ -22,6 +26,8 @@ export async function saveCategory(f:FormData){
  if(result.error)throw new Error(result.error.message)
  revalidatePath('/admin/categories')
 }
+
+// Change profile availability; this does not revoke existing authentication sessions.
 export async function setAccount(f:FormData){
  const {supabase,user}=await requireAdmin()
  const id=val(f,'id')
