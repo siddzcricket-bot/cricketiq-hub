@@ -30,3 +30,7 @@
 - [ ] Phase 7: Admin dashboard (next: protected overview, article management, quiz management, bulk import)
 - [ ] Phase 8: Sample content, SEO, tests, polish
 - [ ] Phase 9: Vercel deployment and launch checks
+
+## Phase 7.1 implementation
+- Protected /admin overview implemented: features/admin/auth.ts checks authenticated user and is_admin RPC; app/admin/page.tsx shows database counts; auth-button.tsx exposes Admin link only to active admins.
+- No schema changes. Local build, role/access testing and count verification pending. Article/quiz CRUD, image upload and bulk import not implemented yet.
