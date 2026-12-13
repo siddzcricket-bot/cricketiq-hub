@@ -4,7 +4,7 @@ import type { Article } from '@/types/article'
 import { PAGE_SIZE, type ArchiveFilters } from '@/features/articles/filters'
 
 // Shape of a row as Supabase returns it (snake_case, with the category joined in).
-type ArticleRow = {
+export type ArticleRow = {
   id: number
   title: string
   slug: string
@@ -15,10 +15,10 @@ type ArticleRow = {
   article_categories: { name: string } | null
 }
 
-const ARTICLE_COLUMNS =
+export const ARTICLE_COLUMNS =
   'id, title, slug, summary, body_markdown, format, published_at, article_categories(name)'
 
-function toArticle(row: ArticleRow): Article {
+export function toArticle(row: ArticleRow): Article {
   const words = row.body_markdown.trim().split(/\s+/).filter(Boolean).length
 
   return {

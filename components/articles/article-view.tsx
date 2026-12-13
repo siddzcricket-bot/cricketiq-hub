@@ -1,0 +1,72 @@
+import Link from 'next/link'
+import { notFound } from 'next/navigation'
+import ArticleBody from '@/components/articles/article-body'
+import ArticleCard from '@/components/articles/article-card'
+import ShareLinks from '@/components/articles/share-links'
+import { getArticleBySlug, getRelatedArticles } from '@/features/articles/detail-queries'
+import { formatDate } from '@/lib/format-date'
+import { SITE_URL } from '@/lib/site'
+
+export default async function ArticleView({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params
+  const article = await getArticleBySlug(slug)
+
+  if (!article) notFound()
+
+  const related = await getRelatedArticles(article.categoryId, article.id)
+
+  // Structured data so search engines understand the page.
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: article.title,
+    description: article.summary,
+    datePublished: article.publishedAt,
+    author: { '@type': 'Organization', name: 'CricketIQ Editorial' },
+    mainEntityOfPage: `${SITE_URL}/articles/${article.slug}`,
+  }
+
+  return (
+    <article className="mx-auto max-w-3xl px-4 py-10">
+      <Link href="/articles" className="text-sm text-blue-400 hover:text-blue-300">
+        ← All articles
+      </Link>
+
+      <p className="mt-6 text-xs font-semibold uppercase tracking-wider text-blue-400">
+        {article.category}
+      </p>
+      <h1 className="mt-2 text-3xl font-extrabold leading-tight sm:text-4xl">{article.title}</h1>
+      <p className="mt-3 text-lg text-ink-400">{article.summary}</p>
+      <p className="mt-4 text-sm text-ink-400">
+        {article.author} · {formatDate(article.publishedAt)} · {article.readMinutes} min read
+      </p>
+
+      <hr className="my-8 border-navy-700" />
+
+      <ArticleBody markdown={article.body} />
+
+      <hr className="my-8 border-navy-700" />
+      <ShareLinks title={article.title} slug={article.slug} />
+
+      {related.length > 0 && (
+        <section aria-labelledby="related-heading" className="mt-14">
+          <h2 id="related-heading" className="mb-5 text-2xl font-bold">
+            Related articles
+          </h2>
+          <div className="grid gap-5 sm:grid-cols-2">
+            {related.map((item) => (
+              <ArticleCard key={item.id} article={item} />
+            ))}
+          </div>
+        </section>
+      )}
+
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c'),
+        }}
+      />
+    </article>
+  )
+}
