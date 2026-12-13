@@ -1,3 +1,4 @@
+// CSV import workflow: parse, validate, preview and submit question batches.
 'use client'
 import { useState } from 'react'
 import { importQuiz } from '@/features/admin/import-quiz'
