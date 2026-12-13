@@ -1,0 +1,5 @@
+name,country,role,base_lakh,set
+Example Batter,India,BATTER,30,BA1
+Example Bowler,Australia,BOWLER,50,BO1
+Example Keeper,India,WICKETKEEPER,30,WK1
+Example Allrounder,England,ALL-ROUNDER,75,AL1
