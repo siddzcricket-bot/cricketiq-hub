@@ -1,3 +1,4 @@
+// Guess the Cricketer: static player clues and local game state.
 'use client'
 import { useState } from 'react'
 const players=[{name:'Sachin Tendulkar',hints:['Played international cricket for India','Scored 100 international centuries','Known as the Little Master']},{name:'MS Dhoni',hints:['Wicketkeeper and captain','Led India to the 2011 ODI World Cup title','Known for the helicopter shot']},{name:'AB de Villiers',hints:['Played for South Africa','Scored an ODI century off 31 balls','Known as Mr 360']},{name:'Shane Warne',hints:['Australian leg spinner','Took 708 Test wickets','Bowled the Ball of the Century in 1993']}]
