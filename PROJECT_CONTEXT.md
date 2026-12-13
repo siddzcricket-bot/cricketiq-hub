@@ -21,10 +21,11 @@ app/ (routes), components/ (UI), features/ (articles, quiz, dls, admin logic),
 lib/ (supabase, auth, validation), types/, tests/, docs/, supabase/migrations/
 
 ## Completed features
-- Default Next.js page only (branding not yet applied)
+- Branded homepage, articles archive/detail, authentication and Quiz Arena implemented.
+- DLS calculator implemented on feature/dls-calculator (draft PR #1); validation pending.
 
 ## Pending
-- Phase 2 onward (see PROJECT_PROGRESS.md)
+- Phase 7 admin dashboard; Phase 6 verification; launch checks.
 
 ## Auth and security (Phase 3)
 - Keys: `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` in `.env.local` (never commit). Never use the service_role key in the project.
@@ -46,3 +47,12 @@ Demo rows have `is_demo = true` so they can be removed before launch.
 - Queries: `features/articles/queries.ts`, `detail-queries.ts`. Filters and URL logic: `features/articles/filters.ts`.
 - Public reads use `lib/supabase/public.ts` (no cookies). Pages that read the database must wrap the data part in <Suspense>.
 - Still to do: sitemap, robots.txt, article images (Phase 7 uploads), public author names.
+
+## DLS (Phase 6)
+- Route app/dls/page.tsx; UI components/dls/dls-calculator.tsx; pure engine features/dls/engine.ts.
+- Historical Standard Edition estimate, ball interpolation, configurable G50 245, multiple interruptions, target/par/run rate. No database or dependencies added.
+- Nine regression tests in tests/dls-engine.test.ts; run node --test tests/dls-engine.test.ts. TypeScript explicit extension imports enabled.
+- Resource table verification, lint, build and browser tests pending. Do not claim official DLS accuracy. Draft PR #1 remains unmerged.
+
+## Admin (Phase 7)
+- Start with protected /admin overview, then article management, quiz management and validated bulk import. Use authenticated server client and existing RLS; never expose answer keys to ordinary users.
