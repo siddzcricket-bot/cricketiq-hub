@@ -68,3 +68,5 @@ Demo rows have `is_demo = true` so they can be removed before launch.
 - Admin routes: /admin/articles (create/edit/publish), /admin/quiz (create/publish), /admin/categories (create categories/tags), /admin/users (profile status only). All use requireAdmin.
 - Apply migration 0010_admin_quiz.sql before creating questions; atomic invoker RPC checks admin and inserts options and answer key together.
 - Pending: bulk import, full edit/delete workflows, image storage, article tag assignment, analytics, pagination, access enforcement for inactive regular users, full build and browser/security testing. Do not mark Phase 7 complete.
+
+- Bulk quiz CSV import added at /admin/quiz/import: template, preview, validation, draft default, batches of 50, row results; uses migration 0010 RPC. Native XLSX and runtime testing pending. Maximum 5000 rows / 5 MB. Existing duplicates checked during import.
