@@ -1,3 +1,4 @@
+// Protected taxonomy management view.
 import { Suspense } from 'react'
 import { requireAdmin } from '@/features/admin/auth'
 import { saveCategory } from '@/features/admin/actions'
