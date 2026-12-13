@@ -1,3 +1,4 @@
+// Protected question creation and publication management view.
 import { Suspense } from 'react'
 import { requireAdmin } from '@/features/admin/auth'
 import { addQuestion,toggleQuestion } from '@/features/admin/quiz-actions'
