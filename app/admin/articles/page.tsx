@@ -1,3 +1,4 @@
+// Protected article management and editing view.
 import { Suspense } from 'react'
 import { requireAdmin } from '@/features/admin/auth'
 import { saveArticle } from '@/features/admin/actions'
