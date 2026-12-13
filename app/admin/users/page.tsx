@@ -1,3 +1,4 @@
+// Protected account availability management view.
 import { Suspense } from 'react'
 import { requireAdmin } from '@/features/admin/auth'
 import { setAccount } from '@/features/admin/actions'
