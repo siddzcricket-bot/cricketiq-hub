@@ -1,7 +1,8 @@
-// Approximate resource percentages, indexed by overs left (rows) and wickets lost (columns).
-// These values are NOT taken from, and have NOT been verified against, the official ICC
-// Duckworth–Lewis–Stern table. Fractional overs use linear interpolation.
-// This is an educational estimate, not an official or Professional DLS calculation.
+// Resource percentages from the ICC-published Duckworth–Lewis 2002 Standard Edition table,
+// indexed by overs left (rows) and wickets lost (columns). Values were compared against the
+// ICC PDF (images.icc-cricket.com); re-check against the PDF if the table is ever edited.
+// Fractional overs use linear interpolation. This is an educational estimate, not an official
+// or current Professional DLS calculation.
 const table = [
 [0,0,0,0,0,0,0,0,0,0],
 [3.6,3.6,3.6,3.6,3.6,3.5,3.5,3.4,3.2,2.5],
