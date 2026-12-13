@@ -49,3 +49,7 @@
 - Tournament MVP: local storage, round robin fixtures, manual date/venue, innings totals, points and aggregate NRR, JSON export. Not cloud shared; no player scorecards, ball-by-ball, DLS-adjusted NRR, automatic time scheduling or restore from export yet.
 - Games use small curated static banks and local daily progress; auction is fictional rule-based demo. History has six curated events. No AI or paid API.
 - Full CMS, XLSX, expanded datasets, public tournament sharing and tests remain pending. Do not mark complete.
+
+## Multiplayer room prototype
+- Migration 0011 and /rooms frontend committed. Host creates rooms; join by UUID; owners/co-owners assigned by user UUID; custom pool, nominations, bids, sold/unsold and all squads visible. Role-based SVG avatars. Tournament host saves fixtures and innings results; viewers read only.
+- Polling every 2.5 seconds, not Realtime subscriptions. Official IPL dataset, scorer delegation, full scorecards, scheduling independently of results, security and runtime tests pending. Migration must be applied manually after review. Existing local modes retained.
