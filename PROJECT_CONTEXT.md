@@ -41,3 +41,8 @@ quiz_attempts, quiz_answers, user_achievements.
 Demo rows have `is_demo = true` so they can be removed before launch.
 
 - Every new table needs explicit `grant` statements (anon for public read, authenticated for signed-in access). RLS alone is not enough. See migration 0004.
+
+## Articles (Phase 4)
+- Queries: `features/articles/queries.ts`, `detail-queries.ts`. Filters and URL logic: `features/articles/filters.ts`.
+- Public reads use `lib/supabase/public.ts` (no cookies). Pages that read the database must wrap the data part in <Suspense>.
+- Still to do: sitemap, robots.txt, article images (Phase 7 uploads), public author names.

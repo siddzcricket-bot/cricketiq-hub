@@ -18,8 +18,10 @@
 - Footer year is fixed to 2026.
 - Supabase "Confirm email" is OFF for development. Turn it back on before public launch (Phase 9).
 
-## In progress
-- [ ] Phase 4: Article module (database-driven)
+- [x] Phase 4.1: Demo categories and 8 demo articles seeded (migration 0003)
+- [x] Phase 4.2: Homepage reads from the database (public client, Suspense streaming)
+- [x] Phase 4.3: Article archive with category/format filters, search, sort, pagination
+- [x] Phase 4.4: Article detail page (Markdown, related articles, share links, SEO metadata, JSON-LD)
 
 ## Next
 - [ ] Phase 5: Quiz Arena
