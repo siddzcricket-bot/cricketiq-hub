@@ -1,6 +1,8 @@
 // ICC published 2002 Standard Edition resource percentages, indexed by overs left.
 // https://images.icc-cricket.com/image/upload/prd/g9vlypi15msmrfnhucyx.pdf
 // Fractional overs use linear interpolation; not official Professional DLS.
+
+// Historical resource lookup table used by this educational approximation.
 const table = [
 [0,0,0,0,0,0,0,0,0,0],
 [3.6,3.6,3.6,3.6,3.6,3.5,3.5,3.4,3.2,2.5],
@@ -54,6 +56,8 @@ const table = [
 [99.1,92.6,84.5,74.4,62.5,48.9,34.9,22,11.9,4.7],
 [100,93.4,85.1,74.9,62.7,49,34.9,22,11.9,4.7],
 ]
+
+// Convert cricket over notation into legal deliveries, not decimal overs.
 export function balls(value: string): number {
   if (!/^\d{1,2}(\.[0-5])?$/.test(value.trim())) throw new Error('Use cricket overs notation, e.g. 12.3 (three balls).')
   const [o,b='0']=value.trim().split('.')
@@ -61,6 +65,8 @@ export function balls(value: string): number {
   if(n>300) throw new Error('Maximum 50 overs.')
   return n
 }
+
+// Estimate remaining resources for the supplied overs and wickets.
 export function resource(n:number,w:number):number {
   if(!Number.isInteger(n)||n<0||n>300||!Number.isInteger(w)||w<0||w>10) throw new Error('Invalid balls or wickets.')
   if(w===10) return 0
@@ -72,6 +78,8 @@ export function integer(s:string,min:number,max:number,label:string):number {
   if(!/^\d+$/.test(s.trim())||Number(s)<min||Number(s)>max) throw new Error(label+' must be between '+min+' and '+max+'.')
   return Number(s)
 }
+
+// Apply interruptions in chronological order to calculate available resources.
 export function innings(start:number, breaks:Break[]) {
   let quota=start, available=resource(start,0), last=0, wickets=0
   for(const b of breaks){
@@ -82,10 +90,14 @@ export function innings(start:number, breaks:Break[]) {
   }
   return {quota,available:Math.max(0,available),last,wickets}
 }
+
+// Calculate the par score from the resource ratio and G50 adjustment.
 export function par(score:number,r1:number,r2:number,g50:number) {
   if(r1<=0) throw new Error('First innings must have positive resources.')
   return Math.floor((r2<=r1?score*r2/r1:score+g50*(r2-r1)/100)+1e-9)
 }
+
+// Validate inputs and combine both innings into the displayed result.
 export function calculate(input:{score:string; start1:string; start2:string; breaks1:Break[]; breaks2:Break[]; chase:string; played:string; wickets:string; g50:string; minimum:string}){
   const score=integer(input.score,0,9999,'First innings score'), chase=integer(input.chase,0,9999,'Chase score'), g=integer(input.g50,1,9999,'G50')
   const s1=balls(input.start1),s2=balls(input.start2)
