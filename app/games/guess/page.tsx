@@ -5,10 +5,9 @@ import players from '@/features/games/guess-players.json'
 
 type Player = (typeof players)[number]
 type Question = { player: Player; options: string[] }
-type Category = 'country' | 'role' | 'era' | 'difficulty'
+type Category = 'country' | 'era' | 'difficulty'
 const categories: { key: Category; label: string }[] = [
   { key: 'country', label: 'Country' },
-  { key: 'role', label: 'Playing role' },
   { key: 'era', label: 'Era' },
   { key: 'difficulty', label: 'Difficulty' },
 ]
@@ -38,7 +37,7 @@ function buildQuestion(player: Player): Question {
 
 export default function GuessPlayerPage() {
   const [filters, setFilters] = useState<Record<Category, string>>({
-    country: '', role: '', era: '', difficulty: '',
+    country: '', era: '', difficulty: '',
   })
   const [length, setLength] = useState(10)
   const [questions, setQuestions] = useState<Question[]>([])
