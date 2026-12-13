@@ -1,69 +1,107 @@
-import Image from "next/image";
+import Link from 'next/link'
+import { ArrowRight, Calculator, Gamepad2 } from 'lucide-react'
+import ArticleCard from '@/components/articles/article-card'
+import { sampleArticles } from '@/features/articles/sample-articles'
+import { formatDate } from '@/lib/format-date'
 
-export default function Home() {
+export default function HomePage() {
+  const featured = sampleArticles.find((article) => article.isFeatured) ?? sampleArticles[0]
+  const latest = sampleArticles.filter((article) => article.id !== featured.id)
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <div className="mx-auto max-w-6xl space-y-16 px-4 py-10">
+      {/* Hero */}
+      <section aria-labelledby="hero-heading" className="grid gap-8 lg:grid-cols-5">
+        <div className="flex flex-col justify-center lg:col-span-2">
+          <p className="text-sm font-semibold uppercase tracking-widest text-orange-500">
+            The smarter side of cricket
           </p>
+          <h1 id="hero-heading" className="mt-3 text-4xl font-extrabold leading-tight sm:text-5xl">
+            Stories. Quizzes. Analytics. <span className="text-blue-400">Cricket Tools.</span>
+          </h1>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Link
+              href="/quiz"
+              className="rounded-md bg-orange-500 px-5 py-2.5 font-semibold text-white transition hover:bg-orange-400"
+            >
+              Play the Quiz Arena
+            </Link>
+            <Link
+              href="/articles"
+              className="rounded-md border border-navy-700 px-5 py-2.5 font-semibold transition hover:bg-navy-800"
+            >
+              Read articles
+            </Link>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+        {/* Featured article */}
+        <Link
+          href={`/articles/${featured.slug}`}
+          className="group flex flex-col justify-end rounded-2xl border border-navy-700 bg-gradient-to-br from-navy-800 to-navy-900 p-8 transition hover:border-blue-500/60 lg:col-span-3"
+        >
+          <span className="w-fit rounded-full bg-blue-500/20 px-3 py-1 text-xs font-semibold text-blue-400">
+            Featured · {featured.category}
+          </span>
+          <h2 className="mt-4 text-2xl font-bold leading-snug group-hover:text-orange-400 sm:text-3xl">
+            {featured.title}
+          </h2>
+          <p className="mt-3 text-ink-400">{featured.summary}</p>
+          <p className="mt-6 text-sm text-ink-400">
+            {featured.author} · {formatDate(featured.publishedAt)} · {featured.readMinutes} min read
+          </p>
+        </Link>
+      </section>
+
+      {/* Latest articles */}
+      <section aria-labelledby="latest-heading">
+        <div className="mb-6 flex items-end justify-between">
+          <h2 id="latest-heading" className="text-2xl font-bold">
+            Latest articles
+          </h2>
+          <Link href="/articles" className="flex items-center gap-1 text-sm text-blue-400 hover:text-blue-300">
+            View all <ArrowRight size={16} aria-hidden="true" />
+          </Link>
         </div>
-      </main>
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {latest.map((article) => (
+            <ArticleCard key={article.id} article={article} />
+          ))}
+        </div>
+      </section>
+
+      {/* Modules */}
+      <section aria-labelledby="play-heading">
+        <h2 id="play-heading" className="mb-6 text-2xl font-bold">
+          Play and explore
+        </h2>
+        <div className="grid gap-5 md:grid-cols-2">
+          <Link
+            href="/quiz"
+            className="group flex items-start gap-4 rounded-xl border border-navy-700 bg-navy-900 p-6 transition hover:border-orange-500/60"
+          >
+            <Gamepad2 className="shrink-0 text-orange-500" size={28} aria-hidden="true" />
+            <div>
+              <h3 className="text-lg font-bold group-hover:text-orange-400">Cricket Quiz Arena</h3>
+              <p className="mt-1 text-sm text-ink-400">
+                Timed multiple-choice questions by era, format and difficulty.
+              </p>
+            </div>
+          </Link>
+          <Link
+            href="/dls"
+            className="group flex items-start gap-4 rounded-xl border border-navy-700 bg-navy-900 p-6 transition hover:border-blue-500/60"
+          >
+            <Calculator className="shrink-0 text-blue-400" size={28} aria-hidden="true" />
+            <div>
+              <h3 className="text-lg font-bold group-hover:text-blue-300">DLS Calculator</h3>
+              <p className="mt-1 text-sm text-ink-400">
+                Educational estimates for revised targets. Not an official DLS calculation.
+              </p>
+            </div>
+          </Link>
+        </div>
+      </section>
     </div>
-  );
+  )
 }
