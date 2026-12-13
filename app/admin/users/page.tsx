@@ -1,0 +1,5 @@
+import { Suspense } from 'react'
+import { requireAdmin } from '@/features/admin/auth'
+import { setAccount } from '@/features/admin/actions'
+async function Users(){const {supabase}=await requireAdmin();const {data,error}=await supabase.from('profiles').select('id,display_name,role,is_active').order('created_at',{ascending:false}).limit(100);if(error)throw new Error(error.message);return <div className="space-y-3">{data?.map(u=><form key={u.id} action={setAccount} className="flex flex-wrap items-center justify-between gap-3 border-b border-navy-700 p-3"><span>{u.display_name??'Unnamed'} · {u.role} · {u.is_active?'Active':'Inactive'}</span><input type="hidden" name="id" value={u.id}/><input type="hidden" name="active" value={String(!u.is_active)}/>{u.role==='user'&&<button className="rounded border border-navy-700 p-2">{u.is_active?'Deactivate':'Activate'}</button>}</form>)}</div>}
+export default function Page(){return <div className="mx-auto max-w-6xl p-5"><a href="/admin">← Dashboard</a><h1 className="text-2xl font-bold">Users</h1><p>Profile status only; this does not revoke Supabase Auth sessions.</p><Suspense fallback="Loading…"><Users/></Suspense></div>}
