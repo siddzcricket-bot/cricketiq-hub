@@ -1,13 +1,20 @@
 'use client'
 
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { CheckCircle2, Clock, XCircle } from 'lucide-react'
-import { submitAnswer, type AnswerSuccess } from '@/features/quiz/actions'
+import {
+  saveAttempt,
+  submitAnswer,
+  type AnswerSuccess,
+  type SavedAnswer,
+} from '@/features/quiz/actions'
 import type { PlayQuestion } from '@/features/quiz/types'
 
 const SECONDS_PER_QUESTION = 20
 const LETTERS = ['A', 'B', 'C', 'D']
+
+type SaveStatus = 'idle' | 'saving' | 'saved' | 'guest' | 'error'
 
 function formatTime(totalSeconds: number): string {
   return `${Math.floor(totalSeconds / 60)}m ${totalSeconds % 60}s`
@@ -23,6 +30,10 @@ export default function QuizGame({ questions }: { questions: PlayQuestion[] }) {
   const [score, setScore] = useState(0)
   const [totalSeconds, setTotalSeconds] = useState(0)
   const [finished, setFinished] = useState(false)
+  const [saveStatus, setSaveStatus] = useState<SaveStatus>('idle')
+
+  // Every answer given so far, sent to the server when the quiz ends.
+  const answersRef = useRef<SavedAnswer[]>([])
 
   const total = questions.length
   const question = questions[index]
@@ -53,8 +64,13 @@ export default function QuizGame({ questions }: { questions: PlayQuestion[] }) {
         return
       }
 
+      const used = SECONDS_PER_QUESTION - secondsLeft
+
+      // Recorded only after a successful check, so a retry never adds a duplicate.
+      answersRef.current.push({ questionId: question.id, optionId, timeMs: used * 1000 })
+
       setResult(response)
-      setTotalSeconds((seconds) => seconds + (SECONDS_PER_QUESTION - secondsLeft))
+      setTotalSeconds((seconds) => seconds + used)
       if (response.isCorrect) setScore((value) => value + 1)
     },
     [question, checking, result, secondsLeft]
@@ -67,9 +83,19 @@ export default function QuizGame({ questions }: { questions: PlayQuestion[] }) {
     }
   }, [waiting, secondsLeft, handleAnswer])
 
+  async function save() {
+    setSaveStatus('saving')
+    const response = await saveAttempt(answersRef.current, totalSeconds)
+
+    if (response.ok) setSaveStatus('saved')
+    else if (response.reason === 'guest') setSaveStatus('guest')
+    else setSaveStatus('error')
+  }
+
   function goNext() {
     if (isLast) {
       setFinished(true)
+      void save()
       return
     }
     setIndex((value) => value + 1)
@@ -100,6 +126,31 @@ export default function QuizGame({ questions }: { questions: PlayQuestion[] }) {
             <dd className="mt-1 text-xl font-bold">{formatTime(totalSeconds)}</dd>
           </div>
         </dl>
+
+        <div role="status" aria-live="polite" className="mt-6 text-sm text-ink-400">
+          {saveStatus === 'saving' && <p>Saving your result…</p>}
+          {saveStatus === 'saved' && <p className="text-green-500">Result saved to your history.</p>}
+          {saveStatus === 'guest' && (
+            <p>
+              <Link href="/login" className="text-blue-400 hover:text-blue-300">
+                Sign in
+              </Link>{' '}
+              before your next quiz to save your results.
+            </p>
+          )}
+          {saveStatus === 'error' && (
+            <div>
+              <p className="text-red-400">Your result could not be saved.</p>
+              <button
+                type="button"
+                onClick={() => void save()}
+                className="mt-2 rounded-md border border-navy-700 px-4 py-2 font-semibold text-white transition hover:bg-navy-800"
+              >
+                Try saving again
+              </button>
+            </div>
+          )}
+        </div>
 
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           <button
