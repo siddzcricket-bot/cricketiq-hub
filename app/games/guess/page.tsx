@@ -4,12 +4,11 @@ import { useState } from 'react'
 import players from '@/features/games/guess-players.json'
 
 type Player = (typeof players)[number]
-type Question = { player: Player; options: string[] }
-type Category = 'country' | 'era' | 'difficulty'
+type Question = { player: Player; options: string[]; hints: string[] }
+type Category = 'country' | 'era'
 const categories: { key: Category; label: string }[] = [
   { key: 'country', label: 'Country' },
   { key: 'era', label: 'Era' },
-  { key: 'difficulty', label: 'Difficulty' },
 ]
 const button = 'rounded-lg border border-navy-700 px-4 py-3 disabled:opacity-50'
 const panel = 'rounded-xl border border-navy-700 bg-navy-900 p-5'
@@ -25,20 +24,22 @@ function shuffle<T,>(items: T[]): T[] {
 }
 
 // Prefer distractors with the same country or role to keep choices plausible.
-function buildQuestion(player: Player): Question {
+function buildQuestion(player: Player, hints: string[]): Question {
   const others = players.filter(p => p.name !== player.name)
   const similar = shuffle(others.filter(p => p.country === player.country && p.role === player.role))
   const remaining = shuffle(others.filter(p => !similar.includes(p)))
   return {
     player,
+    hints,
     options: shuffle([player.name, ...[...similar, ...remaining].slice(0, 3).map(p => p.name)]),
   }
 }
 
 export default function GuessPlayerPage() {
   const [filters, setFilters] = useState<Record<Category, string>>({
-    country: '', era: '', difficulty: '',
+    country: '', era: '',
   })
+  const [mode, setMode] = useState<'random' | Category>('random')
   const [length, setLength] = useState(10)
   const [questions, setQuestions] = useState<Question[]>([])
   const [index, setIndex] = useState(0)
@@ -48,13 +49,33 @@ export default function GuessPlayerPage() {
   const [correct, setCorrect] = useState(0)
 
   const eligible = players.filter(player =>
-    categories.every(({ key }) => !filters[key] || player[key] === filters[key]),
+    mode === 'random' || !filters[mode] || player[mode] === filters[mode],
   )
   const question = questions[index]
   const finished = questions.length > 0 && index === questions.length
 
   function startGame() {
-    setQuestions(shuffle(eligible).slice(0, length).map(buildQuestion))
+    // Generate distinct clue combinations per player; repeat players only with new clues.
+    const variants = new Map<Player, string[][]>()
+    for (const player of eligible) {
+      const combinations: string[][] = []
+      for (let a = 0; a < player.hints.length; a++)
+        for (let b = a + 1; b < player.hints.length; b++)
+          for (let c = b + 1; c < player.hints.length; c++)
+            combinations.push([player.hints[a], player.hints[b], player.hints[c]])
+      variants.set(player, shuffle(combinations))
+    }
+    const round: Question[] = []
+    while (round.length < length) {
+      const available = shuffle(eligible.filter(player => variants.get(player)?.length))
+      if (!available.length) break
+      for (const player of available) {
+        if (round.length === length) break
+        const hints = variants.get(player)?.pop()
+        if (hints) round.push(buildQuestion(player, shuffle(hints)))
+      }
+    }
+    setQuestions(round)
     setIndex(0)
     setHintCount(1)
     setAnswer(null)
@@ -90,7 +111,16 @@ export default function GuessPlayerPage() {
         <section className={panel + ' space-y-4'}>
           <h2 className="text-xl font-bold">Choose your challenge</h2>
           <div className="grid gap-3 sm:grid-cols-2">
-            {categories.map(({ key, label }) => (
+            <label className="space-y-1">
+              <span>Challenge mode</span>
+              <select className={button + ' block w-full bg-navy-800'} value={mode}
+                onChange={event => setMode(event.target.value as 'random' | Category)}>
+                <option value="random">Random — all players</option>
+                <option value="country">Random by country</option>
+                <option value="era">Random by era</option>
+              </select>
+            </label>
+            {categories.filter(({ key }) => key === mode).map(({ key, label }) => (
               <label key={key} className="space-y-1">
                 <span>{label}</span>
                 <select className={button + ' block w-full bg-navy-800'} value={filters[key]}
@@ -109,7 +139,7 @@ export default function GuessPlayerPage() {
               {[5, 10, 20, 50, 100].map(value => <option key={value}>{value}</option>)}
             </select>
           </label>
-          <p>{eligible.length} matching players · {Math.min(length, eligible.length)} questions this round</p>
+          <p>{eligible.length} matching players · up to {length} questions with varied clues</p>
           <button className={button + ' bg-blue-500 font-bold text-white'} disabled={!eligible.length}
             onClick={startGame}>Start challenge</button>
         </section>
@@ -131,7 +161,7 @@ export default function GuessPlayerPage() {
           </div>
           <progress className="w-full" value={index + 1} max={questions.length} />
           <h2 className="text-xl font-bold">Who am I?</h2>
-          {question.player.hints.slice(0, hintCount).map((hint, i) => (
+          {question.hints.slice(0, hintCount).map((hint, i) => (
             <div key={i} className="rounded-lg border border-navy-700 p-3">
               <span className="text-orange-400 font-bold">Hint {i + 1}: </span>{hint}
             </div>
@@ -154,7 +184,7 @@ export default function GuessPlayerPage() {
           {answer !== null && (
             <div role="status" className="space-y-2">
               <p className="font-bold">{answer === question.player.name ? 'Correct!' : 'Correct answer: ' + question.player.name}</p>
-              <p>{question.player.hints.slice(1).join('. ')}.</p>
+              <p>{question.hints.join('. ')}.</p>
               <button className={button + ' bg-blue-500 text-white'} onClick={nextQuestion}>
                 {index + 1 === questions.length ? 'View results' : 'Next player'}
               </button>
