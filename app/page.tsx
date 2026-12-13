@@ -1,16 +1,13 @@
+import { Suspense } from 'react'
 import Link from 'next/link'
-import { ArrowRight, Calculator, Gamepad2 } from 'lucide-react'
-import ArticleCard from '@/components/articles/article-card'
-import { sampleArticles } from '@/features/articles/sample-articles'
-import { formatDate } from '@/lib/format-date'
+import { Calculator, Gamepad2 } from 'lucide-react'
+import HomeFeatured from '@/components/articles/home-featured'
+import HomeLatest from '@/components/articles/home-latest'
 
 export default function HomePage() {
-  const featured = sampleArticles.find((article) => article.isFeatured) ?? sampleArticles[0]
-  const latest = sampleArticles.filter((article) => article.id !== featured.id)
-
   return (
     <div className="mx-auto max-w-6xl space-y-16 px-4 py-10">
-      {/* Hero */}
+      {/* Hero: static, shown immediately */}
       <section aria-labelledby="hero-heading" className="grid gap-8 lg:grid-cols-5">
         <div className="flex flex-col justify-center lg:col-span-2">
           <p className="text-sm font-semibold uppercase tracking-widest text-orange-500">
@@ -35,42 +32,28 @@ export default function HomePage() {
           </div>
         </div>
 
-        {/* Featured article */}
-        <Link
-          href={`/articles/${featured.slug}`}
-          className="group flex flex-col justify-end rounded-2xl border border-navy-700 bg-gradient-to-br from-navy-800 to-navy-900 p-8 transition hover:border-blue-500/60 lg:col-span-3"
+        {/* Featured article: streamed from the database */}
+        <Suspense
+          fallback={<div aria-hidden="true" className="h-64 animate-pulse rounded-2xl bg-navy-900 lg:col-span-3" />}
         >
-          <span className="w-fit rounded-full bg-blue-500/20 px-3 py-1 text-xs font-semibold text-blue-400">
-            Featured · {featured.category}
-          </span>
-          <h2 className="mt-4 text-2xl font-bold leading-snug group-hover:text-orange-400 sm:text-3xl">
-            {featured.title}
-          </h2>
-          <p className="mt-3 text-ink-400">{featured.summary}</p>
-          <p className="mt-6 text-sm text-ink-400">
-            {featured.author} · {formatDate(featured.publishedAt)} · {featured.readMinutes} min read
-          </p>
-        </Link>
+          <HomeFeatured />
+        </Suspense>
       </section>
 
-      {/* Latest articles */}
-      <section aria-labelledby="latest-heading">
-        <div className="mb-6 flex items-end justify-between">
-          <h2 id="latest-heading" className="text-2xl font-bold">
-            Latest articles
-          </h2>
-          <Link href="/articles" className="flex items-center gap-1 text-sm text-blue-400 hover:text-blue-300">
-            View all <ArrowRight size={16} aria-hidden="true" />
-          </Link>
-        </div>
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {latest.map((article) => (
-            <ArticleCard key={article.id} article={article} />
-          ))}
-        </div>
-      </section>
+      {/* Latest articles: streamed from the database */}
+      <Suspense
+        fallback={
+          <div aria-hidden="true" className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="h-48 animate-pulse rounded-xl bg-navy-900" />
+            <div className="h-48 animate-pulse rounded-xl bg-navy-900" />
+            <div className="h-48 animate-pulse rounded-xl bg-navy-900" />
+          </div>
+        }
+      >
+        <HomeLatest />
+      </Suspense>
 
-      {/* Modules */}
+      {/* Modules: static */}
       <section aria-labelledby="play-heading">
         <h2 id="play-heading" className="mb-6 text-2xl font-bold">
           Play and explore

@@ -39,3 +39,5 @@ profiles, article_categories, articles, tags, article_tags,
 quiz_categories, quiz_questions, quiz_options, quiz_answer_keys,
 quiz_attempts, quiz_answers, user_achievements.
 Demo rows have `is_demo = true` so they can be removed before launch.
+
+- Every new table needs explicit `grant` statements (anon for public read, authenticated for signed-in access). RLS alone is not enough. See migration 0004.
