@@ -56,3 +56,8 @@ Demo rows have `is_demo = true` so they can be removed before launch.
 
 ## Admin (Phase 7)
 - Start with protected /admin overview, then article management, quiz management and validated bulk import. Use authenticated server client and existing RLS; never expose answer keys to ordinary users.
+
+
+## Phase 7.1 implementation
+- Protected /admin overview implemented: features/admin/auth.ts checks authenticated user and is_admin RPC; app/admin/page.tsx shows database counts; auth-button.tsx exposes Admin link only to active admins.
+- No schema changes. Local build, role/access testing and count verification pending. Article/quiz CRUD, image upload and bulk import not implemented yet.
