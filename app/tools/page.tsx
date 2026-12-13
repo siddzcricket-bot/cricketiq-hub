@@ -1,0 +1,3 @@
+import Link from 'next/link'
+import Calculators from './calculators'
+export default function Page(){return <div className="mx-auto max-w-6xl space-y-6 p-5"><p className="text-orange-500 font-bold uppercase tracking-widest">CricketIQ match centre</p><h1 className="text-4xl font-black">Cricket Tools</h1><div className="grid gap-4 sm:grid-cols-2"><Link className="rounded-xl border border-navy-700 bg-navy-900 p-6" href="/tournaments">Tournament manager · Fixtures, scores and standings →</Link><Link className="rounded-xl border border-navy-700 bg-navy-900 p-6" href="/dls">DLS educational calculator →</Link></div><Calculators/></div>}
