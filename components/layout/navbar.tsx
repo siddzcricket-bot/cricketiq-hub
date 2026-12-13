@@ -1,5 +1,7 @@
+import { Suspense } from 'react'
 import Link from 'next/link'
 import { Calculator, Gamepad2, Newspaper } from 'lucide-react'
+import AuthButton from '@/components/layout/auth-button'
 
 const links = [
   { href: '/articles', label: 'Articles', icon: Newspaper },
@@ -35,6 +37,19 @@ export default function Navbar() {
               </Link>
             </li>
           ))}
+
+          <li>
+            <Suspense
+              fallback={
+                <span
+                  aria-hidden="true"
+                  className="block h-9 w-20 animate-pulse rounded-md bg-navy-800"
+                />
+              }
+            >
+              <AuthButton />
+            </Suspense>
+          </li>
         </ul>
       </nav>
     </header>
