@@ -35,3 +35,5 @@ body {
 .cricket-brand-ball { background: #b91c1c; position:relative; overflow:hidden; }
 .cricket-brand-ball::after { content:''; position:absolute; width:8px; height:140%; border-left:2px dashed #fff; border-right:2px dashed #fff; transform:rotate(35deg); }
 .cricket-stripe { height:3px; background:linear-gradient(90deg,#f97316 0 15%,#3b82f6 15% 85%,#f97316 85%); }
+
+.cricket-hero { background: radial-gradient(ellipse at 85% 110%, #1d594b55 0 25%, transparent 26% 30%, #3b82f622 31% 32%, transparent 33%), var(--color-navy-900); border:1px solid var(--color-navy-700); }
