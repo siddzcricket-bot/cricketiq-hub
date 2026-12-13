@@ -1,0 +1,1202 @@
+[
+  {
+    "name": "Sachin Tendulkar",
+    "country": "India",
+    "role": "Batter",
+    "era": "Classic",
+    "difficulty": "Easy",
+    "hints": [
+      "Represented India internationally",
+      "100 international centuries",
+      "Little Master"
+    ]
+  },
+  {
+    "name": "Virat Kohli",
+    "country": "India",
+    "role": "Batter",
+    "era": "Modern",
+    "difficulty": "Easy",
+    "hints": [
+      "Represented India internationally",
+      "2008 U19 World Cup winning captain",
+      "50th ODI century in 2023"
+    ]
+  },
+  {
+    "name": "Rohit Sharma",
+    "country": "India",
+    "role": "Batter",
+    "era": "Modern",
+    "difficulty": "Easy",
+    "hints": [
+      "Represented India internationally",
+      "264 in an ODI",
+      "Hitman"
+    ]
+  },
+  {
+    "name": "MS Dhoni",
+    "country": "India",
+    "role": "Batter",
+    "era": "Modern",
+    "difficulty": "Easy",
+    "hints": [
+      "Represented India internationally",
+      "2011 World Cup winning captain",
+      "Helicopter shot"
+    ]
+  },
+  {
+    "name": "Rahul Dravid",
+    "country": "India",
+    "role": "Batter",
+    "era": "Classic",
+    "difficulty": "Easy",
+    "hints": [
+      "Represented India internationally",
+      "180 in Kolkata in 2001",
+      "The Wall"
+    ]
+  },
+  {
+    "name": "Sourav Ganguly",
+    "country": "India",
+    "role": "Batter",
+    "era": "Classic",
+    "difficulty": "Medium",
+    "hints": [
+      "Represented India internationally",
+      "Test debut century at Lord's",
+      "2002 NatWest final balcony celebration"
+    ]
+  },
+  {
+    "name": "Virender Sehwag",
+    "country": "India",
+    "role": "Batter",
+    "era": "Classic",
+    "difficulty": "Medium",
+    "hints": [
+      "Represented India internationally",
+      "Two Test triple centuries",
+      "309 at Multan"
+    ]
+  },
+  {
+    "name": "Anil Kumble",
+    "country": "India",
+    "role": "Bowler",
+    "era": "Classic",
+    "difficulty": "Medium",
+    "hints": [
+      "Represented India internationally",
+      "619 Test wickets",
+      "Ten wickets in Delhi against Pakistan"
+    ]
+  },
+  {
+    "name": "Harbhajan Singh",
+    "country": "India",
+    "role": "Bowler",
+    "era": "Classic",
+    "difficulty": "Medium",
+    "hints": [
+      "Represented India internationally",
+      "Off-spinner from Punjab",
+      "2001 Kolkata Test hat-trick"
+    ]
+  },
+  {
+    "name": "Kapil Dev",
+    "country": "India",
+    "role": "All-rounder",
+    "era": "Classic",
+    "difficulty": "Medium",
+    "hints": [
+      "Represented India internationally",
+      "175 not out at Tunbridge Wells",
+      "1983 World Cup winning captain"
+    ]
+  },
+  {
+    "name": "Yuvraj Singh",
+    "country": "India",
+    "role": "All-rounder",
+    "era": "Modern",
+    "difficulty": "Hard",
+    "hints": [
+      "Represented India internationally",
+      "2011 World Cup player of tournament",
+      "Six sixes off Stuart Broad"
+    ]
+  },
+  {
+    "name": "Zaheer Khan",
+    "country": "India",
+    "role": "Bowler",
+    "era": "Classic",
+    "difficulty": "Hard",
+    "hints": [
+      "Represented India internationally",
+      "Left-arm pace bowler",
+      "Joint leading wicket taker at 2011 World Cup"
+    ]
+  },
+  {
+    "name": "Jasprit Bumrah",
+    "country": "India",
+    "role": "Bowler",
+    "era": "Modern",
+    "difficulty": "Hard",
+    "hints": [
+      "Represented India internationally",
+      "Unorthodox pace action",
+      "2024 T20 World Cup player of tournament"
+    ]
+  },
+  {
+    "name": "Ravindra Jadeja",
+    "country": "India",
+    "role": "All-rounder",
+    "era": "Modern",
+    "difficulty": "Hard",
+    "hints": [
+      "Represented India internationally",
+      "Three first-class triple centuries",
+      "Sword celebration"
+    ]
+  },
+  {
+    "name": "Ravichandran Ashwin",
+    "country": "India",
+    "role": "Bowler",
+    "era": "Modern",
+    "difficulty": "Hard",
+    "hints": [
+      "Represented India internationally",
+      "Off-spinner from Chennai",
+      "500th Test wicket at Rajkot"
+    ]
+  },
+  {
+    "name": "Hardik Pandya",
+    "country": "India",
+    "role": "All-rounder",
+    "era": "Modern",
+    "difficulty": "Hard",
+    "hints": [
+      "Represented India internationally",
+      "2022 IPL winning captain",
+      "Bowled final over of 2024 T20 World Cup final"
+    ]
+  },
+  {
+    "name": "Rishabh Pant",
+    "country": "India",
+    "role": "Wicketkeeper",
+    "era": "Modern",
+    "difficulty": "Hard",
+    "hints": [
+      "Represented India internationally",
+      "Test century at The Oval in 2018",
+      "Winning boundary at Gabba in 2021"
+    ]
+  },
+  {
+    "name": "Shubman Gill",
+    "country": "India",
+    "role": "Batter",
+    "era": "Modern",
+    "difficulty": "Hard",
+    "hints": [
+      "Represented India internationally",
+      "2018 U19 World Cup player of tournament",
+      "2023 IPL Orange Cap"
+    ]
+  },
+  {
+    "name": "VVS Laxman",
+    "country": "India",
+    "role": "Batter",
+    "era": "Classic",
+    "difficulty": "Hard",
+    "hints": [
+      "Represented India internationally",
+      "167 at Sydney in 2000",
+      "281 at Kolkata"
+    ]
+  },
+  {
+    "name": "Sunil Gavaskar",
+    "country": "India",
+    "role": "Batter",
+    "era": "Classic",
+    "difficulty": "Hard",
+    "hints": [
+      "Represented India internationally",
+      "Test debut in Caribbean in 1971",
+      "First to 10000 Test runs"
+    ]
+  },
+  {
+    "name": "Don Bradman",
+    "country": "Australia",
+    "role": "Batter",
+    "era": "Classic",
+    "difficulty": "Easy",
+    "hints": [
+      "Represented Australia internationally",
+      "334 at Headingley",
+      "Test average 99.94"
+    ]
+  },
+  {
+    "name": "Ricky Ponting",
+    "country": "Australia",
+    "role": "Batter",
+    "era": "Classic",
+    "difficulty": "Easy",
+    "hints": [
+      "Represented Australia internationally",
+      "Tasmanian batter",
+      "140 not out in 2003 World Cup final"
+    ]
+  },
+  {
+    "name": "Shane Warne",
+    "country": "Australia",
+    "role": "Bowler",
+    "era": "Classic",
+    "difficulty": "Easy",
+    "hints": [
+      "Represented Australia internationally",
+      "708 Test wickets",
+      "Ball of the Century"
+    ]
+  },
+  {
+    "name": "Glenn McGrath",
+    "country": "Australia",
+    "role": "Bowler",
+    "era": "Classic",
+    "difficulty": "Easy",
+    "hints": [
+      "Represented Australia internationally",
+      "2007 World Cup player of tournament",
+      "Pigeon"
+    ]
+  },
+  {
+    "name": "Adam Gilchrist",
+    "country": "Australia",
+    "role": "Wicketkeeper",
+    "era": "Classic",
+    "difficulty": "Easy",
+    "hints": [
+      "Represented Australia internationally",
+      "Left-handed keeper",
+      "149 in 2007 World Cup final"
+    ]
+  },
+  {
+    "name": "Steve Smith",
+    "country": "Australia",
+    "role": "Batter",
+    "era": "Modern",
+    "difficulty": "Medium",
+    "hints": [
+      "Represented Australia internationally",
+      "Started Tests as leg-spinner",
+      "774 runs in 2019 Ashes"
+    ]
+  },
+  {
+    "name": "David Warner",
+    "country": "Australia",
+    "role": "Batter",
+    "era": "Modern",
+    "difficulty": "Medium",
+    "hints": [
+      "Represented Australia internationally",
+      "International debut before first-class debut",
+      "335 not out against Pakistan"
+    ]
+  },
+  {
+    "name": "Pat Cummins",
+    "country": "Australia",
+    "role": "Bowler",
+    "era": "Modern",
+    "difficulty": "Medium",
+    "hints": [
+      "Represented Australia internationally",
+      "Test debut at 18",
+      "2023 ODI World Cup winning captain"
+    ]
+  },
+  {
+    "name": "Mitchell Starc",
+    "country": "Australia",
+    "role": "Bowler",
+    "era": "Modern",
+    "difficulty": "Medium",
+    "hints": [
+      "Represented Australia internationally",
+      "Left-arm pace",
+      "27 wickets at 2019 World Cup"
+    ]
+  },
+  {
+    "name": "Brett Lee",
+    "country": "Australia",
+    "role": "Bowler",
+    "era": "Classic",
+    "difficulty": "Medium",
+    "hints": [
+      "Represented Australia internationally",
+      "2007 World T20 hat-trick",
+      "Binga"
+    ]
+  },
+  {
+    "name": "Michael Clarke",
+    "country": "Australia",
+    "role": "Batter",
+    "era": "Modern",
+    "difficulty": "Hard",
+    "hints": [
+      "Represented Australia internationally",
+      "151 on Test debut",
+      "2015 World Cup winning captain"
+    ]
+  },
+  {
+    "name": "Shane Watson",
+    "country": "Australia",
+    "role": "All-rounder",
+    "era": "Modern",
+    "difficulty": "Hard",
+    "hints": [
+      "Represented Australia internationally",
+      "2012 World T20 player of tournament",
+      "2018 IPL final century"
+    ]
+  },
+  {
+    "name": "Andrew Symonds",
+    "country": "Australia",
+    "role": "All-rounder",
+    "era": "Classic",
+    "difficulty": "Hard",
+    "hints": [
+      "Represented Australia internationally",
+      "Bowled pace and spin",
+      "143 not out against Pakistan in 2003 World Cup"
+    ]
+  },
+  {
+    "name": "Matthew Hayden",
+    "country": "Australia",
+    "role": "Batter",
+    "era": "Classic",
+    "difficulty": "Hard",
+    "hints": [
+      "Represented Australia internationally",
+      "Opened with Justin Langer",
+      "380 against Zimbabwe"
+    ]
+  },
+  {
+    "name": "Nathan Lyon",
+    "country": "Australia",
+    "role": "Bowler",
+    "era": "Modern",
+    "difficulty": "Hard",
+    "hints": [
+      "Represented Australia internationally",
+      "Former groundsman",
+      "Wicket with first Test delivery"
+    ]
+  },
+  {
+    "name": "Joe Root",
+    "country": "England",
+    "role": "Batter",
+    "era": "Modern",
+    "difficulty": "Easy",
+    "hints": [
+      "Represented England internationally",
+      "Yorkshire batter",
+      "Test debut at Nagpur in 2012"
+    ]
+  },
+  {
+    "name": "Ben Stokes",
+    "country": "England",
+    "role": "All-rounder",
+    "era": "Modern",
+    "difficulty": "Easy",
+    "hints": [
+      "Represented England internationally",
+      "Born in Christchurch",
+      "135 not out at Headingley in 2019"
+    ]
+  },
+  {
+    "name": "James Anderson",
+    "country": "England",
+    "role": "Bowler",
+    "era": "Modern",
+    "difficulty": "Easy",
+    "hints": [
+      "Represented England internationally",
+      "Lancashire swing bowler",
+      "704 Test wickets"
+    ]
+  },
+  {
+    "name": "Stuart Broad",
+    "country": "England",
+    "role": "Bowler",
+    "era": "Modern",
+    "difficulty": "Easy",
+    "hints": [
+      "Represented England internationally",
+      "Son of Chris Broad",
+      "8 for 15 at Trent Bridge"
+    ]
+  },
+  {
+    "name": "Alastair Cook",
+    "country": "England",
+    "role": "Batter",
+    "era": "Modern",
+    "difficulty": "Easy",
+    "hints": [
+      "Represented England internationally",
+      "Essex opener",
+      "Centuries in first and last Tests"
+    ]
+  },
+  {
+    "name": "Kevin Pietersen",
+    "country": "England",
+    "role": "Batter",
+    "era": "Modern",
+    "difficulty": "Medium",
+    "hints": [
+      "Represented England internationally",
+      "Born in Pietermaritzburg",
+      "2010 World T20 player of tournament"
+    ]
+  },
+  {
+    "name": "Jos Buttler",
+    "country": "England",
+    "role": "Wicketkeeper",
+    "era": "Modern",
+    "difficulty": "Medium",
+    "hints": [
+      "Represented England internationally",
+      "Somerset-born keeper",
+      "2022 T20 World Cup winning captain"
+    ]
+  },
+  {
+    "name": "Eoin Morgan",
+    "country": "England",
+    "role": "Batter",
+    "era": "Modern",
+    "difficulty": "Medium",
+    "hints": [
+      "Represented England internationally",
+      "Previously represented Ireland",
+      "2019 World Cup winning captain"
+    ]
+  },
+  {
+    "name": "Andrew Flintoff",
+    "country": "England",
+    "role": "All-rounder",
+    "era": "Classic",
+    "difficulty": "Medium",
+    "hints": [
+      "Represented England internationally",
+      "Lancashire pace all-rounder",
+      "Freddie"
+    ]
+  },
+  {
+    "name": "Ian Botham",
+    "country": "England",
+    "role": "All-rounder",
+    "era": "Classic",
+    "difficulty": "Medium",
+    "hints": [
+      "Represented England internationally",
+      "149 not out at Headingley in 1981",
+      "Beefy"
+    ]
+  },
+  {
+    "name": "Kane Williamson",
+    "country": "New Zealand",
+    "role": "Batter",
+    "era": "Modern",
+    "difficulty": "Easy",
+    "hints": [
+      "Represented New Zealand internationally",
+      "Test debut century in Ahmedabad",
+      "2021 WTC winning captain"
+    ]
+  },
+  {
+    "name": "Brendon McCullum",
+    "country": "New Zealand",
+    "role": "Wicketkeeper",
+    "era": "Modern",
+    "difficulty": "Easy",
+    "hints": [
+      "Represented New Zealand internationally",
+      "302 against India",
+      "158 not out in first IPL match"
+    ]
+  },
+  {
+    "name": "Trent Boult",
+    "country": "New Zealand",
+    "role": "Bowler",
+    "era": "Modern",
+    "difficulty": "Easy",
+    "hints": [
+      "Represented New Zealand internationally",
+      "Left-arm swing",
+      "2019 World Cup hat-trick against Australia"
+    ]
+  },
+  {
+    "name": "Tim Southee",
+    "country": "New Zealand",
+    "role": "Bowler",
+    "era": "Modern",
+    "difficulty": "Easy",
+    "hints": [
+      "Represented New Zealand internationally",
+      "77 not out on Test debut",
+      "7 for 33 against England in 2015 World Cup"
+    ]
+  },
+  {
+    "name": "Ross Taylor",
+    "country": "New Zealand",
+    "role": "Batter",
+    "era": "Modern",
+    "difficulty": "Easy",
+    "hints": [
+      "Represented New Zealand internationally",
+      "290 at Perth",
+      "Winning runs in 2021 WTC final"
+    ]
+  },
+  {
+    "name": "Martin Guptill",
+    "country": "New Zealand",
+    "role": "Batter",
+    "era": "Modern",
+    "difficulty": "Medium",
+    "hints": [
+      "Represented New Zealand internationally",
+      "Opening batter",
+      "237 not out in 2015 World Cup"
+    ]
+  },
+  {
+    "name": "Daniel Vettori",
+    "country": "New Zealand",
+    "role": "All-rounder",
+    "era": "Classic",
+    "difficulty": "Medium",
+    "hints": [
+      "Represented New Zealand internationally",
+      "Test debut at 18",
+      "Spinner known for glasses"
+    ]
+  },
+  {
+    "name": "Richard Hadlee",
+    "country": "New Zealand",
+    "role": "All-rounder",
+    "era": "Classic",
+    "difficulty": "Medium",
+    "hints": [
+      "Represented New Zealand internationally",
+      "9 for 52 at Brisbane",
+      "First to 400 Test wickets"
+    ]
+  },
+  {
+    "name": "AB de Villiers",
+    "country": "South Africa",
+    "role": "Wicketkeeper",
+    "era": "Modern",
+    "difficulty": "Easy",
+    "hints": [
+      "Represented South Africa internationally",
+      "31-ball ODI century",
+      "Mr 360"
+    ]
+  },
+  {
+    "name": "Jacques Kallis",
+    "country": "South Africa",
+    "role": "All-rounder",
+    "era": "Classic",
+    "difficulty": "Easy",
+    "hints": [
+      "Represented South Africa internationally",
+      "45 Test centuries",
+      "292 Test wickets"
+    ]
+  },
+  {
+    "name": "Dale Steyn",
+    "country": "South Africa",
+    "role": "Bowler",
+    "era": "Modern",
+    "difficulty": "Easy",
+    "hints": [
+      "Represented South Africa internationally",
+      "439 Test wickets",
+      "Steyn Gun"
+    ]
+  },
+  {
+    "name": "Hashim Amla",
+    "country": "South Africa",
+    "role": "Batter",
+    "era": "Modern",
+    "difficulty": "Easy",
+    "hints": [
+      "Represented South Africa internationally",
+      "311 not out at The Oval",
+      "First South African Test triple centurion"
+    ]
+  },
+  {
+    "name": "Graeme Smith",
+    "country": "South Africa",
+    "role": "Batter",
+    "era": "Classic",
+    "difficulty": "Easy",
+    "hints": [
+      "Represented South Africa internationally",
+      "Test captain at 22",
+      "Captained over 100 Tests"
+    ]
+  },
+  {
+    "name": "Faf du Plessis",
+    "country": "South Africa",
+    "role": "Batter",
+    "era": "Modern",
+    "difficulty": "Medium",
+    "hints": [
+      "Represented South Africa internationally",
+      "Test debut century at Adelaide",
+      "RCB captain in 2022"
+    ]
+  },
+  {
+    "name": "Kagiso Rabada",
+    "country": "South Africa",
+    "role": "Bowler",
+    "era": "Modern",
+    "difficulty": "Medium",
+    "hints": [
+      "Represented South Africa internationally",
+      "2014 U19 World Cup star",
+      "ODI debut hat-trick"
+    ]
+  },
+  {
+    "name": "Quinton de Kock",
+    "country": "South Africa",
+    "role": "Wicketkeeper",
+    "era": "Modern",
+    "difficulty": "Medium",
+    "hints": [
+      "Represented South Africa internationally",
+      "Three consecutive ODI centuries against India in 2013",
+      "Four centuries in 2023 World Cup"
+    ]
+  },
+  {
+    "name": "Shaun Pollock",
+    "country": "South Africa",
+    "role": "All-rounder",
+    "era": "Classic",
+    "difficulty": "Medium",
+    "hints": [
+      "Represented South Africa internationally",
+      "Son of Peter Pollock",
+      "421 Test wickets"
+    ]
+  },
+  {
+    "name": "Allan Donald",
+    "country": "South Africa",
+    "role": "Bowler",
+    "era": "Classic",
+    "difficulty": "Medium",
+    "hints": [
+      "Represented South Africa internationally",
+      "330 Test wickets",
+      "White Lightning"
+    ]
+  },
+  {
+    "name": "Wasim Akram",
+    "country": "Pakistan",
+    "role": "Bowler",
+    "era": "Classic",
+    "difficulty": "Easy",
+    "hints": [
+      "Represented Pakistan internationally",
+      "502 ODI wickets",
+      "1992 World Cup final player of match"
+    ]
+  },
+  {
+    "name": "Waqar Younis",
+    "country": "Pakistan",
+    "role": "Bowler",
+    "era": "Classic",
+    "difficulty": "Easy",
+    "hints": [
+      "Represented Pakistan internationally",
+      "Reverse swing yorkers",
+      "Burewala Express"
+    ]
+  },
+  {
+    "name": "Imran Khan",
+    "country": "Pakistan",
+    "role": "All-rounder",
+    "era": "Classic",
+    "difficulty": "Easy",
+    "hints": [
+      "Represented Pakistan internationally",
+      "362 Test wickets",
+      "1992 World Cup winning captain"
+    ]
+  },
+  {
+    "name": "Inzamam-ul-Haq",
+    "country": "Pakistan",
+    "role": "Batter",
+    "era": "Classic",
+    "difficulty": "Easy",
+    "hints": [
+      "Represented Pakistan internationally",
+      "329 against New Zealand",
+      "Inzi"
+    ]
+  },
+  {
+    "name": "Shahid Afridi",
+    "country": "Pakistan",
+    "role": "All-rounder",
+    "era": "Classic",
+    "difficulty": "Easy",
+    "hints": [
+      "Represented Pakistan internationally",
+      "37-ball ODI century in 1996",
+      "2009 World T20 final player of match"
+    ]
+  },
+  {
+    "name": "Babar Azam",
+    "country": "Pakistan",
+    "role": "Batter",
+    "era": "Modern",
+    "difficulty": "Medium",
+    "hints": [
+      "Represented Pakistan internationally",
+      "Three consecutive ODI centuries against West Indies in 2016",
+      "2022 T20 World Cup finalist captain"
+    ]
+  },
+  {
+    "name": "Shaheen Afridi",
+    "country": "Pakistan",
+    "role": "Bowler",
+    "era": "Modern",
+    "difficulty": "Medium",
+    "hints": [
+      "Represented Pakistan internationally",
+      "Left-arm pace",
+      "Dismissed both Indian openers in 2021 T20 World Cup"
+    ]
+  },
+  {
+    "name": "Mohammad Rizwan",
+    "country": "Pakistan",
+    "role": "Wicketkeeper",
+    "era": "Modern",
+    "difficulty": "Medium",
+    "hints": [
+      "Represented Pakistan internationally",
+      "Over 1000 T20I runs in 2021",
+      "Keeper from Peshawar"
+    ]
+  },
+  {
+    "name": "Shoaib Akhtar",
+    "country": "Pakistan",
+    "role": "Bowler",
+    "era": "Classic",
+    "difficulty": "Medium",
+    "hints": [
+      "Represented Pakistan internationally",
+      "Delivery above 161 km/h in 2003",
+      "Rawalpindi Express"
+    ]
+  },
+  {
+    "name": "Saeed Anwar",
+    "country": "Pakistan",
+    "role": "Batter",
+    "era": "Classic",
+    "difficulty": "Medium",
+    "hints": [
+      "Represented Pakistan internationally",
+      "Left-handed opener",
+      "194 against India in Chennai"
+    ]
+  },
+  {
+    "name": "Kumar Sangakkara",
+    "country": "Sri Lanka",
+    "role": "Wicketkeeper",
+    "era": "Modern",
+    "difficulty": "Easy",
+    "hints": [
+      "Represented Sri Lanka internationally",
+      "319 against Bangladesh",
+      "Four consecutive centuries in 2015 World Cup"
+    ]
+  },
+  {
+    "name": "Mahela Jayawardene",
+    "country": "Sri Lanka",
+    "role": "Batter",
+    "era": "Classic",
+    "difficulty": "Easy",
+    "hints": [
+      "Represented Sri Lanka internationally",
+      "374 against South Africa",
+      "2011 World Cup final century"
+    ]
+  },
+  {
+    "name": "Muttiah Muralitharan",
+    "country": "Sri Lanka",
+    "role": "Bowler",
+    "era": "Classic",
+    "difficulty": "Easy",
+    "hints": [
+      "Represented Sri Lanka internationally",
+      "534 ODI wickets",
+      "800 Test wickets"
+    ]
+  },
+  {
+    "name": "Lasith Malinga",
+    "country": "Sri Lanka",
+    "role": "Bowler",
+    "era": "Modern",
+    "difficulty": "Easy",
+    "hints": [
+      "Represented Sri Lanka internationally",
+      "Slingy action",
+      "Four wickets in four balls in 2007 World Cup"
+    ]
+  },
+  {
+    "name": "Sanath Jayasuriya",
+    "country": "Sri Lanka",
+    "role": "All-rounder",
+    "era": "Classic",
+    "difficulty": "Easy",
+    "hints": [
+      "Represented Sri Lanka internationally",
+      "340 against India",
+      "1996 World Cup player of tournament"
+    ]
+  },
+  {
+    "name": "Tillakaratne Dilshan",
+    "country": "Sri Lanka",
+    "role": "Batter",
+    "era": "Modern",
+    "difficulty": "Medium",
+    "hints": [
+      "Represented Sri Lanka internationally",
+      "2011 World Cup leading scorer",
+      "Dilscoop"
+    ]
+  },
+  {
+    "name": "Chaminda Vaas",
+    "country": "Sri Lanka",
+    "role": "Bowler",
+    "era": "Classic",
+    "difficulty": "Medium",
+    "hints": [
+      "Represented Sri Lanka internationally",
+      "8 for 19 against Zimbabwe",
+      "Hat-trick with first three balls in 2003 World Cup match"
+    ]
+  },
+  {
+    "name": "Aravinda de Silva",
+    "country": "Sri Lanka",
+    "role": "Batter",
+    "era": "Classic",
+    "difficulty": "Medium",
+    "hints": [
+      "Represented Sri Lanka internationally",
+      "267 against New Zealand",
+      "Century and three wickets in 1996 World Cup final"
+    ]
+  },
+  {
+    "name": "Brian Lara",
+    "country": "West Indies",
+    "role": "Batter",
+    "era": "Classic",
+    "difficulty": "Easy",
+    "hints": [
+      "Represented West Indies internationally",
+      "501 not out in first-class cricket",
+      "400 not out in Tests"
+    ]
+  },
+  {
+    "name": "Viv Richards",
+    "country": "West Indies",
+    "role": "Batter",
+    "era": "Classic",
+    "difficulty": "Easy",
+    "hints": [
+      "Represented West Indies internationally",
+      "189 not out in ODI in 1984",
+      "Antiguan Master Blaster"
+    ]
+  },
+  {
+    "name": "Chris Gayle",
+    "country": "West Indies",
+    "role": "Batter",
+    "era": "Modern",
+    "difficulty": "Easy",
+    "hints": [
+      "Represented West Indies internationally",
+      "Two Test triple centuries",
+      "175 not out in IPL"
+    ]
+  },
+  {
+    "name": "Kieron Pollard",
+    "country": "West Indies",
+    "role": "All-rounder",
+    "era": "Modern",
+    "difficulty": "Easy",
+    "hints": [
+      "Represented West Indies internationally",
+      "Six sixes against Sri Lanka in 2021",
+      "Long-time Mumbai Indians all-rounder"
+    ]
+  },
+  {
+    "name": "Andre Russell",
+    "country": "West Indies",
+    "role": "All-rounder",
+    "era": "Modern",
+    "difficulty": "Easy",
+    "hints": [
+      "Represented West Indies internationally",
+      "IPL MVP in 2015 and 2019",
+      "Dre Russ"
+    ]
+  },
+  {
+    "name": "Dwayne Bravo",
+    "country": "West Indies",
+    "role": "All-rounder",
+    "era": "Modern",
+    "difficulty": "Medium",
+    "hints": [
+      "Represented West Indies internationally",
+      "Purple Caps in 2013 and 2015",
+      "Song Champion"
+    ]
+  },
+  {
+    "name": "Courtney Walsh",
+    "country": "West Indies",
+    "role": "Bowler",
+    "era": "Classic",
+    "difficulty": "Medium",
+    "hints": [
+      "Represented West Indies internationally",
+      "Gloucestershire county bowler",
+      "First to 500 Test wickets"
+    ]
+  },
+  {
+    "name": "Curtly Ambrose",
+    "country": "West Indies",
+    "role": "Bowler",
+    "era": "Classic",
+    "difficulty": "Medium",
+    "hints": [
+      "Represented West Indies internationally",
+      "7 wickets for 1 run in Perth spell",
+      "405 Test wickets"
+    ]
+  },
+  {
+    "name": "Shakib Al Hasan",
+    "country": "Bangladesh",
+    "role": "All-rounder",
+    "era": "Modern",
+    "difficulty": "Easy",
+    "hints": [
+      "Represented Bangladesh internationally",
+      "606 runs at 2019 World Cup",
+      "Century and ten wickets in 2014 Zimbabwe Test"
+    ]
+  },
+  {
+    "name": "Tamim Iqbal",
+    "country": "Bangladesh",
+    "role": "Batter",
+    "era": "Modern",
+    "difficulty": "Easy",
+    "hints": [
+      "Represented Bangladesh internationally",
+      "Consecutive Test centuries in England in 2010",
+      "First Bangladesh men's T20I century"
+    ]
+  },
+  {
+    "name": "Mushfiqur Rahim",
+    "country": "Bangladesh",
+    "role": "Wicketkeeper",
+    "era": "Modern",
+    "difficulty": "Easy",
+    "hints": [
+      "Represented Bangladesh internationally",
+      "Test debut at Lord's in 2005",
+      "First Bangladesh Test double century"
+    ]
+  },
+  {
+    "name": "Mustafizur Rahman",
+    "country": "Bangladesh",
+    "role": "Bowler",
+    "era": "Modern",
+    "difficulty": "Easy",
+    "hints": [
+      "Represented Bangladesh internationally",
+      "11 wickets in first two ODIs",
+      "The Fizz"
+    ]
+  },
+  {
+    "name": "Rashid Khan",
+    "country": "Afghanistan",
+    "role": "Bowler",
+    "era": "Modern",
+    "difficulty": "Easy",
+    "hints": [
+      "Represented Afghanistan internationally",
+      "7 for 18 against West Indies",
+      "2024 T20 World Cup semifinal captain"
+    ]
+  },
+  {
+    "name": "Mohammad Nabi",
+    "country": "Afghanistan",
+    "role": "All-rounder",
+    "era": "Modern",
+    "difficulty": "Easy",
+    "hints": [
+      "Represented Afghanistan internationally",
+      "Played inaugural Afghanistan Test",
+      "The President"
+    ]
+  },
+  {
+    "name": "Mujeeb Ur Rahman",
+    "country": "Afghanistan",
+    "role": "Bowler",
+    "era": "Modern",
+    "difficulty": "Easy",
+    "hints": [
+      "Represented Afghanistan internationally",
+      "ODI debut at 16",
+      "Mystery spinner with five wickets against Zimbabwe in 2018"
+    ]
+  },
+  {
+    "name": "Rahmanullah Gurbaz",
+    "country": "Afghanistan",
+    "role": "Wicketkeeper",
+    "era": "Modern",
+    "difficulty": "Easy",
+    "hints": [
+      "Represented Afghanistan internationally",
+      "ODI debut century against Ireland",
+      "KKR keeper in 2024 IPL final"
+    ]
+  },
+  {
+    "name": "Andy Flower",
+    "country": "Zimbabwe",
+    "role": "Wicketkeeper",
+    "era": "Classic",
+    "difficulty": "Easy",
+    "hints": [
+      "Represented Zimbabwe internationally",
+      "232 not out at Nagpur",
+      "Coached England to 2010 World T20 title"
+    ]
+  },
+  {
+    "name": "Heath Streak",
+    "country": "Zimbabwe",
+    "role": "All-rounder",
+    "era": "Classic",
+    "difficulty": "Easy",
+    "hints": [
+      "Represented Zimbabwe internationally",
+      "216 Test wickets",
+      "Former captain from Bulawayo"
+    ]
+  },
+  {
+    "name": "Paul Stirling",
+    "country": "Ireland",
+    "role": "Batter",
+    "era": "Modern",
+    "difficulty": "Easy",
+    "hints": [
+      "Represented Ireland internationally",
+      "177 against Canada in ODI",
+      "Opening batter from Belfast"
+    ]
+  }
+]
