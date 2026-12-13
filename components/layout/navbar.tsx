@@ -7,7 +7,7 @@ import AuthButton from '@/components/layout/auth-button'
 const links = [
   { href: '/articles', label: 'Articles', icon: Newspaper },
   { href: '/quiz', label: 'Quiz Arena', icon: Gamepad2 },
-  { href: '/tools', label: 'Cricket Tools', icon: Calculator },
+  { href: '/calculators', label: 'Calculators', icon: Calculator },
   { href: '/tournaments', label: 'Tournaments', icon: Calculator },
   { href: '/games', label: 'Games', icon: Gamepad2 },
   { href: '/history', label: 'History', icon: Newspaper },

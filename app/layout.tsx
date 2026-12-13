@@ -9,7 +9,7 @@ export const metadata: Metadata = {
     template: '%s | CricketIQ',
   },
   description:
-    'THE SMARTER SIDE OF CRICKET. Stories. Quizzes. Analytics. Cricket Tools.',
+    'THE SMARTER SIDE OF CRICKET. Stories. Quizzes. Analytics. Cricket Calculators.',
 }
 
 export default function RootLayout({
