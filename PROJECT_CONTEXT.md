@@ -61,3 +61,10 @@ Demo rows have `is_demo = true` so they can be removed before launch.
 ## Phase 7.1 implementation
 - Protected /admin overview implemented: features/admin/auth.ts checks authenticated user and is_admin RPC; app/admin/page.tsx shows database counts; auth-button.tsx exposes Admin link only to active admins.
 - No schema changes. Local build, role/access testing and count verification pending. Article/quiz CRUD, image upload and bulk import not implemented yet.
+
+
+## Admin and theme update
+- Added persistent light/dark toggle, CSS theme tokens and cricket-ball navbar branding.
+- Admin routes: /admin/articles (create/edit/publish), /admin/quiz (create/publish), /admin/categories (create categories/tags), /admin/users (profile status only). All use requireAdmin.
+- Apply migration 0010_admin_quiz.sql before creating questions; atomic invoker RPC checks admin and inserts options and answer key together.
+- Pending: bulk import, full edit/delete workflows, image storage, article tag assignment, analytics, pagination, access enforcement for inactive regular users, full build and browser/security testing. Do not mark Phase 7 complete.
