@@ -8,4 +8,10 @@ export interface Article {
   publishedAt: string // ISO date or timestamp from the database
   readMinutes: number
   format: string | null
+  categorySlug?: string
+  authorId?: string | null
+  updatedAt?: string
+  coverImage?: string | null
+  views?: number
+  recentViews?: number
 }

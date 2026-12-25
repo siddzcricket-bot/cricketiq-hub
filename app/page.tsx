@@ -40,7 +40,6 @@ export default function HomePage() {
         </Suspense>
       </section>
 
-      <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{[['Tournament manager','/tournaments','Fixtures, scores and points tables'],['Cricket calculators','/calculators','NRR, run rates and more'],['Daily challenge','/games/daily','Ten questions'],['Guess the cricketer','/games/guess','Progressive clues'],['Auction simulator','/games/auction','Build a squad'],['On this day','/history','Cricket history']].map(([name,href,desc])=><Link key={href} href={href} className="rounded-xl border border-navy-700 bg-navy-900 p-5 hover:border-orange-500"><h2 className="text-xl font-bold text-blue-400">{name}</h2><p className="text-ink-400">{desc}</p></Link>)}</section>
       {/* Latest articles: streamed from the database */}
       <Suspense
         fallback={
@@ -53,6 +52,8 @@ export default function HomePage() {
       >
         <HomeLatest />
       </Suspense>
+
+      <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{[['Tournament manager','/tournaments','Fixtures, scores and points tables'],['Cricket calculators','/calculators','NRR, run rates and more'],['Daily challenge','/games/daily','Ten questions'],['Guess the cricketer','/games/guess','Progressive clues'],['Auction simulator','/games/auction','Build a squad'],['On this day','/history','Cricket history']].map(([name,href,desc])=><Link key={href} href={href} className="rounded-xl border border-navy-700 bg-navy-900 p-5 hover:border-orange-500"><h2 className="text-xl font-bold text-blue-400">{name}</h2><p className="text-ink-400">{desc}</p></Link>)}</section>
 
       {/* Modules: static */}
       <section aria-labelledby="play-heading">

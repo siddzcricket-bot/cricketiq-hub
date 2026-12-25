@@ -13,6 +13,8 @@ export default async function AuthButton() {
     const { data: isAdmin } = await supabase.rpc('is_admin')
     return (
       <div className="flex items-center gap-2">
+        <Link href="/bookmarks" className="rounded-md px-2 py-2 text-ink-400 hover:bg-navy-800">Saved</Link>
+        <Link href="/contributor" className="rounded-md px-2 py-2 text-blue-400 hover:bg-navy-800">Contributor</Link>
         {isAdmin === true && <Link href="/admin" className="rounded-md px-3 py-2 text-orange-400 hover:bg-navy-800">Admin</Link>}
       <form action={signOut}>
         <button

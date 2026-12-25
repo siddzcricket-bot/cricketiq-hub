@@ -1,4 +1,4 @@
-export const PAGE_SIZE = 6
+export const PAGE_SIZE = 24
 
 export const FORMAT_OPTIONS = [
   { value: 'test', label: 'Test' },
@@ -16,7 +16,10 @@ export type ArchiveFilters = {
   category: string | null
   format: FormatValue | null
   query: string
-  sort: 'newest' | 'oldest'
+  author: string | null
+  from: string | null
+  to: string | null
+  sort: 'newest' | 'oldest' | 'views'
   page: number
 }
 
@@ -35,7 +38,10 @@ export function parseArchiveParams(raw: RawSearchParams): ArchiveFilters {
     category: /^[a-z0-9-]{1,60}$/.test(categoryValue) ? categoryValue : null,
     format: FORMAT_OPTIONS.find((option) => option.value === formatValue)?.value ?? null,
     query: queryValue.slice(0, 100).trim(),
-    sort: sortValue === 'oldest' ? 'oldest' : 'newest',
+    from: /^\d{4}-\d{2}-\d{2}$/.test(first(raw.from)??'') ? first(raw.from)! : null,
+    to: /^\d{4}-\d{2}-\d{2}$/.test(first(raw.to)??'') ? first(raw.to)! : null,
+    author: /^[0-9a-f-]{36}$/i.test(first(raw.author)??'') ? first(raw.author)! : null,
+    sort: sortValue === 'oldest' || sortValue === 'views' ? sortValue : 'newest',
     page: Math.max(1, Number.parseInt(pageValue, 10) || 1),
   }
 }
@@ -48,6 +54,9 @@ export function archiveHref(
   const merged = { ...filters, ...changes }
   const params = new URLSearchParams()
 
+  if(merged.from) params.set('from',merged.from)
+  if(merged.to) params.set('to',merged.to)
+  if (merged.author) params.set('author',merged.author)
   if (merged.category) params.set('category', merged.category)
   if (merged.format) params.set('format', merged.format)
   if (merged.query) params.set('q', merged.query)

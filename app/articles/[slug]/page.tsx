@@ -1,5 +1,6 @@
 import { Suspense } from 'react'
 import type { Metadata } from 'next'
+import { SITE_URL } from '@/lib/site'
 import ArticleView from '@/components/articles/article-view'
 import { getArticleBySlug } from '@/features/articles/detail-queries'
 
@@ -19,10 +20,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title,
     description,
+    alternates:{canonical:SITE_URL+"/articles/"+article.slug},
+    twitter:{card:"summary_large_image",title,description,images:article.coverImage?[article.coverImage]:undefined},
     openGraph: {
       title,
       description,
       type: 'article',
+      url:SITE_URL+'/articles/'+article.slug,
+      authors:[article.author],
+      images:article.coverImage?[article.coverImage]:undefined,
       publishedTime: article.publishedAt,
     },
   }

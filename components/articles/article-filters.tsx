@@ -4,13 +4,14 @@ import { FORMAT_OPTIONS, type ArchiveFilters } from '@/features/articles/filters
 type Props = {
   filters: ArchiveFilters
   categories: { name: string; slug: string }[]
+  authors: { user_id:string;name:string }[]
 }
 
 const fieldClass =
   'w-full rounded-md border border-navy-700 bg-navy-950 px-3 py-2 text-sm outline-none focus:border-blue-500'
 
 // A plain HTML form: submitting it reloads the page with the filters in the URL.
-export default function ArticleFilters({ filters, categories }: Props) {
+export default function ArticleFilters({ filters, categories, authors }: Props) {
   return (
     <form
       method="get"
@@ -67,9 +68,13 @@ export default function ArticleFilters({ filters, categories }: Props) {
         <select id="sort" name="sort" defaultValue={filters.sort} className={fieldClass}>
           <option value="newest">Newest first</option>
           <option value="oldest">Oldest first</option>
+          <option value="views">Most viewed</option>
         </select>
       </div>
 
+      <label className="block text-sm text-ink-400">Author<select name="author" defaultValue={filters.author??""} className={fieldClass}><option value="">All authors</option>{authors.map(a=><option key={a.user_id} value={a.user_id}>{a.name}</option>)}</select></label>
+      <label className="block text-sm text-ink-400">Published from<input type="date" name="from" defaultValue={filters.from??""} className={fieldClass}/></label>
+      <label className="block text-sm text-ink-400">Published to<input type="date" name="to" defaultValue={filters.to??""} className={fieldClass}/></label>
       <div className="flex items-end gap-3 sm:col-span-2 lg:col-span-5">
         <button
           type="submit"

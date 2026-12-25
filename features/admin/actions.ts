@@ -207,3 +207,17 @@ export async function setAccount(f: FormData) {
   if (error) throw new Error(error.message)
   revalidatePath('/admin/users')
 }
+
+// Deleting a tag removes only its article links; articles themselves are retained.
+export async function manageTag(f:FormData){
+  const {supabase}=await requireAdmin()
+  const id=val(f,'id'),action=val(f,'action'),name=val(f,'name'),slug=val(f,'slug')
+  if(action==='delete'){
+    if(!/^\d{1,12}$/.test(id))throw Error('Invalid tag')
+    const {error}=await supabase.from('tags').delete().eq('id',id);if(error)throw Error(error.message)
+  }else{
+    if(!name||name.length>100||!SLUG.test(slug)||slug.length>100)throw Error('Invalid tag name or slug')
+    const {error}=id?await supabase.from('tags').update({name,slug}).eq('id',id):await supabase.from('tags').insert({name,slug});if(error)throw Error(error.message)
+  }
+  revalidatePath('/admin/tags');revalidateArticles()
+}

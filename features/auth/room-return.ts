@@ -1,7 +1,9 @@
 // Only validated local room paths can be preserved through sign-in. Never
 // accept a caller-supplied external redirect.
 export function safeRoomReturn(value:unknown):string {
-  if(typeof value!=='string'||!value.startsWith('/rooms')||value.length>200)return '/'
+  if(typeof value!=='string'||value.length>200)return '/'
+  if(value==='/contributor'||value==='/bookmarks')return value
+  if(value==='/games/auction/automatic'||/^\/games\/auction\/automatic\?mode=(solo|multi)$/.test(value)||/^\/games\/auction\/automatic\?game=[0-9a-f-]{36}$/i.test(value))return value
   try{
     const url=new URL(value,'https://local.invalid')
     if(url.origin!=='https://local.invalid'||url.pathname!=='/rooms')return '/'

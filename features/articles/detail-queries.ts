@@ -19,10 +19,10 @@ export const getArticleBySlug = cache(async (slug: string): Promise<ArticleDetai
   const supabase = createPublicClient()
 
   const { data, error } = await supabase
-    .from('articles')
+    .from('article_public_catalog')
     .select(`${ARTICLE_COLUMNS}, category_id, seo_title, seo_description`)
     .eq('slug', slug)
-    .eq('status', 'published')
+    
     .maybeSingle()
 
   if (error) {
@@ -49,13 +49,13 @@ export const getRelatedArticles = cache(
     const supabase = createPublicClient()
 
     const { data, error } = await supabase
-      .from('articles')
+      .from('article_public_catalog')
       .select(ARTICLE_COLUMNS)
-      .eq('status', 'published')
+      
       .eq('category_id', categoryId)
       .neq('id', Number(excludeId))
       .order('published_at', { ascending: false })
-      .limit(3)
+      .limit(6)
 
     if (error) {
       throw new Error(`Could not load related articles: ${error.message}`)
