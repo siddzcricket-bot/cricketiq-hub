@@ -7,7 +7,7 @@ export default function CategoryTabs({ tabs, label }: { tabs: Tab[]; label: stri
     <nav aria-label={label} className="flex flex-wrap gap-2">
       {tabs.map((tab) => (
         <Link
-          key={tab.label}
+          key={tab.href}
           href={tab.href}
           aria-current={tab.active ? 'page' : undefined}
           className={`rounded-full border px-3 py-1.5 text-sm transition ${

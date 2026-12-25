@@ -80,3 +80,10 @@ Demo rows have `is_demo = true` so they can be removed before launch.
 ## Multiplayer room prototype
 - Migration 0011 and /rooms frontend committed. Host creates rooms; join by UUID; owners/co-owners assigned by user UUID; custom pool, nominations, bids, sold/unsold and all squads visible. Role-based SVG avatars. Tournament host saves fixtures and innings results; viewers read only.
 - Polling every 2.5 seconds, not Realtime subscriptions. Official IPL dataset, scorer delegation, full scorecards, scheduling independently of results, security and runtime tests pending. Migration must be applied manually after review. Existing local modes retained.
+
+
+## Quiz Admin (Phase 7.3)
+- Quiz list follows the Article Admin pattern. URL/filter helpers: features/admin/quiz-list-params.ts; paginated queries and counts: features/admin/quiz-list.ts; protected saves and publication: features/admin/quiz-actions.ts.
+- Bulk publication uses a single filtered database UPDATE (not a client-side loop or the current page only); selected and all-matching scopes are explicit, and the server verifies admin access and request inputs.
+- Migration 0016_admin_quiz_lists.sql adds admin_quiz_category_counts and admin_update_quiz using caller permissions and existing admin RLS. Apply it before deployment; no service-role key required. The existing 0010 creation RPC and CSV import are retained.
+- Unpublishing preserves questions and saved answers. Permanent deletion is deliberately not exposed in this workflow because deleting a question cascades to its saved quiz answers.

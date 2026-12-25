@@ -15,5 +15,9 @@ export async function importQuiz(rows: Record<string,string>[], publish:boolean)
  results.push({ok:!error,message:error?.message??'Imported'})
  }
  revalidatePath('/admin/quiz')
+ revalidatePath('/admin')
+ revalidatePath('/quiz')
+ revalidatePath('/quiz/play')
  return results
 }
+

@@ -1,7 +1,104 @@
-// Protected question creation and publication management view.
+// Protected Quiz Admin list, using the same controls and layout as Articles.
 import { Suspense } from 'react'
+import Link from 'next/link'
+import { Plus, Upload } from 'lucide-react'
 import { requireAdmin } from '@/features/admin/auth'
-import { addQuestion,toggleQuestion } from '@/features/admin/quiz-actions'
-const field='w-full rounded border border-navy-700 bg-navy-800 p-2'
-async function Quiz(){const {supabase}=await requireAdmin();const [q,c]=await Promise.all([supabase.from('quiz_questions').select('id,question_text,is_published').order('id',{ascending:false}).limit(100),supabase.from('quiz_categories').select('id,name')]);if(q.error||c.error)throw new Error('Unable to load quiz data');return <div className="grid gap-5 lg:grid-cols-2"><section>{q.data?.map(x=><form key={x.id} action={toggleQuestion} className="border-b border-navy-700 p-3"><p>{x.question_text}</p><input type="hidden" name="id" value={x.id}/><input type="hidden" name="published" value={String(!x.is_published)}/><button className="text-blue-400">{x.is_published?'Unpublish':'Publish'}</button></form>)}</section><form action={addQuestion} className="space-y-3"><h2 className="font-bold">New question</h2><textarea name="question" required placeholder="Question" className={field}/>{[1,2,3,4].map(i=><input key={i} name={'option'+i} required placeholder={'Option '+i} className={field}/>)}<label>Correct option<select name="correct" className={field}>{[1,2,3,4].map(i=><option key={i}>{i}</option>)}</select></label><textarea name="explanation" required placeholder="Explanation" className={field}/><label>Category<select name="category_id" className={field}><option value="">None</option>{c.data?.map(x=><option key={x.id} value={x.id}>{x.name}</option>)}</select></label>{Object.entries({era:['','1970s','1980s','1990s','2000s','2010s','2020s'],format:['','test','odi','t20i','t20_league','other'],difficulty:['beginner','intermediate','advanced','expert','legend']}).map(([k,v])=><label key={k}>{k}<select name={k} className={field}>{v.map(x=><option key={x}>{x}</option>)}</select></label>)}<label><input type="checkbox" name="published"/> Publish immediately</label><button className="block rounded bg-blue-500 p-2 text-white">Save question</button></form></div>}
-export default function Page(){return <div className="mx-auto max-w-6xl p-5"><a href="/admin">← Dashboard</a><h1 className="text-2xl font-bold">Quiz management</h1><a href="/admin/quiz/import" className="inline-block rounded bg-blue-500 p-2 text-white">Bulk import CSV</a><Suspense fallback="Loading…"><Quiz/></Suspense></div>}
+import { ADMIN_PAGE_SIZE, first, type RawParams } from '@/features/admin/list-params'
+import { getAdminQuizQuestions, getQuizAdminTotals, getQuizCategoryTabs } from '@/features/admin/quiz-list'
+import { parseQuizFilters, quizListHref } from '@/features/admin/quiz-list-params'
+import CategoryTabs, { type Tab } from '@/components/admin/category-tabs'
+import AdminPagination from '@/components/admin/admin-pagination'
+import QuizFilterForm from '@/components/admin/quiz-filter-form'
+import QuizQuestionTable from '@/components/admin/quiz-question-table'
+
+export const metadata = { title: 'Quiz questions | Admin', robots: { index: false, follow: false } }
+
+async function Content({ searchParams }: { searchParams: Promise<RawParams> }) {
+  const raw = await searchParams
+  const filters = parseQuizFilters(raw)
+  const { supabase } = await requireAdmin()
+  const [{ rows, total }, tabs, totals] = await Promise.all([
+    getAdminQuizQuestions(supabase, filters),
+    getQuizCategoryTabs(supabase, filters),
+    getQuizAdminTotals(supabase),
+  ])
+
+  const tabItems: Tab[] = [
+    { label: 'All', count: tabs.total, href: quizListHref(filters, { category: '', page: 1 }), active: !filters.category },
+    ...tabs.categories.map((category) => ({
+      label: category.name,
+      count: category.count,
+      href: quizListHref(filters, { category: String(category.id), page: 1 }),
+      active: filters.category === String(category.id),
+    })),
+    { label: 'Uncategorised', count: tabs.uncategorised, href: quizListHref(filters, { category: 'none', page: 1 }), active: filters.category === 'none' },
+  ]
+
+  const notices = first(raw.notice)
+  const changed = /^\d+$/.test(first(raw.changed)) ? Number(first(raw.changed)) : 0
+  const notice = notices === 'saved'
+    ? 'Question saved.'
+    : notices === 'published' || notices === 'unpublished'
+      ? `${changed} ${changed === 1 ? 'question' : 'questions'} ${notices}.`
+      : null
+
+  return (
+    <div className="space-y-5">
+      {notice && <p role="status" className="rounded-lg border border-green-500/40 bg-green-500/10 px-4 py-2 text-sm text-green-400">{notice}</p>}
+
+      <div className="grid gap-3 sm:grid-cols-3">
+        {([
+          { label: 'Total questions', count: totals.all, status: 'all', color: 'text-blue-400' },
+          { label: 'Published', count: totals.published, status: 'published', color: 'text-green-400' },
+          { label: 'Draft / unpublished', count: totals.drafts, status: 'draft', color: 'text-orange-400' },
+        ] as const).map((card) => (
+          <Link key={card.status} href={quizListHref(parseQuizFilters({}), { status: card.status })}
+            className="rounded-xl border border-navy-700 bg-navy-900 p-5 transition hover:border-blue-500/60">
+            <p className="text-sm text-ink-400">{card.label}</p>
+            <p className={`mt-2 text-3xl font-bold ${card.color}`}>{card.count.toLocaleString('en-IN')}</p>
+          </Link>
+        ))}
+      </div>
+
+      <CategoryTabs tabs={tabItems} label="Quiz categories" />
+      <QuizFilterForm filters={filters} categories={tabs.categories} />
+      <p className="text-sm text-ink-400" aria-live="polite">{total.toLocaleString('en-IN')} {total === 1 ? 'question' : 'questions'} found</p>
+
+      {rows.length === 0 ? (
+        <div className="rounded-xl border border-navy-700 bg-navy-900 p-10 text-center text-ink-400">
+          No questions match this page and filters.{' '}
+          <Link href="/admin/quiz" className="text-blue-400 hover:text-blue-300">Reset filters</Link>
+        </div>
+      ) : (
+        // Clear the client selection whenever the filters, page or row results change.
+        <QuizQuestionTable key={JSON.stringify([filters, rows.map((row) => [row.id, row.is_published]), notices, changed])}
+          rows={rows} total={total} filters={filters} />
+      )}
+
+      <AdminPagination page={filters.page} total={total} pageSize={ADMIN_PAGE_SIZE}
+        hrefFor={(page) => quizListHref(filters, { page })} />
+    </div>
+  )
+}
+
+export default function Page({ searchParams }: { searchParams: Promise<RawParams> }) {
+  return (
+    <div className="mx-auto max-w-7xl space-y-6 px-4 py-8">
+      <Link href="/admin" className="text-sm text-blue-400 hover:text-blue-300">← Dashboard</Link>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h1 className="text-2xl font-extrabold">Quiz questions</h1>
+        <div className="flex flex-wrap gap-2">
+          <Link href="/admin/quiz/import" className="flex items-center gap-1.5 rounded-md border border-blue-500 px-4 py-2 text-sm font-semibold text-blue-400 transition hover:bg-blue-500/10">
+            <Upload size={16} aria-hidden="true" /> Bulk import CSV
+          </Link>
+          <Link href="/admin/quiz/new" className="flex items-center gap-1.5 rounded-md bg-orange-500 px-4 py-2 text-sm font-semibold text-white transition hover:bg-orange-400">
+            <Plus size={16} aria-hidden="true" /> New question
+          </Link>
+        </div>
+      </div>
+      <Suspense fallback={<p className="text-ink-400">Loading quiz questions…</p>}>
+        <Content searchParams={searchParams} />
+      </Suspense>
+    </div>
+  )
+}

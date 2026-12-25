@@ -53,3 +53,12 @@
 ## Multiplayer room prototype
 - Migration 0011 and /rooms frontend committed. Host creates rooms; join by UUID; owners/co-owners assigned by user UUID; custom pool, nominations, bids, sold/unsold and all squads visible. Role-based SVG avatars. Tournament host saves fixtures and innings results; viewers read only.
 - Polling every 2.5 seconds, not Realtime subscriptions. Official IPL dataset, scorer delegation, full scorecards, scheduling independently of results, security and runtime tests pending. Migration must be applied manually after review. Existing local modes retained.
+
+
+## Phase 7.3: Quiz Admin list and bulk publication
+- Article-style question bank at /admin/quiz: global totals, filter-aware category tabs, search, status/category/era/format/difficulty filters, sorting and 20-question server-side pagination.
+- New /admin/quiz/new and /admin/quiz/[id]/edit pages, with validated options and correct answer, draft and published save actions. Editing preserves existing option IDs and does not rewrite stored attempt scores.
+- Individual and bulk publication support selected rows, the current page, or all questions matching the filters. Bulk operations require confirmation, update only publication and modification timestamps, and never delete questions or quiz history.
+- Existing CSV import retained; imports and publication refresh admin/public quiz routes. Public overview and question selection paginate the bank so published rows beyond Supabase's response limit remain eligible.
+- Apply 0016_admin_quiz_lists.sql in Supabase before using the refreshed quiz dashboard and editor. Migration adds admin-only category counts and atomic question editing; existing quiz rows and RLS policies are unchanged.
+- Validation: production build, TypeScript and ESLint passed in local workspace; 15 regression tests (6 quiz list/publication tests plus 9 DLS tests) and isolated PostgreSQL migration/RLS checks passed. Live Supabase and browser verification still pending.

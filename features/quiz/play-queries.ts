@@ -20,8 +20,8 @@ function shuffle<T>(items: T[]): T[] {
 
 // Picks random published questions that match the filters.
 // The explanation and the correct answer are deliberately NOT selected here.
-// Note: this loads every matching question, then picks randomly. That is fine for a few
-// hundred questions; if the bank grows into the thousands, pick ids in the database instead.
+// Scan bounded pages of eligible IDs first, then fetch only the randomly selected
+// questions and their options. Newly published rows past the API limit are eligible too.
 export async function getPlayQuestions(filters: PlayFilters): Promise<PlayQuestion[]> {
   const supabase = createPublicClient()
 
@@ -41,21 +41,40 @@ export async function getPlayQuestions(filters: PlayFilters): Promise<PlayQuesti
     categoryId = category.id
   }
 
-  let request = supabase
+  // Keep the candidate scan lightweight and avoid fetching answer text for every row.
+  const candidateIds: number[] = []
+  let lastId = 0
+  while (true) {
+    let request = supabase.from('quiz_questions')
+      .select('id, quiz_options(id)')
+      .eq('is_published', true)
+      .gt('id', lastId)
+
+    if (categoryId !== null) request = request.eq('category_id', categoryId)
+    if (filters.era) request = request.eq('era', filters.era)
+    if (filters.format) request = request.eq('format', filters.format)
+    if (filters.difficulty) request = request.eq('difficulty', filters.difficulty)
+
+    const { data, error } = await request.order('id').limit(500)
+    if (error) throw new Error(`Could not load quiz questions: ${error.message}`)
+    const batch = (data ?? []) as { id: number; quiz_options: { id: number }[] }[]
+    if (batch.length === 0) break
+
+    for (const row of batch) {
+      if (row.quiz_options.length === 4) candidateIds.push(row.id)
+    }
+    lastId = batch[batch.length - 1].id
+  }
+
+  const ids = shuffle(candidateIds).slice(0, filters.count)
+  if (ids.length === 0) return []
+  const { data, error } = await supabase
     .from('quiz_questions')
     .select('id, question_text, difficulty, quiz_options(id, option_text, option_order)')
     .eq('is_published', true)
+    .in('id', ids)
 
-  if (categoryId !== null) request = request.eq('category_id', categoryId)
-  if (filters.era) request = request.eq('era', filters.era)
-  if (filters.format) request = request.eq('format', filters.format)
-  if (filters.difficulty) request = request.eq('difficulty', filters.difficulty)
-
-  const { data, error } = await request
-
-  if (error) {
-    throw new Error(`Could not load quiz questions: ${error.message}`)
-  }
+  if (error) throw new Error(`Could not load quiz questions: ${error.message}`)
 
   const questions = ((data ?? []) as unknown as QuestionRow[])
     // A playable question needs exactly four options.
