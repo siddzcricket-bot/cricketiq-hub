@@ -92,3 +92,7 @@
 - Right-side-only four-window carousel auto-rotates; original left header/buttons retained. Homepage expanded with 12 latest and 6 trending articles, published same-day events, categories and contributor profiles. Archive now 24 per page, improved filters and related articles. History CMS seeds six original + eight source-linked events; bulk CSV imports drafts for moderation.
 - Migrations 0019 then 0020 required. No live Supabase changes were applied and no production dependencies added. View counts start from deployment; bot simulation progresses while at least one game participant is connected (offline games resume on read). Analytics and score assessment are estimates.
 - Validation: 38 unit/regression tests, isolated PGlite integration tests for both editorial access and automatic IPL simulation; production build, TypeScript, lint verified locally. Live Supabase/Storage deployment and visual multi-device browser testing remain pending.
+
+## Header navigation hotfix
+- Restored one-line desktop branding/navigation with compact spacing, including signed-in Saved, Contributor and Admin actions. Narrow screens now have an accessible Menu disclosure rather than wrapping the navigation under the logo.
+- Header hover, keyboard-focus and icon foregrounds use theme-aware tokens; sign-in keeps a contrasting white label on a darker blue background. Auth authorization remains server-side. No database migration.
