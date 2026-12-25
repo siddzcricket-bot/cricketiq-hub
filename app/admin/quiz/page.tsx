@@ -82,7 +82,7 @@ async function Content({ searchParams }: { searchParams: Promise<RawParams> }) {
       </div>
       {rows.length === 0 ? (
         <div className="rounded-xl border border-navy-700 bg-navy-900 p-10 text-center text-ink-400">
-          No questions match this page and filters. <Link href={trash ? '/admin/quiz?view=trash' : '/admin/quiz'} className="text-blue-400 hover:underline">Reset filters</Link>
+          No questions match this page and filters. <Link href={trash ? '/admin/quiz?view=trash' : '/admin/quiz'} className="text-blue-400 cricket-inline-action">Reset filters</Link>
         </div>
       ) : <QuizQuestionTable key={JSON.stringify([filters, rows.map((row) => [row.id, row.is_published, row.updated_at]), notices, changed])}
           rows={rows} total={total} filters={filters} categories={tabs.categories} />}

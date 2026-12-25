@@ -58,7 +58,7 @@ export default function QuizImportReference({ categories }: { categories: QuizCa
           <button type="button" onClick={() => downloadCsv('cricketiq-category-ids.csv', toQuizCsv(
             ['category_id', 'name', 'type', 'active'],
             categories.map((category) => [category.id, category.name, category.type, String(category.is_active)]),
-          ))} className="inline-flex items-center gap-2 text-xs font-semibold text-blue-400 hover:underline">
+          ))} className="inline-flex items-center gap-2 text-xs font-semibold text-blue-400 cricket-inline-action">
             <Download size={15} /> Download category IDs
           </button>
           <div className="max-h-56 overflow-auto rounded-md border border-navy-700">

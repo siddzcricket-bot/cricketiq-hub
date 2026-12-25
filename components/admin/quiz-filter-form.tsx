@@ -73,7 +73,7 @@ export default function QuizFilterForm({ filters, categories, now }: {
       <div>
         <label htmlFor="batch" className={label}>Import batch ID</label>
         <input id="batch" name="batch" defaultValue={filters.batch} className={field} placeholder="All, numeric ID or none" pattern="(?:[1-9][0-9]{0,15}|none)?" />
-        <p className="mt-1 text-xs text-ink-400"><Link href="/admin/quiz/history" className="text-blue-400 hover:underline">Find batch IDs in Import History</Link>; use none for untracked.</p>
+        <p className="mt-1 text-xs text-ink-400"><Link href="/admin/quiz/history" className="text-blue-400 cricket-inline-action">Find batch IDs in Import History</Link>; use none for untracked.</p>
       </div>
       <div className="sm:col-span-2 lg:col-span-4 border-t border-navy-700 pt-3">
         <p className="mb-2 font-semibold text-sm">Added date & time (IST)</p>

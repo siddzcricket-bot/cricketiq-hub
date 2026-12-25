@@ -331,7 +331,7 @@ export default function ImportForm({ categories }: { categories: QuizCategory[] 
                 </div>
               </div>
             )}
-            {batchId && <p className="text-sm text-ink-400">Import batch: <Link href={`/admin/quiz/history?batch=${batchId}`} className="font-semibold text-blue-400 hover:underline">IMP-{batchId}</Link> · Stored in Import History</p>}
+            {batchId && <p className="text-sm text-ink-400">Import batch: <Link href={`/admin/quiz/history?batch=${batchId}`} className="font-semibold text-blue-400 cricket-inline-action">IMP-{batchId}</Link> · Stored in Import History</p>}
             <div className="flex flex-wrap items-center gap-3">
               {!started && (
                 <button type="button" disabled={!ready.length} onClick={() => void runImport()}

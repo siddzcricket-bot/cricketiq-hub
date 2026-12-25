@@ -190,7 +190,7 @@ export default function GuessPlayerPage() {
               </button>
             </div>
           )}
-          <button className="text-sm underline" onClick={() => {
+          <button className="text-sm cricket-inline-action" onClick={() => {
             if (confirm('End this round and change categories?')) setQuestions([])
           }}>Exit challenge</button>
         </section>
@@ -198,3 +198,4 @@ export default function GuessPlayerPage() {
     </main>
   )
 }
+

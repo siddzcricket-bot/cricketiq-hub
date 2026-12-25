@@ -12,7 +12,7 @@ import { QuizBatchControls } from '@/components/admin/quiz-management-controls'
 
 export const metadata = { title: 'Quiz import history | Admin', robots: { index: false, follow: false } }
 const size = 20
-const link = 'text-sm font-semibold text-blue-400 hover:underline'
+const link = 'text-sm font-semibold text-blue-400 cricket-inline-action'
 type Batch = {
   id: number; file_name: string; created_by_name: string | null; total_rows: number; valid_rows: number;
   imported_count: number; failed_count: number; invalid_count: number; publish_immediately: boolean;

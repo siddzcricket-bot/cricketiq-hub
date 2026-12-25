@@ -96,3 +96,6 @@
 ## Header navigation hotfix
 - Restored one-line desktop branding/navigation with compact spacing, including signed-in Saved, Contributor and Admin actions. Narrow screens now have an accessible Menu disclosure rather than wrapping the navigation under the logo.
 - Header hover, keyboard-focus and icon foregrounds use theme-aware tokens; sign-in keeps a contrasting white label on a darker blue background. Auth authorization remains server-side. No database migration.
+
+## Link styling hotfix
+- Removed site-wide link text decoration on hover and replaced individual text-decoration utilities in the public pages, games, calculators and admin controls with a consistent theme-aware text-action treatment. Existing keyboard focus outlines and hover feedback remain; no data/schema changes.

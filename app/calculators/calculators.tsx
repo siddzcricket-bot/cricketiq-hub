@@ -212,7 +212,7 @@ function DlsPanel() {
       <p className="text-sm text-ink-400">
         Official reference for comparison:{' '}
         <a
-          className="text-blue-400 underline"
+          className="text-blue-400 cricket-inline-action"
           href="https://www.icc-cricket.com/about/cricket/rules-and-regulations/duckworth-lewis-stern"
         >
           ICC Duckworth–Lewis–Stern resources
@@ -410,3 +410,4 @@ export default function CricketCalculators() {
     </div>
   )
 }
+

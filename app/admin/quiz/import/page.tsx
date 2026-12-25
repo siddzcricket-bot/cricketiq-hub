@@ -18,7 +18,7 @@ export default function Page() {
   return (
     <div className="mx-auto max-w-7xl space-y-6 px-4 py-8 sm:px-6">
       <header>
-        <Link href="/admin/quiz" className="mb-3 inline-flex items-center gap-1.5 text-sm font-medium text-blue-400 hover:underline">
+        <Link href="/admin/quiz" className="mb-3 inline-flex items-center gap-1.5 text-sm font-medium text-blue-400 cricket-inline-action">
           <ArrowLeft size={15} /> All questions
         </Link>
         <h1 className="text-3xl font-extrabold tracking-tight">Bulk quiz import</h1>

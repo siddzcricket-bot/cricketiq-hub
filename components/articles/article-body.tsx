@@ -18,7 +18,7 @@ export default function ArticleBody({ markdown }: { markdown: string }) {
           a: ({ href, children }) => (
             <a
               href={href}
-              className="text-blue-400 underline hover:text-blue-300"
+              className="text-blue-400 cricket-inline-action"
               rel="noopener noreferrer"
             >
               {children}

@@ -67,9 +67,9 @@ export default function QuizQuestionTable({ rows, total, filters, categories }: 
           <div className="space-y-1">
             <p className="font-semibold" aria-live="polite">{selectedCount.toLocaleString('en-IN')} selected</p>
             <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs">
-              <button type="button" disabled={pending} onClick={() => { setAllMatching(false); setSelected(rows.map((row) => row.id)) }} className="text-blue-400 hover:underline disabled:opacity-50">Select this page ({rows.length})</button>
-              <button type="button" disabled={pending || allMatching} onClick={() => { setAllMatching(true); setSelected([]) }} className="text-blue-400 hover:underline disabled:opacity-50">Select all {total.toLocaleString('en-IN')} matching</button>
-              <button type="button" disabled={pending || !selectedCount} onClick={clearSelection} className="text-ink-400 hover:underline disabled:opacity-50">Clear</button>
+              <button type="button" disabled={pending} onClick={() => { setAllMatching(false); setSelected(rows.map((row) => row.id)) }} className="text-blue-400 cricket-inline-action disabled:opacity-50">Select this page ({rows.length})</button>
+              <button type="button" disabled={pending || allMatching} onClick={() => { setAllMatching(true); setSelected([]) }} className="text-blue-400 cricket-inline-action disabled:opacity-50">Select all {total.toLocaleString('en-IN')} matching</button>
+              <button type="button" disabled={pending || !selectedCount} onClick={clearSelection} className="text-ink-400 cricket-inline-action disabled:opacity-50">Clear</button>
             </div>
             {allMatching && <p className="text-xs text-status-warning">All matching rows across every page are selected.</p>}
           </div>
@@ -138,7 +138,7 @@ export default function QuizQuestionTable({ rows, total, filters, categories }: 
                   <td className="p-3"><span className={`whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-semibold ${trash ? 'bg-red-500/10 text-status-error' : row.is_published ? 'bg-emerald-500/10 text-status-success' : 'bg-orange-500/10 text-status-warning'}`}>{trash ? 'Trash' : row.is_published ? 'Published' : 'Draft'}</span></td>
                   <td className="whitespace-nowrap p-3 text-ink-400">{istDate(row.created_at)}</td>
                   <td className="whitespace-nowrap p-3 tabular-nums text-ink-400">{istTime(row.created_at)}</td>
-                  <td className="whitespace-nowrap p-3">{row.import_batch_id ? <Link className="text-blue-400 hover:underline" href={quizListHref(filters, { batch:String(row.import_batch_id), page:1 })}>IMP-{row.import_batch_id}</Link> : <span className="text-xs text-ink-400">—</span>}</td>
+                  <td className="whitespace-nowrap p-3">{row.import_batch_id ? <Link className="text-blue-400 cricket-inline-action" href={quizListHref(filters, { batch:String(row.import_batch_id), page:1 })}>IMP-{row.import_batch_id}</Link> : <span className="text-xs text-ink-400">—</span>}</td>
                   <td className="whitespace-nowrap p-3 text-ink-400">{istDate(row.updated_at)}<br/><span className="text-xs">{istTime(row.updated_at)}</span></td>
                   {trash && <td className="whitespace-nowrap p-3 text-ink-400">{row.deleted_at && <>{istDate(row.deleted_at)}<br/><span className="text-xs">{istTime(row.deleted_at)}</span></>}</td>}
                   <td className="p-3">

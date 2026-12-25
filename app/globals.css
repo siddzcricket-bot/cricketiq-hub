@@ -22,9 +22,10 @@ body {
   background: var(--color-navy-950);
   color: var(--color-ink-100);
 }
-:root { color-scheme: dark; }
+:root { color-scheme: dark; --cricket-hover-filter: brightness(1.12); }
 :root[data-theme="light"] {
  color-scheme: light;
+ --cricket-hover-filter: brightness(.94);
  --color-navy-950: #f1f5f9;
  --color-navy-900: #ffffff;
  --color-navy-800: #e5edf5;
@@ -53,12 +54,29 @@ body {
   cursor: pointer;
   transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease, box-shadow 150ms ease, filter 150ms ease, transform 120ms ease;
 }
+/* Links and text-only controls use color, contrast and focus outlines rather
+   than text decoration. In particular, a clickable article must not decorate
+   its entire heading, summary and byline on hover. */
+:where(a[href], button, [role="button"], summary) {
+  text-decoration: none;
+}
+.cricket-inline-action {
+  font-weight: 600;
+  border-radius: .2rem;
+}
+.cricket-inline-action:hover:not(:disabled),
+.cricket-inline-action:focus-visible {
+  color: var(--color-ink-100);
+  background-color: color-mix(in srgb, var(--color-blue-500) 12%, transparent);
+  text-decoration: none;
+  filter: none;
+}
 @media (hover: hover) and (pointer: fine) {
   :where(button:not(:disabled), [role="button"]:not([aria-disabled="true"]), .interactive-card, a.rounded-xl[href], a.rounded-lg[href], a.rounded-md[href], summary):hover {
-    filter: brightness(1.12);
+    filter: var(--cricket-hover-filter);
     box-shadow: 0 0 0 1px color-mix(in srgb, var(--color-blue-500) 48%, transparent);
   }
-  :where(a[href]:not([class*="bg-"]):not(.auction-button)):hover { text-decoration: underline; text-underline-offset: .18em; text-decoration-color: currentColor; }
+  :where(a[href]):hover { filter: var(--cricket-hover-filter); }
   :where(tbody tr):hover { background-color: color-mix(in srgb, var(--color-blue-500) 5%, transparent); }
 }
 :where(button:not(:disabled), [role="button"]:not([aria-disabled="true"]), .interactive-card):active { transform: translateY(1px); filter: brightness(.92); }

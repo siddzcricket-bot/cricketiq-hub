@@ -120,7 +120,7 @@ export default function ArticleForm({ article, categories, tags, selectedTagIds 
                       setSlugEdited(true)
                       setSlug(suggestion)
                     }}
-                    className="font-semibold text-blue-400 underline hover:text-blue-300"
+                    className="font-semibold text-blue-400 cricket-inline-action"
                   >
                     {suggestion}
                   </button>{' '}

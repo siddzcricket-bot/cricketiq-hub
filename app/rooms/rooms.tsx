@@ -97,7 +97,7 @@ export default function Rooms({initialRoom='',initialCode='',projector=false}:{i
     try{await navigator.clipboard.writeText(window.location.origin+'/rooms?room='+id);setCopied(true);setTimeout(()=>setCopied(false),1500)}catch{setError('Unable to copy room link.')}
   }
   if(!id)return <div className="space-y-5">
-    {error&&<Notice error>{error}{/sign in|active account/i.test(error)&&<a className="ml-2 font-bold underline" href={'/login?next='+encodeURIComponent(join.trim()?'/rooms?code='+join.trim():'/rooms')}>Sign in and return to rooms</a>}</Notice>}
+    {error&&<Notice error>{error}{/sign in|active account/i.test(error)&&<a className="ml-2 font-bold cricket-inline-action" href={'/login?next='+encodeURIComponent(join.trim()?'/rooms?code='+join.trim():'/rooms')}>Sign in and return to rooms</a>}</Notice>}
     <div className="grid gap-4 md:grid-cols-2"><form className={panel+' space-y-4'} onSubmit={async e=>{e.preventDefault();if(busyRef.current)return;busyRef.current=true;setBusy(true);setError('');try{const rid=await createRoom(kind,name,kind==='tournament'?'public':visibility,schedule?new Date(schedule).toISOString():null,inviteHours);enter(rid)}catch(err){setError(errorText(err))}finally{busyRef.current=false;setBusy(false)}}}>
       <h2 className="flex items-center gap-2 text-xl font-bold"><Gavel size={22} className="text-blue-400"/> Host a room</h2>
       <label className="block text-sm text-ink-400">Room name<input required maxLength={100} placeholder="e.g. Premier League Auction" className={field+' mt-1 block w-full'} value={name} onChange={e=>setName(e.target.value)}/></label>
