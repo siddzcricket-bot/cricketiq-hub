@@ -6,9 +6,9 @@ import {
   AlertCircle, ArrowRight, CheckCircle2, Database, Download, FileSpreadsheet,
   Globe, LoaderCircle, Pause, Play, ShieldCheck, UploadCloud, X,
 } from 'lucide-react'
-import { importQuiz } from '@/features/admin/import-quiz'
+import { importQuiz, startQuizImport, recordQuizImportIssues } from '@/features/admin/import-quiz'
 import {
-  MAX_IMPORT_BYTES, MAX_IMPORT_ROWS, parseQuizCsv, quizImportBatches, toQuizCsv,
+  MAX_IMPORT_BYTES, MAX_IMPORT_ROWS, IMPORT_BATCH_SIZE, parseQuizCsv, quizImportBatches, toQuizCsv,
   validateImportQuestions, type CsvQuestion,
 } from '@/features/admin/quiz-import-validation'
 import type { QuizCategory } from '@/features/admin/quiz-list'
@@ -46,6 +46,10 @@ export default function ImportForm({ categories }: { categories: QuizCategory[] 
   const [dragging, setDragging] = useState(false)
   const [pausing, setPausing] = useState(false)
   const [results, setResults] = useState<ImportRowResult[]>([])
+  const [batchId, setBatchId] = useState('')
+  const sessionKeyRef = useRef('')
+  const batchIdRef = useRef('')
+  const invalidLoggedRef = useRef(false)
   const inputRef = useRef<HTMLInputElement>(null)
   const readingRef = useRef(false)
   const runningRef = useRef(false)
@@ -80,6 +84,10 @@ export default function ImportForm({ categories }: { categories: QuizCategory[] 
         !window.confirm('Clear this import session? Questions already imported will remain in the database.')) return
     setRows([])
     setResults([])
+    setBatchId('')
+    batchIdRef.current = ''
+    sessionKeyRef.current = ''
+    invalidLoggedRef.current = false
     setFile(null)
     setFileError('')
     setRunError('')
@@ -96,6 +104,10 @@ export default function ImportForm({ categories }: { categories: QuizCategory[] 
     setFile({ name: selected.name, size: selected.size })
     setRows([])
     setResults([])
+    setBatchId('')
+    batchIdRef.current = ''
+    sessionKeyRef.current = ''
+    invalidLoggedRef.current = false
     setFileError('')
     setRunError('')
     setPublish(false)
@@ -132,7 +144,7 @@ export default function ImportForm({ categories }: { categories: QuizCategory[] 
   }
 
   async function runImport() {
-    if (runningRef.current || readingRef.current || !ready.length || pending <= 0) return
+    if (runningRef.current || readingRef.current || !file || !ready.length || pending <= 0) return
     if (phase === 'ready' && publish &&
         !window.confirm(`Publish ${formatCount(ready.length)} validated questions immediately? Successful imports will be available for public quizzes.`)) return
 
@@ -147,15 +159,32 @@ export default function ImportForm({ categories }: { categories: QuizCategory[] 
     let processed = results.length
 
     try {
+      if (!sessionKeyRef.current) sessionKeyRef.current = crypto.randomUUID()
+      if (!batchIdRef.current) {
+        batchIdRef.current = await startQuizImport({
+          key:sessionKeyRef.current,file:file.name,total:checked.length,valid:ready.length,publish,
+        })
+        setBatchId(batchIdRef.current)
+      }
+      const id = batchIdRef.current
+      if (!invalidLoggedRef.current) {
+        const issues = checked.filter((row) => row.issues.length).map((row) => ({
+          line:row.line,question:row.record.question,issue:row.issues.join(' '),
+        }))
+        for (let start = 0; start < issues.length; start += IMPORT_BATCH_SIZE) {
+          await recordQuizImportIssues(id, issues.slice(start,start+IMPORT_BATCH_SIZE))
+          if (pauseRef.current) { setPhase('paused'); return }
+        }
+        invalidLoggedRef.current = true
+      }
       for (const batch of batches) {
-        const received = await importQuiz(batch.map((row) => row.record), publish)
+        const received = await importQuiz(id, batch.map((row) => ({line:row.line,record:row.record})))
         if (!Array.isArray(received) || received.length !== batch.length) {
           throw new Error('The server did not return a complete batch result.')
         }
         const confirmed = received.map((result, index) => ({ ...result, line: batch[index].line }))
         setResults((previous) => [...previous, ...confirmed])
         processed += confirmed.length
-
         if (pauseRef.current && processed < ready.length) {
           setPhase('paused')
           return
@@ -163,7 +192,7 @@ export default function ImportForm({ categories }: { categories: QuizCategory[] 
       }
       setPhase('complete')
     } catch {
-      setRunError('Import interrupted before the last batch could be confirmed. Completed questions are kept in Supabase. Resume to retry unconfirmed and remaining rows; existing questions will be checked for duplicates.')
+      setRunError('Import interrupted before the last batch could be confirmed. Completed questions are kept in Supabase. Resume to retry unconfirmed and remaining rows; recorded batch receipts prevent reinserting completed lines. If the batch was stopped, review it in Import History.')
       setPhase('paused')
     } finally {
       runningRef.current = false
@@ -302,6 +331,7 @@ export default function ImportForm({ categories }: { categories: QuizCategory[] 
                 </div>
               </div>
             )}
+            {batchId && <p className="text-sm text-ink-400">Import batch: <Link href={`/admin/quiz/history?batch=${batchId}`} className="font-semibold text-blue-400 hover:underline">IMP-{batchId}</Link> · Stored in Import History</p>}
             <div className="flex flex-wrap items-center gap-3">
               {!started && (
                 <button type="button" disabled={!ready.length} onClick={() => void runImport()}

@@ -8,9 +8,9 @@ async function Dashboard() {
   const results = await Promise.all([
     supabase.from('articles').select('id', { count: 'exact', head: true }),
     supabase.from('articles').select('id', { count: 'exact', head: true }).eq('status', 'published'),
-    supabase.from('quiz_questions').select('id', { count: 'exact', head: true }),
+    supabase.from('quiz_questions').select('id', { count: 'exact', head: true }).is('deleted_at', null),
     supabase.from('quiz_questions').select('id', { count: 'exact', head: true }).eq('is_published', true),
-    supabase.from('quiz_questions').select('id', { count: 'exact', head: true }).eq('is_published', false),
+    supabase.from('quiz_questions').select('id', { count: 'exact', head: true }).eq('is_published', false).is('deleted_at', null),
     supabase.from('profiles').select('id', { count: 'exact', head: true }),
     supabase.from('quiz_attempts').select('id', { count: 'exact', head: true }),
   ])

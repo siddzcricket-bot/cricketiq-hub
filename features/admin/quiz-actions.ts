@@ -3,7 +3,7 @@
 import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
 import { requireAdmin } from './auth'
-import { DIFFICULTIES, ERAS, QUIZ_FORMATS, quizConditions, quizListHref, parsePublicationRequest, validId } from './quiz-list-params'
+import { DIFFICULTIES, ERAS, QUIZ_FORMATS, quizManagementFilters, quizListHref, parseManagementRequest, validId } from './quiz-list-params'
 
 export type QuizFormState = { error?: string; values?: Record<string, string> }
 export type QuizPublicationState = { error?: string }
@@ -13,6 +13,9 @@ function revalidateQuiz() {
   revalidatePath('/admin/quiz')
   revalidatePath('/quiz')
   revalidatePath('/quiz/play')
+  revalidatePath('/admin/quiz/history')
+  revalidatePath('/admin/quiz/activity')
+  revalidatePath('/admin/quiz/duplicates')
 }
 
 // Creation and editing both write question, options and answer key atomically.
@@ -47,42 +50,42 @@ export async function saveQuestion(_prev: QuizFormState, form: FormData): Promis
     published: values.status === 'published',
   }
 
-  const { error } = values.id
-    ? await supabase.rpc('admin_update_quiz', { p_id: Number(values.id), p })
-    : await supabase.rpc('admin_create_quiz', { p })
-
+  const { error } = await supabase.rpc('admin_save_managed_quiz', { p_id: values.id ? Number(values.id) : null, p })
   if (error) return fail(error.message)
   revalidateQuiz()
   redirect('/admin/quiz?notice=saved')
 }
 
-// A single UPDATE changes exactly the requested scope, with no 1,000-row read limit.
-// No questions, options, or saved answers are removed by publishing or unpublishing.
-export async function setQuizPublication(
+// All publication, classification and deletion actions share one transactional RPC.
+export async function manageQuizQuestions(
   _prev: QuizPublicationState,
   form: FormData,
 ): Promise<QuizPublicationState> {
   const { supabase } = await requireAdmin()
-  const publication = parsePublicationRequest(form)
-  if ('error' in publication) return publication
-  const { filters, published, scope, ids } = publication
+  const request = parseManagementRequest(form)
+  if ('error' in request) return request
 
-  let request = supabase.from('quiz_questions')
-    .update({ is_published: published, updated_at: new Date().toISOString() }, { count: 'exact' })
-    .neq('is_published', published)
-
-  // Reapply the current filters to selected IDs too, so stale selections cannot
-  // unexpectedly change questions that moved out of the selected filter.
-  for (const { column, operator, value } of quizConditions(filters)) {
-    request = request.filter(column, operator, value)
-  }
-  if (scope === 'selected') request = request.in('id', ids)
-
-  const { count, error } = await request
-  if (error) return { error: `Could not update questions: ${error.message}` }
+  const { filters, action, scope, ids, expected, changes } = request
+  const { data, error } = await supabase.rpc('admin_manage_quiz_questions', {
+    p_action: action, p_filters: quizManagementFilters(filters), p_scope: scope,
+    p_ids: ids.map(Number), p_expected: expected, p_changes: changes,
+  })
+  if (error) return { error: error.message }
+  const result = data as { affected: number; blocked: number } | null
+  if (!result) return { error: 'No operation result was returned.' }
 
   revalidateQuiz()
   const href = quizListHref(filters, { page: 1 })
-  const query = new URLSearchParams({ notice: published ? 'published' : 'unpublished', changed: String(count ?? 0) })
+  const query = new URLSearchParams({ notice: action, changed: String(result.affected), blocked: String(result.blocked) })
   redirect(`${href}${href.includes('?') ? '&' : '?'}${query}`)
+}
+
+export async function stopQuizImport(form: FormData) {
+  const { supabase } = await requireAdmin()
+  const id = String(form.get('batch_id') ?? '')
+  if (!validId(id)) throw new Error('Invalid import batch')
+  const { error } = await supabase.rpc('admin_stop_quiz_import', { p_batch_id: Number(id) })
+  if (error) throw new Error(error.message)
+  revalidateQuiz()
+  redirect('/admin/quiz/history')
 }

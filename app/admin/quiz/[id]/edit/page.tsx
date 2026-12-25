@@ -17,7 +17,7 @@ async function Content({ params }: { params: Promise<{ id: string }> }) {
   const [question, options, answer, categories] = await Promise.all([
     supabase.from('quiz_questions')
       .select('id, question_text, explanation, category_id, era, format, difficulty, is_published')
-      .eq('id', id).maybeSingle(),
+      .eq('id', id).is('deleted_at', null).maybeSingle(),
     supabase.from('quiz_options').select('id, option_order, option_text').eq('question_id', id).order('option_order'),
     supabase.from('quiz_answer_keys').select('correct_option_id').eq('question_id', id).maybeSingle(),
     getQuizCategories(supabase),

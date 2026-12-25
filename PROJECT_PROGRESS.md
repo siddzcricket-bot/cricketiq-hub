@@ -69,3 +69,10 @@
 - Added searchable/filterable, paginated question preview, answer details, draft/publish settings, batch progress, pause/resume within the current session and downloadable issue report. Successful database writes remain saved if the import is interrupted.
 - Existing admin_create_quiz RPC remains the atomic database insertion path; batches are limited to 50 records/256 KB and four concurrent writes within a batch. No database migration or new dependency.
 - 24 regression tests passed, including a 10,000-row CSV and the 20,000-row upload boundary. TypeScript, lint and production build passed; live Supabase import and visual browser verification remain pending.
+
+## Phase 7.5: Question bank lifecycle and import history
+- Single, selected and all-filtered delete-to-Trash, restore-as-draft and protected permanent delete; bulk publish/unpublish and classification edits retained or added. Active and Trash totals, separate added date/time (IST), date/time ranges, quick date filters, batch filters, and confirmation with server-side count checks.
+- Import history saves source filename, timestamps, admin, status and row-level outcomes in Supabase. Batches have a unique ID; manage, publish, unpublish or move a batch to Trash, download errors or export questions. Retry receipts prevent reinsertion within a session.
+- Admin-only CSV export of selected or all filtered questions, duplicate review, and read-only activity log. Older questions keep their creation timestamps; tracking is not retroactive.
+- Migration 0017 must run after 0016. No production data or deployment was changed by development. The migration protects saved quiz answers from cascading deletion.
+- Validation: 28 regression tests passed; isolated PostgreSQL-compatible PGlite migration and workflow tests passed (including 1,205 matching questions, retries, access checks, and historical answer protection). Live Supabase and visual browser verification are still pending.
