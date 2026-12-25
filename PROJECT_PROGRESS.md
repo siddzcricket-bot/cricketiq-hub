@@ -99,3 +99,7 @@
 
 ## Link styling hotfix
 - Removed site-wide link text decoration on hover and replaced individual text-decoration utilities in the public pages, games, calculators and admin controls with a consistent theme-aware text-action treatment. Existing keyboard focus outlines and hover feedback remain; no data/schema changes.
+
+## History route prerendering hotfix
+- The History content now awaits `connection()` inside its existing Suspense boundary before calculating today's date in IST. The heading remains prerenderable; selected-date filters and the archive retain their existing behavior. Homepage and authenticated date-based dashboards already have a request-time boundary. No migration or dependency change.
+- Verified all three History views in Next.js 16.5.1 development mode against a mock Supabase API (HTTP 200, expected dates and event data, no current-time prerender error). Production build, TypeScript, lint and all 38 regression tests passed. Live Supabase and visual browser verification remain pending.

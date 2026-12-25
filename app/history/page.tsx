@@ -1,9 +1,13 @@
 import {Suspense} from 'react'
 import Link from 'next/link'
+import { connection } from 'next/server'
 import {historyForDate,historyPage,todayInIndia,HISTORY_CATEGORIES} from '@/features/history/data'
 import EventCard from '@/components/history/event-card'
 import {field,button,primary} from '@/components/auction/ui'
 async function Content({params}:{params:Promise<{date?:string;all?:string;q?:string;category?:string;page?:string}>}){
+ // Today's date must be calculated at request time, not in the prerendered shell.
+ // Page already wraps this component in Suspense, so the header can render immediately.
+ await connection()
  const p=await params,all=p.all==='1',date=/^\d{4}-\d{2}-\d{2}$/.test(p.date??'')?p.date!:todayInIndia(),page=Math.max(1,Math.min(10000,Number(p.page)||1)),category=p.category??'',q=p.q??''
  const result=all?await historyPage(page,category,q):{events:(await historyForDate(date)).filter(e=>(!category||e.category===category)&&(!q||e.title.toLowerCase().includes(q.toLowerCase()))),total:0}
  const href=(n:number)=>'/history?'+new URLSearchParams({all:'1',q,category,page:String(n)})
