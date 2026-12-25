@@ -42,7 +42,7 @@
 - Apply migration 0010_admin_quiz.sql before creating questions; atomic invoker RPC checks admin and inserts options and answer key together.
 - Pending: bulk import, full edit/delete workflows, image storage, article tag assignment, analytics, pagination, access enforcement for inactive regular users, full build and browser/security testing. Do not mark Phase 7 complete.
 
-- Bulk quiz CSV import added at /admin/quiz/import: template, preview, validation, draft default, batches of 50, row results; uses migration 0010 RPC. Native XLSX and runtime testing pending. Maximum 5000 rows / 5 MB. Existing duplicates checked during import.
+- Bulk quiz CSV import added at /admin/quiz/import: template, preview, validation, draft default, batches of 50, row results; uses migration 0010 RPC. Native XLSX and runtime testing pending. Originally limited to 5000 rows / 5 MB; superseded by the Phase 7.4 import upgrade below. Existing duplicates checked during import.
 
 ## Cricket tools and games expansion
 - Added /tools, /tournaments, /games/daily, /games/guess, /games/auction, /history; navigation and homepage cards, import visual refresh.
@@ -62,3 +62,10 @@
 - Existing CSV import retained; imports and publication refresh admin/public quiz routes. Public overview and question selection paginate the bank so published rows beyond Supabase's response limit remain eligible.
 - Apply 0016_admin_quiz_lists.sql in Supabase before using the refreshed quiz dashboard and editor. Migration adds admin-only category counts and atomic question editing; existing quiz rows and RLS policies are unchanged.
 - Validation: production build, TypeScript and ESLint passed in local workspace; 15 regression tests (6 quiz list/publication tests plus 9 DLS tests) and isolated PostgreSQL migration/RLS checks passed. Live Supabase and browser verification still pending.
+
+## Phase 7.4: Bulk quiz import workspace
+- Redesigned the CSV import route with theme-aware red errors, drag-and-drop upload, example template, supported fields and live category ID reference.
+- Raised the client limit to 20,000 questions and 25 MB per CSV. Shared parsing/validation handles quoted fields, UTF-8, duplicate questions, valid category IDs, per-row reasons and bounded request payloads.
+- Added searchable/filterable, paginated question preview, answer details, draft/publish settings, batch progress, pause/resume within the current session and downloadable issue report. Successful database writes remain saved if the import is interrupted.
+- Existing admin_create_quiz RPC remains the atomic database insertion path; batches are limited to 50 records/256 KB and four concurrent writes within a batch. No database migration or new dependency.
+- 24 regression tests passed, including a 10,000-row CSV and the 20,000-row upload boundary. TypeScript, lint and production build passed; live Supabase import and visual browser verification remain pending.

@@ -69,7 +69,7 @@ Demo rows have `is_demo = true` so they can be removed before launch.
 - Apply migration 0010_admin_quiz.sql before creating questions; atomic invoker RPC checks admin and inserts options and answer key together.
 - Pending: bulk import, full edit/delete workflows, image storage, article tag assignment, analytics, pagination, access enforcement for inactive regular users, full build and browser/security testing. Do not mark Phase 7 complete.
 
-- Bulk quiz CSV import added at /admin/quiz/import: template, preview, validation, draft default, batches of 50, row results; uses migration 0010 RPC. Native XLSX and runtime testing pending. Maximum 5000 rows / 5 MB. Existing duplicates checked during import.
+- Bulk quiz CSV import added at /admin/quiz/import: template, preview, validation, draft default, batches of 50, row results; uses migration 0010 RPC. Native XLSX and runtime testing pending. Originally limited to 5000 rows / 5 MB; superseded by the Phase 7.4 import upgrade below. Existing duplicates checked during import.
 
 ## Cricket tools and games expansion
 - Added /tools, /tournaments, /games/daily, /games/guess, /games/auction, /history; navigation and homepage cards, import visual refresh.
@@ -87,3 +87,9 @@ Demo rows have `is_demo = true` so they can be removed before launch.
 - Bulk publication uses a single filtered database UPDATE (not a client-side loop or the current page only); selected and all-matching scopes are explicit, and the server verifies admin access and request inputs.
 - Migration 0016_admin_quiz_lists.sql adds admin_quiz_category_counts and admin_update_quiz using caller permissions and existing admin RLS. Apply it before deployment; no service-role key required. The existing 0010 creation RPC and CSV import are retained.
 - Unpublishing preserves questions and saved answers. Permanent deletion is deliberately not exposed in this workflow because deleting a question cascades to its saved quiz answers.
+
+## Bulk import (Phase 7.4)
+- /admin/quiz/import reads live category IDs after requireAdmin. UI components: quiz-import-reference.tsx, quiz-import-preview.tsx and the route's import-form.tsx.
+- Shared CSV normalization/validation and request batching are in features/admin/quiz-import-validation.ts. Uploads allow 20,000 rows / 25 MB per CSV, with bounded per-request size and per-row validation messages. CSV UTF-8 only; blank optional fields retain their existing defaults.
+- Protected features/admin/import-quiz.ts still uses the existing admin_create_quiz RPC. Duplicate questions already in Supabase are checked during insertion, not claimed to be prevalidated by the browser. The server receives only small batches, and publication mode is selected explicitly.
+- Imports can pause/resume within the current browser session; completed rows remain saved. Unconfirmed network-interrupted batches can be retried with existing duplicate checks. Do not assume a full file is a single database transaction.
