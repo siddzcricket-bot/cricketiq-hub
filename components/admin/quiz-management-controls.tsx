@@ -2,6 +2,7 @@
 
 import { useActionState } from 'react'
 import { manageQuizQuestions } from '@/features/admin/quiz-actions'
+import ConfirmButton from './confirm-button'
 import { parseQuizFilters, quizFilterFields } from '@/features/admin/quiz-list-params'
 
 const button = 'rounded-lg border px-3 py-2 text-xs font-semibold disabled:opacity-40 hover:bg-navy-800'
@@ -18,10 +19,8 @@ export function QuizBatchControls({ batch, count, open }: { batch: string; count
         ['publish','Publish batch','border-emerald-500/50 text-status-success'],
         ['unpublish','Unpublish batch','border-orange-500/50 text-status-warning'],
         ['trash','Delete batch','border-red-500/50 text-status-error'],
-      ] as const).map(([value,label,color]) => <button key={value} type="submit" name="action" value={value}
-        disabled={pending || open || !count} onClick={(e) => {
-          if (!window.confirm(value === 'trash' ? `Move all ${count} active questions from batch #${batch} to Trash?` : `${label} (#${batch}, ${count} active questions)?`)) e.preventDefault()
-        }} className={button + ' ' + color}>{label}</button>)}
+      ] as const).map(([value,label,color]) => <ConfirmButton key={value} name="action" value={value}
+        disabled={pending || open || !count} message={value === 'trash' ? `Move all ${count} active questions from batch #${batch} to Trash?` : `${label} (#${batch}, ${count} active questions)?`} className={button + ' ' + color}>{label}</ConfirmButton>)}
     </div>
     {state.error && <p role="alert" className="text-sm text-status-error">{state.error}</p>}
   </form>
@@ -31,9 +30,9 @@ export function QuizDuplicateDelete({ id }: { id: number }) {
   const [state, action, pending] = useActionState(manageQuizQuestions, {})
   return <form action={action} className="space-y-1">
     {Object.entries(quizFilterFields(parseQuizFilters({}))).map(([name,value]) => <input key={name} type="hidden" name={name} value={value} />)}
-    <button type="submit" name="rowAction" value={'trash:'+id} disabled={pending}
-      onClick={(e) => { if (!window.confirm(`Move question #${id} to Trash? You can restore it later.`)) e.preventDefault() }}
-      className={button+' border-red-500/50 text-status-error'}>Move to Trash</button>
+    <ConfirmButton name="rowAction" value={'trash:'+id} disabled={pending}
+      message={`Move question #${id} to Trash? You can restore it later.`}
+      className={button+' border-red-500/50 text-status-error'}>Move to Trash</ConfirmButton>
     {state.error && <p role="alert" className="text-xs text-status-error">{state.error}</p>}
   </form>
 }

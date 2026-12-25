@@ -1,5 +1,5 @@
-name,country,role,base_lakh,set
-Example Batter,India,BATTER,30,BA1
-Example Bowler,Australia,BOWLER,50,BO1
-Example Keeper,India,WICKETKEEPER,30,WK1
-Example Allrounder,England,ALL-ROUNDER,75,AL1
+name,role,base_price,set,country,overseas,age,club,batting,bowling,photo_url,retained_team,retained_price
+Example Batter,BATTER,5000,Batters,,,24,Local Club,RHB,,,,
+Example Bowler,BOWLER,3000,Bowlers,,,28,Local Club,,Right arm fast,,,
+Example Keeper,WICKETKEEPER,4000,Keepers,,,22,Local Club,RHB,,,,
+Example Allrounder,ALL-ROUNDER,6000,All-rounders,,,25,Local Club,RHB,Right arm spin,,,

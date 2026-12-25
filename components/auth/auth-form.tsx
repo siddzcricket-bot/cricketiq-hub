@@ -10,6 +10,7 @@ type Props = {
   switchHref: string
   switchText: string
   newPassword?: boolean
+  returnTo?: string
 }
 
 export default function AuthForm({
@@ -18,12 +19,14 @@ export default function AuthForm({
   switchHref,
   switchText,
   newPassword = false,
+  returnTo = '/',
 }: Props) {
   const [state, formAction, pending] = useActionState(action, {})
 
   return (
     <div className="mx-auto max-w-sm rounded-xl border border-navy-700 bg-navy-900 p-6">
       <form action={formAction} className="space-y-4">
+        <input type="hidden" name="returnTo" value={returnTo}/>
         <div>
           <label htmlFor="email" className="mb-1 block text-sm text-ink-400">
             Email

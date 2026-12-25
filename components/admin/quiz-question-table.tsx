@@ -4,6 +4,7 @@ import { useActionState, useState } from 'react'
 import Link from 'next/link'
 import { Download, Pencil, RotateCcw, Trash2 } from 'lucide-react'
 import SortHeader from './sort-header'
+import ConfirmButton from './confirm-button'
 import { manageQuizQuestions, type QuizPublicationState } from '@/features/admin/quiz-actions'
 import { DIFFICULTIES, ERAS, QUIZ_COLUMN_LABELS, QUIZ_FORMATS, quizFilterFields, quizSortHref, quizListHref, type QuizListFilters, type QuizSortColumn } from '@/features/admin/quiz-list-params'
 import type { AdminQuizRow, QuizCategory } from '@/features/admin/quiz-list'
@@ -37,16 +38,16 @@ export default function QuizQuestionTable({ rows, total, filters, categories }: 
     setShowEdit(false)
   }
 
-  function confirmAction(action: string, single = false) {
+  function confirmationMessage(action: string, single = false) {
     const scope = single ? 'this question' : allMatching
       ? `all ${total.toLocaleString('en-IN')} questions matching the current filters`
       : `${selectedCount.toLocaleString('en-IN')} selected question(s)`
     if (action === 'purge') {
-      return window.prompt(`Permanently delete ${scope}? Trashed questions with saved answers are protected. This cannot be undone. Type DELETE to confirm.`) === 'DELETE'
+      return `Permanently delete ${scope}? Trashed questions with saved answers are protected. This cannot be undone.`
     }
-    if (action === 'trash') return window.confirm(`Move ${scope} to Trash? They will be hidden from public quizzes and can be restored.`)
-    if (action === 'restore') return window.confirm(`Restore ${scope} as unpublished drafts?`)
-    return window.confirm(`${action === 'edit' ? 'Update classifications for' : action === 'publish' ? 'Publish' : 'Unpublish'} ${scope}?`)
+    if (action === 'trash') return `Move ${scope} to Trash? They will be hidden from public quizzes and can be restored.`
+    if (action === 'restore') return `Restore ${scope} as unpublished drafts?`
+    return `${action === 'edit' ? 'Update classifications for' : action === 'publish' ? 'Publish' : 'Unpublish'} ${scope}?`
   }
 
   function exportQuestions() {
@@ -74,13 +75,13 @@ export default function QuizQuestionTable({ rows, total, filters, categories }: 
           </div>
           <div className="flex flex-wrap gap-2">
             {trash ? <>
-              <button type="submit" name="action" value="restore" disabled={disabled} onClick={(event) => { if (!confirmAction('restore')) event.preventDefault() }} className={actionButton + ' border-emerald-500/50 text-status-success'}><RotateCcw size={15} /> Bulk restore</button>
-              <button type="submit" name="action" value="purge" disabled={disabled} onClick={(event) => { if (!confirmAction('purge')) event.preventDefault() }} className={actionButton + ' border-red-500/50 text-status-error'}><Trash2 size={15} /> Permanently delete</button>
+              <ConfirmButton name="action" value="restore" disabled={disabled} message={confirmationMessage('restore')} className={actionButton + ' border-emerald-500/50 text-status-success'}><RotateCcw size={15} /> Bulk restore</ConfirmButton>
+              <ConfirmButton name="action" value="purge" disabled={disabled} message={confirmationMessage('purge')} confirmText="DELETE" className={actionButton + ' border-red-500/50 text-status-error'}><Trash2 size={15} /> Permanently delete</ConfirmButton>
             </> : <>
-              <button type="submit" name="action" value="publish" disabled={disabled || !canPublish} onClick={(event) => { if (!confirmAction('publish')) event.preventDefault() }} className={actionButton + ' border-emerald-500/50 text-status-success'}>Bulk publish</button>
-              <button type="submit" name="action" value="unpublish" disabled={disabled || !canUnpublish} onClick={(event) => { if (!confirmAction('unpublish')) event.preventDefault() }} className={actionButton + ' border-orange-500/60 text-status-warning'}>Bulk unpublish</button>
+              <ConfirmButton name="action" value="publish" disabled={disabled || !canPublish} message={confirmationMessage('publish')} className={actionButton + ' border-emerald-500/50 text-status-success'}>Bulk publish</ConfirmButton>
+              <ConfirmButton name="action" value="unpublish" disabled={disabled || !canUnpublish} message={confirmationMessage('unpublish')} className={actionButton + ' border-orange-500/60 text-status-warning'}>Bulk unpublish</ConfirmButton>
               <button type="button" disabled={disabled} onClick={() => setShowEdit(!showEdit)} className={actionButton + ' border-blue-500/50 text-blue-400'}><Pencil size={15} /> Bulk edit</button>
-              <button type="submit" name="action" value="trash" disabled={disabled} onClick={(event) => { if (!confirmAction('trash')) event.preventDefault() }} className={actionButton + ' border-red-500/50 text-status-error'}><Trash2 size={15} /> Bulk delete</button>
+              <ConfirmButton name="action" value="trash" disabled={disabled} message={confirmationMessage('trash')} className={actionButton + ' border-red-500/50 text-status-error'}><Trash2 size={15} /> Bulk delete</ConfirmButton>
             </>}
             <button type="button" disabled={disabled} onClick={exportQuestions} className={actionButton + ' border-navy-700 text-blue-400'}><Download size={15} /> Export selected</button>
           </div>
@@ -103,7 +104,7 @@ export default function QuizQuestionTable({ rows, total, filters, categories }: 
                 </label>
               ))}
             </div>
-            <button type="submit" name="action" value="edit" disabled={disabled} onClick={(event) => { if (!confirmAction('edit')) event.preventDefault() }} className="rounded-md bg-blue-500 px-4 py-2 text-sm font-semibold text-white disabled:opacity-40">Apply bulk changes</button>
+            <ConfirmButton name="action" value="edit" disabled={disabled} message={confirmationMessage('edit')} className="rounded-md bg-blue-500 px-4 py-2 text-sm font-semibold text-white disabled:opacity-40">Apply bulk changes</ConfirmButton>
           </div>
         )}
       </div>
@@ -143,12 +144,12 @@ export default function QuizQuestionTable({ rows, total, filters, categories }: 
                   <td className="p-3">
                     <div className="flex flex-wrap items-center justify-end gap-2 min-w-36">
                       {trash ? <>
-                        <button type="submit" name="rowAction" value={`restore:${row.id}`} disabled={pending} onClick={(event) => { if (!confirmAction('restore', true)) event.preventDefault() }} className={rowButton}>Restore</button>
-                        <button type="submit" name="rowAction" value={`purge:${row.id}`} disabled={pending} onClick={(event) => { if (!confirmAction('purge', true)) event.preventDefault() }} className={rowButton+' text-status-error'}>Permanently delete</button>
+                        <ConfirmButton name="rowAction" value={`restore:${row.id}`} disabled={pending} message={confirmationMessage('restore', true)} className={rowButton}>Restore</ConfirmButton>
+                        <ConfirmButton name="rowAction" value={`purge:${row.id}`} disabled={pending} message={confirmationMessage('purge', true)} confirmText="DELETE" className={rowButton+' text-status-error'}>Permanently delete</ConfirmButton>
                       </> : <>
                         <Link href={`/admin/quiz/${row.id}/edit`} className={rowButton}>Edit</Link>
                         <button type="submit" name="rowAction" value={`${row.is_published ? 'unpublish' : 'publish'}:${row.id}`} disabled={pending} className={rowButton}>{row.is_published ? 'Unpublish' : 'Publish'}</button>
-                        <button type="submit" name="rowAction" value={`trash:${row.id}`} disabled={pending} onClick={(event) => { if (!confirmAction('trash', true)) event.preventDefault() }} className={rowButton+' text-status-error'}>Delete</button>
+                        <ConfirmButton name="rowAction" value={`trash:${row.id}`} disabled={pending} message={confirmationMessage('trash', true)} className={rowButton+' text-status-error'}>Delete</ConfirmButton>
                       </>}
                     </div>
                   </td>

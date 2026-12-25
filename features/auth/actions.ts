@@ -2,6 +2,7 @@
 
 import { redirect } from 'next/navigation'
 import { createClient } from '@/lib/supabase/server'
+import { safeRoomReturn } from './room-return'
 
 export type AuthState = { error?: string; message?: string }
 
@@ -41,7 +42,7 @@ export async function signIn(_prev: AuthState, formData: FormData): Promise<Auth
     return { error: 'Email or password is incorrect.' }
   }
 
-  redirect('/')
+  redirect(safeRoomReturn(formData.get('returnTo')))
 }
 
 export async function signOut() {
