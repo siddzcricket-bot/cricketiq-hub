@@ -54,15 +54,20 @@ export default function AuthForm({
             autoComplete={newPassword ? 'new-password' : 'current-password'}
             className="w-full rounded-md border border-navy-700 bg-navy-950 px-3 py-2 outline-none focus:border-blue-500"
           />
+          {!newPassword && (
+            <Link href="/forgot-password" className="cricket-inline-action mt-2 block text-right text-sm text-blue-400">
+              Forgot password?
+            </Link>
+          )}
         </div>
 
         {state.error && (
-          <p role="alert" className="text-sm text-red-400">
+          <p role="alert" className="text-sm text-status-error">
             {state.error}
           </p>
         )}
         {state.message && (
-          <p role="status" className="text-sm text-green-400">
+          <p role="status" className="text-sm text-status-success">
             {state.message}
           </p>
         )}
