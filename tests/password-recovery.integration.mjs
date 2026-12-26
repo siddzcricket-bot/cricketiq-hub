@@ -7,7 +7,7 @@ import assert from 'node:assert/strict'
 
 const user={id:'11111111-1111-4111-8111-111111111111',aud:'authenticated',role:'authenticated',email:'recovery@example.test',email_confirmed_at:'2025-01-01T00:00:00.000Z',app_metadata:{provider:'email',providers:['email']},user_metadata:{},created_at:'2025-01-01T00:00:00.000Z'}
 const encode=x=>Buffer.from(JSON.stringify(x)).toString('base64url')
-let password='OldPassword1!',challenge='',used=false,updated=0,logout=0,redirectTo=''
+let password='OldPassword1!',challenge='',used=false,updated=0,logout=0,redirectTo='',signupChallenge='',signupUsed=false
 const session=()=>{
   const now=Math.floor(Date.now()/1000),header=encode({alg:'HS256',typ:'JWT'})
   const payload=encode({iss:'mock',sub:user.id,aud:'authenticated',role:'authenticated',iat:now,exp:now+3600,session_id:'22222222-2222-4222-8222-222222222222',aal:'aal1'})
@@ -24,7 +24,16 @@ const mock=http.createServer(async(req,res)=>{
     if(p.email===user.email){challenge=p.code_challenge;used=false}
     return json(200,{})
   }
+  if(url.pathname==='/auth/v1/signup'){
+    signupChallenge=p.code_challenge;signupUsed=false
+    return json(200,{user})
+  }
   if(url.pathname==='/auth/v1/token'&&url.searchParams.get('grant_type')==='pkce'){
+    if(p.auth_code==='valid-signup-code'){
+      if(signupUsed||!signupChallenge||!p.code_verifier||createHash('sha256').update(p.code_verifier).digest('base64url')!==signupChallenge)
+        return json(400,{code:'flow_state_not_found',msg:'Invalid code or proof'})
+      signupUsed=true;return json(200,session())
+    }
     if(used||p.auth_code!=='valid-recovery-code'||!challenge||!p.code_verifier||createHash('sha256').update(p.code_verifier).digest('base64url')!==challenge)
       return json(400,{code:'flow_state_not_found',msg:'Invalid code or proof'})
     used=true;return json(200,session())
@@ -108,7 +117,11 @@ try{
   assert.ok(challenge,'SDK must send a PKCE challenge')
   const wrongBrowser=await other.request('/auth/recovery?code=valid-recovery-code')
   assert.equal(wrongBrowser.location,origin+'/reset-password?error=invalid')
-  const callback=await b.request('/auth/recovery?code=valid-recovery-code&next=https://example.invalid')
+  // Reproduce the reported bug: Supabase returned the code to the homepage.
+  const fallback=await b.request('/?code=valid-recovery-code&next=https://example.invalid')
+  assert.equal(fallback.status,303)
+  assert.equal(new URL(fallback.location,origin).href,origin+'/auth/recovery?source=site&code=valid-recovery-code')
+  const callback=await b.request(fallback.location)
   assert.equal(callback.location,origin+'/reset-password')
   assert.match((await b.request('/reset-password')).text,/Recovery link verified/)
   const mismatch=await b.form('/reset-password',{password:'NewPassword2!',confirmation:'DifferentPassword2!'})
@@ -120,13 +133,35 @@ try{
   assert.ok(changed.location?.includes('/login?reset=success')||changed.text.includes('/login?reset=success'),'Expected post-reset login redirect')
   assert.match((await b.request('/login?reset=success')).text,/Password updated successfully/)
   assert.match((await b.request('/reset-password')).text,/Reset link required/)
+  const replay=await b.request('/?code=valid-recovery-code')
+  assert.equal((await b.request(replay.location)).location,origin+'/reset-password?error=invalid')
+  const malformed=await b.request('/?code=a&code=b')
+  assert.equal((await b.request(malformed.location)).location,origin+'/reset-password?error=invalid')
   assert.equal((await b.request('/auth/recovery?code=valid-recovery-code')).location,origin+'/reset-password?error=invalid')
   const oldLogin=await b.form('/login',{email:user.email,password:'OldPassword1!'})
   assert.ok(oldLogin.text.includes('Email or password is incorrect.'),'Old password must fail')
   const newLogin=await b.form('/login',{email:user.email,password:'NewPassword2!'})
   assert.ok(newLogin.location===origin+'/'||newLogin.location==='/'||newLogin.text.includes('NEXT_REDIRECT'),'New password must sign in')
   assert.match((await b.request('/reset-password')).text,/Reset link required/)
+
+  // The explicitly allowlisted recovery callback still works as before.
+  const direct=browser()
+  await direct.form('/forgot-password',{email:user.email})
+  assert.equal((await direct.request('/auth/recovery?code=valid-recovery-code')).location,origin+'/reset-password')
+  assert.match((await direct.request('/reset-password')).text,/Recovery link verified/)
+
+  // Ordinary signup confirmation codes can also arrive at the Site URL.
+  // They must keep normal sign-in behavior and not unlock password recovery.
+  const signup=browser()
+  assert.match((await signup.form('/signup',{email:user.email,password:'NewPassword2!'})).text,/Account created/)
+  assert.ok(signupChallenge)
+  const confirmation=await signup.request('/?code=valid-signup-code')
+  assert.equal((await signup.request(confirmation.location)).location,origin+'/')
+  assert.match((await signup.request('/reset-password')).text,/Reset link required/)
+  const normalHome=await signup.request('/')
+  assert.equal(normalHome.status,200)
+  assert.match(normalHome.text,/Sign out/)
   assert.ok(!/blocking-prerender-current-time|Blocking Route/.test(log))
-  console.log('PASS: rendered login/forgot/reset pages, neutral email response, actual SDK PKCE exchange, wrong-browser rejection, mismatch/same password, update and sign-out, replay rejection')
+  console.log('PASS: root fallback, direct recovery callback, ordinary signup confirmation, normal homepage, actual SDK PKCE exchange, wrong-browser/malformed/replay rejection, password validation, update and sign-out')
 } catch(e){console.error(log);throw e}
 finally{next.kill('SIGTERM');mock.closeAllConnections();mock.close()}

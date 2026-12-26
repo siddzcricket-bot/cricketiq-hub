@@ -54,3 +54,17 @@ export function recoveryCode(params: URLSearchParams): { code: string; flowId?: 
   if (flowId !== null && (!/^[A-Za-z0-9_-]{8,64}$/.test(flowId) || params.getAll('sb_flow_id').length !== 1)) return null
   return flowId ? { code, flowId } : { code }
 }
+
+// Supabase can fall back to the Site URL when a requested callback is not
+// allowlisted. Forward only the authentication parameters, never a `next` URL.
+export function siteAuthCallback(params: URLSearchParams, siteUrl: string): URL | null {
+  if (!params.has('code')) return null
+  const url = new URL(RECOVERY_PATH, recoveryOrigin(siteUrl))
+  url.searchParams.set('source', 'site')
+  const code = recoveryCode(params)
+  if (code) {
+    url.searchParams.set('code', code.code)
+    if (code.flowId) url.searchParams.set('sb_flow_id', code.flowId)
+  }
+  return url
+}

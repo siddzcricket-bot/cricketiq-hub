@@ -1,7 +1,27 @@
 import { createServerClient } from '@supabase/ssr'
 import { NextResponse, type NextRequest } from 'next/server'
+import { SITE_URL } from '@/lib/site'
+import { RECOVERY_PATH, siteAuthCallback } from '@/features/auth/recovery'
 
 export async function proxy(request: NextRequest) {
+  // Email links can return to /?code=... instead of the requested callback.
+  // Route them before rendering the homepage or refreshing any existing session.
+  if (request.method === 'GET' && request.nextUrl.pathname === '/') {
+    const callback = siteAuthCallback(request.nextUrl.searchParams, SITE_URL)
+    if (callback) {
+      const redirect = NextResponse.redirect(callback, 303)
+      redirect.headers.set('Cache-Control', 'no-store')
+      redirect.headers.set('Referrer-Policy', 'no-referrer')
+      return redirect
+    }
+  }
+
+  // The callback exchanges and verifies its own auth session. Refreshing here
+  // first could interfere with the one-time PKCE verifier.
+  if (request.method === 'GET' && request.nextUrl.pathname === RECOVERY_PATH) {
+    return NextResponse.next({ request })
+  }
+
   let response = NextResponse.next({ request })
 
   const supabase = createServerClient(

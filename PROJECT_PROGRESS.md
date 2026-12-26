@@ -117,3 +117,7 @@
 - Reset requires a matching verified Supabase session and a 15-minute HttpOnly browser recovery marker. Successful password updates clear the recovery marker, request global Supabase sign-out and return to login. Existing login, sign-up and role enforcement remain unchanged.
 - No SQL migration or new dependency. Configure the exact `/auth/recovery` redirect URL for the local/deployed origin and SMTP in Supabase; see `docs/password-recovery.md`. The default PKCE email must be opened in the browser that requested it. Real mailbox delivery and visual browser verification remain pending.
 - Validation: 48 unit/regression tests, TypeScript, ESLint, production build, and real Next.js HTTP/SDK integration with a disposable mock Auth provider.
+
+### Password recovery redirect fix
+- Handle Supabase Site URL fallback codes at the homepage before rendering or session refresh. Only the verified recovery exchange can unlock the reset form; successful ordinary email confirmation returns to the homepage without a recovery marker. Invalid or consumed codes go to the reset-link error screen, and arbitrary query-string redirects are discarded.
+- Validation: 49 unit/regression tests, TypeScript, ESLint, production build and real Next.js HTTP integration using the mock Supabase Auth provider, including the reported homepage fallback, direct callback, replay rejection and ordinary signup confirmation. A fresh live email in the original browser is still needed to verify the deployed Supabase configuration.

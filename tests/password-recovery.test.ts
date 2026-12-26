@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { RECOVERY_SECONDS, recoveryBinding, recoveryCode, recoveryEmail, recoveryOrigin, validRecoveryBinding, validateNewPassword } from '../features/auth/recovery.ts'
+import { RECOVERY_SECONDS, recoveryBinding, recoveryCode, recoveryEmail, recoveryOrigin, siteAuthCallback, validRecoveryBinding, validateNewPassword } from '../features/auth/recovery.ts'
 
 test('recovery accepts only the configured HTTPS origin or local development HTTP', () => {
   assert.equal(recoveryOrigin('https://cricketiq.example/'), 'https://cricketiq.example')
@@ -42,4 +42,14 @@ test('recovery marker expires and is bound to the verified user and specific ses
   assert.equal(validRecoveryBinding('garbage', identity, now), false)
   assert.equal(validRecoveryBinding(undefined, identity, now), false)
   assert.equal(validRecoveryBinding(marker, { sub: '', session_id: '' }, now), false)
+})
+
+test('Site URL fallback forwards only validated auth parameters to the configured callback', () => {
+  const site = 'http://localhost:3000'
+  assert.equal(siteAuthCallback(new URLSearchParams('search=cricket'), site), null)
+  assert.equal(siteAuthCallback(new URLSearchParams('code=abc&sb_flow_id=0123456789abcdef&next=https://evil.invalid&source=other'), site)?.href,
+    site + '/auth/recovery?source=site&code=abc&sb_flow_id=0123456789abcdef')
+  for (const invalid of ['code=', 'code=a&code=b', 'code=abc&error=access_denied']) {
+    assert.equal(siteAuthCallback(new URLSearchParams(invalid), site)?.href, site + '/auth/recovery?source=site')
+  }
 })
