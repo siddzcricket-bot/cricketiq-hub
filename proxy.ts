@@ -18,7 +18,7 @@ export async function proxy(request: NextRequest) {
 
   // The callback exchanges and verifies its own auth session. Refreshing here
   // first could interfere with the one-time PKCE verifier.
-  if (request.method === 'GET' && request.nextUrl.pathname === RECOVERY_PATH) {
+  if (request.method === 'GET' && [RECOVERY_PATH, '/auth/email-change'].includes(request.nextUrl.pathname)) {
     return NextResponse.next({ request })
   }
 

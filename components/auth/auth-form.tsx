@@ -2,7 +2,7 @@
 
 import { useActionState } from 'react'
 import Link from 'next/link'
-import { profileFields } from '@/features/auth/profile'
+import ProfileFields, { RequiredMark } from './profile-fields'
 import type { AuthState } from '@/features/auth/actions'
 
 type Props = {
@@ -28,21 +28,11 @@ export default function AuthForm({
     <div className={'mx-auto rounded-xl border border-navy-700 bg-navy-900 p-6 ' + (newPassword ? 'max-w-xl' : 'max-w-sm')}>
       <form action={formAction} className="account-form space-y-4">
         <input type="hidden" name="returnTo" value={returnTo}/>
-        {newPassword && (
-          <div className="grid gap-4 sm:grid-cols-2">
-            {profileFields.map(([name, label, autoComplete]) => (
-              <label key={name} className="text-sm font-semibold">
-                {label}{name === 'phone_number' && ' (optional)'}
-                <input name={name} autoComplete={autoComplete} required={name !== 'phone_number'}
-                  type={name === 'phone_number' ? 'tel' : 'text'}
-                  maxLength={name === 'phone_number' ? 24 : 80} />
-              </label>
-            ))}
-          </div>
-        )}
+        {newPassword && <p className="text-sm text-ink-400"><RequiredMark /> Required fields</p>}
+        {newPassword && <ProfileFields />}
         <div>
           <label htmlFor="email" className="mb-1 block text-sm text-ink-400">
-            Email
+            Email<RequiredMark />
           </label>
           <input
             id="email"
@@ -56,7 +46,7 @@ export default function AuthForm({
 
         <div>
           <label htmlFor="password" className="mb-1 block text-sm text-ink-400">
-            Password
+            Password<RequiredMark />
           </label>
           <input
             id="password"

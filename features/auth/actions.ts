@@ -1,6 +1,7 @@
 'use server'
 
 import { readProfile } from './profile'
+import { recoveryEmail } from './recovery'
 import { redirect } from 'next/navigation'
 import { createClient } from '@/lib/supabase/server'
 import { safeRoomReturn } from './room-return'
@@ -17,7 +18,7 @@ function readCredentials(formData: FormData) {
 export async function signUp(_prev: AuthState, formData: FormData): Promise<AuthState> {
   const { email, password } = readCredentials(formData)
 
-  if (!email.includes('@')) return { error: 'Enter a valid email address.' }
+  if (!recoveryEmail(email)) return { error: 'Enter a valid email address.' }
   if (password.length < 8) return { error: 'Password must be at least 8 characters.' }
 
   const profile = readProfile(formData)

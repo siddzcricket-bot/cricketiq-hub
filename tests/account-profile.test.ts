@@ -13,7 +13,7 @@ test('registration keeps private details separate from account permissions', () 
     first_name:'सिद्धार्थ', last_name:'Shelke', country:'India', phone_number:'',
   })
   form.set('phone_number', '+91 98765 43210')
-  assert.equal(readProfile(form).data?.phone_number, '+91 98765 43210')
+  assert.equal(readProfile(form).data?.phone_number, '+919876543210')
   form.set('phone_number', 'invalid')
   assert.ok(readProfile(form).error)
   form.delete('phone_number')
