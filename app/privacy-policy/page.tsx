@@ -25,7 +25,7 @@ const sections = [
   ],
   [
     'Advertising',
-    'When advertising is enabled, you may allow or decline optional third-party advertisements. If allowed, Adsterra and its advertising partners may receive device, browser, IP address and advertising interaction information, and use cookies or similar technologies for delivery and measurement. We remember your choice in browser storage. You can withdraw permission below; this stops new ad loads, but does not erase information already collected by a third party. We do not intentionally pass your CricketIQ account details to the ad provider.',
+    'When advertising is enabled, ads may appear automatically in supported regions. In other or unknown regions, optional ads require an affirmative choice. Adsterra and its advertising partners may receive device, browser, IP address and advertising interaction information, and use cookies or similar technologies for delivery and measurement. We use the country code supplied by our hosting provider to select a regional advertising preference, and remember your choice in browser storage. You can decline ads below; this stops new ad loads but does not erase information already collected by a third party. We do not intentionally pass your CricketIQ account details to the ad provider.',
   ],
   [
     'Retention and your choices',

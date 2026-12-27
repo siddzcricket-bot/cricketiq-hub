@@ -1,70 +1,38 @@
-'use client'
+import { Suspense } from 'react'
+import { headers } from 'next/headers'
+import { ADS_ENABLED, type AdPlacement } from '@/features/ads/config'
+import AdSlotClient from './ad-slot-client'
 
-import { useEffect, useRef, useState } from 'react'
-import {
-  ADS_ENABLED,
-  adDocument,
-  adUnits,
-  selectAdUnit,
-  type AdPlacement,
-} from '@/features/ads/config'
-import { AdvertisingPreferences, useAdvertisingChoice } from './preferences'
+type Props = { placement: AdPlacement; className?: string }
 
-function AdFrame({ placement }: { placement: AdPlacement }) {
-  const container = useRef<HTMLDivElement>(null)
-  const [width, setWidth] = useState(0)
+// Request-scoped decision: never cache one visitor's regional advertising
+// policy and reuse it for another visitor. Do not request precise location.
+async function RegionalAdSlot(props: Props) {
+  const requestHeaders = await headers()
+  if (requestHeaders.get('sec-gpc') === '1') return null
 
-  useEffect(() => {
-    const element = container.current
-    if (!element) return
-    // Measure the actual available content width, including mobile page padding.
-    const measure = () => setWidth(Math.floor(element.clientWidth))
-    measure()
-    const observer = new ResizeObserver(measure)
-    observer.observe(element)
-    return () => observer.disconnect()
-  }, [])
+  const country = requestHeaders.get('cf-ipcountry')?.toUpperCase()
+  const localPreview =
+    process.env.NODE_ENV === 'development' ||
+    /^(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/.test(requestHeaders.get('host') ?? '')
 
-  const unit = selectAdUnit(placement, width)
-  const size = unit ? adUnits[unit] : null
+  // Initial India-first launch. Revisit this setting before the substantive
+  // DPDP Act provisions commence in May 2027; default to opt-in after that.
+  // Unknown countries and all other regions retain an explicit choice.
+  const indiaAutoUntil = Date.parse('2027-05-13T00:00:00+05:30')
+  // This server-only request-time check intentionally expires the regional policy.
+  // eslint-disable-next-line react-hooks/purity
+  const automatic = localPreview || (country === 'IN' && Date.now() < indiaAutoUntil)
 
-  return (
-    <div ref={container} className="w-full min-w-0">
-      {unit && size && (
-        <aside aria-label="Advertisement" className="flex flex-col items-center gap-2">
-          <p className="text-xs font-medium uppercase tracking-wider text-ink-400">Advertisement</p>
-          <iframe
-            key={unit}
-            title="Advertisement by Adsterra"
-            srcDoc={adDocument(unit)}
-            sandbox="allow-scripts allow-popups"
-            referrerPolicy="strict-origin-when-cross-origin"
-            loading="lazy"
-            width={Math.min(size.width, width)}
-            height={size.height}
-            className="block max-w-full border-0"
-          />
-        </aside>
-      )}
-    </div>
-  )
+  return <AdSlotClient {...props} automatic={automatic} />
 }
 
-export default function AdSlot({
-  placement,
-  className,
-}: {
-  placement: AdPlacement
-  className?: string
-}) {
-  const choice = useAdvertisingChoice()
-  // No provider requests before opt-in, including during server prerendering.
-  if (!ADS_ENABLED || choice === 'loading' || choice === 'decline') return null
-  // No same-origin or top-level navigation permission: ad JavaScript cannot
-  // read the parent page, access its cookies/storage, or redirect it.
+export default function AdSlot(props: Props) {
+  if (!ADS_ENABLED) return null
+  // Keep the request-time country check outside the prerendered page shell.
   return (
-    <div className={className}>
-      {choice === 'unset' ? <AdvertisingPreferences compact /> : <AdFrame placement={placement} />}
-    </div>
+    <Suspense fallback={null}>
+      <RegionalAdSlot {...props} />
+    </Suspense>
   )
 }
