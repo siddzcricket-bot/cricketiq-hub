@@ -19,12 +19,22 @@ export default function ThemeToggle() {
   function toggleTheme() {
     const theme = light ? 'dark' : 'light'
     document.documentElement.dataset.theme = theme
-    try { localStorage.setItem('cricketiq-theme', theme) } catch { /* Storage may be unavailable. */ }
+    try {
+      localStorage.setItem('cricketiq-theme', theme)
+    } catch {
+      /* Storage may be unavailable. */
+    }
     window.dispatchEvent(new Event('cricketiq-theme'))
   }
 
   return (
-    <button type="button" aria-label={label} title={label} className="cricket-nav-icon-button" onClick={toggleTheme}>
+    <button
+      type="button"
+      aria-label={label}
+      title={label}
+      className="cricket-nav-icon-button"
+      onClick={toggleTheme}
+    >
       {light ? <Moon size={18} aria-hidden="true" /> : <Sun size={18} aria-hidden="true" />}
     </button>
   )

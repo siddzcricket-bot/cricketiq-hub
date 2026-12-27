@@ -25,8 +25,7 @@ export type ArchiveFilters = {
 
 // Takes whatever arrived in the URL and returns clean, safe values.
 export function parseArchiveParams(raw: RawSearchParams): ArchiveFilters {
-  const first = (value: string | string[] | undefined) =>
-    Array.isArray(value) ? value[0] : value
+  const first = (value: string | string[] | undefined) => (Array.isArray(value) ? value[0] : value)
 
   const categoryValue = first(raw.category) ?? ''
   const formatValue = first(raw.format) ?? ''
@@ -38,9 +37,9 @@ export function parseArchiveParams(raw: RawSearchParams): ArchiveFilters {
     category: /^[a-z0-9-]{1,60}$/.test(categoryValue) ? categoryValue : null,
     format: FORMAT_OPTIONS.find((option) => option.value === formatValue)?.value ?? null,
     query: queryValue.slice(0, 100).trim(),
-    from: /^\d{4}-\d{2}-\d{2}$/.test(first(raw.from)??'') ? first(raw.from)! : null,
-    to: /^\d{4}-\d{2}-\d{2}$/.test(first(raw.to)??'') ? first(raw.to)! : null,
-    author: /^[0-9a-f-]{36}$/i.test(first(raw.author)??'') ? first(raw.author)! : null,
+    from: /^\d{4}-\d{2}-\d{2}$/.test(first(raw.from) ?? '') ? first(raw.from)! : null,
+    to: /^\d{4}-\d{2}-\d{2}$/.test(first(raw.to) ?? '') ? first(raw.to)! : null,
+    author: /^[0-9a-f-]{36}$/i.test(first(raw.author) ?? '') ? first(raw.author)! : null,
     sort: sortValue === 'oldest' || sortValue === 'views' ? sortValue : 'newest',
     page: Math.max(1, Number.parseInt(pageValue, 10) || 1),
   }
@@ -49,14 +48,14 @@ export function parseArchiveParams(raw: RawSearchParams): ArchiveFilters {
 // Builds a link to the archive with the current filters, plus any changes.
 export function archiveHref(
   filters: ArchiveFilters,
-  changes: Partial<ArchiveFilters> = {}
+  changes: Partial<ArchiveFilters> = {},
 ): string {
   const merged = { ...filters, ...changes }
   const params = new URLSearchParams()
 
-  if(merged.from) params.set('from',merged.from)
-  if(merged.to) params.set('to',merged.to)
-  if (merged.author) params.set('author',merged.author)
+  if (merged.from) params.set('from', merged.from)
+  if (merged.to) params.set('to', merged.to)
+  if (merged.author) params.set('author', merged.author)
   if (merged.category) params.set('category', merged.category)
   if (merged.format) params.set('format', merged.format)
   if (merged.query) params.set('q', merged.query)

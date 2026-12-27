@@ -13,7 +13,10 @@ export function readProfile(form: FormData) {
   const country = findCountry(form.get('country'))
   const phone = profileValue(form.get('phone_number'))
 
-  for (const [value, label] of [[first_name, 'first name'], [last_name, 'last name']]) {
+  for (const [value, label] of [
+    [first_name, 'first name'],
+    [last_name, 'last name'],
+  ]) {
     if (!/\p{L}/u.test(value) || value.length > 80) {
       return { error: 'Enter your ' + label + ' using up to 80 characters.' }
     }
@@ -26,7 +29,14 @@ export function readProfile(form: FormData) {
       ? parsePhoneNumberFromString(phone, { defaultCountry: country.code, extract: false })
       : undefined
     if (!parsed || parsed.country !== country.code || !parsed.isValid()) {
-      return { error: 'Enter a valid phone number for ' + country.name + ' (' + country.dialCode + '), or leave it blank.' }
+      return {
+        error:
+          'Enter a valid phone number for ' +
+          country.name +
+          ' (' +
+          country.dialCode +
+          '), or leave it blank.',
+      }
     }
     // Store a canonical international number, without formatting or a trunk prefix.
     phone_number = parsed.number

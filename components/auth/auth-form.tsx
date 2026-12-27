@@ -25,14 +25,24 @@ export default function AuthForm({
   const [state, formAction, pending] = useActionState(action, {})
 
   return (
-    <div className={'mx-auto rounded-xl border border-navy-700 bg-navy-900 p-6 ' + (newPassword ? 'max-w-xl' : 'max-w-sm')}>
+    <div
+      className={
+        'mx-auto rounded-xl border border-navy-700 bg-navy-900 p-6 ' +
+        (newPassword ? 'max-w-xl' : 'max-w-sm')
+      }
+    >
       <form action={formAction} className="account-form space-y-4">
-        <input type="hidden" name="returnTo" value={returnTo}/>
-        {newPassword && <p className="text-sm text-ink-400"><RequiredMark /> Required fields</p>}
+        <input type="hidden" name="returnTo" value={returnTo} />
+        {newPassword && (
+          <p className="text-sm text-ink-400">
+            <RequiredMark /> Required fields
+          </p>
+        )}
         {newPassword && <ProfileFields />}
         <div>
           <label htmlFor="email" className="mb-1 block text-sm text-ink-400">
-            Email<RequiredMark />
+            Email
+            <RequiredMark />
           </label>
           <input
             id="email"
@@ -46,7 +56,8 @@ export default function AuthForm({
 
         <div>
           <label htmlFor="password" className="mb-1 block text-sm text-ink-400">
-            Password<RequiredMark />
+            Password
+            <RequiredMark />
           </label>
           <input
             id="password"
@@ -59,7 +70,10 @@ export default function AuthForm({
           />
           {newPassword && <p className="mt-1 text-sm text-ink-400">Use at least 8 characters.</p>}
           {!newPassword && (
-            <Link href="/forgot-password" className="cricket-inline-action mt-2 block text-right text-sm text-blue-400">
+            <Link
+              href="/forgot-password"
+              className="cricket-inline-action mt-2 block text-right text-sm text-blue-400"
+            >
               Forgot password?
             </Link>
           )}

@@ -26,15 +26,25 @@ export async function signUp(_prev: AuthState, formData: FormData): Promise<Auth
 
   const supabase = await createClient()
   const { data, error } = await supabase.auth.signUp({
-    email, password, options: { data: profile.data },
+    email,
+    password,
+    options: { data: profile.data },
   })
   if (error) {
-    if (error.status === 429) return { error: 'Too many registration attempts. Please try again in a few minutes.' }
-    if (error.code === 'weak_password') return { error: 'Choose a stronger password with letters, numbers and symbols.' }
-    return { error: 'We could not complete registration. Check your details or sign in if you already have an account.' }
+    if (error.status === 429)
+      return { error: 'Too many registration attempts. Please try again in a few minutes.' }
+    if (error.code === 'weak_password')
+      return { error: 'Choose a stronger password with letters, numbers and symbols.' }
+    return {
+      error:
+        'We could not complete registration. Check your details or sign in if you already have an account.',
+    }
   }
   if (data.session) redirect(safeRoomReturn(formData.get('returnTo')))
-  return { message: 'Check your inbox for a confirmation link before signing in. If you already have an account, sign in with your existing password.' }
+  return {
+    message:
+      'Check your inbox for a confirmation link before signing in. If you already have an account, sign in with your existing password.',
+  }
 }
 
 export async function signIn(_prev: AuthState, formData: FormData): Promise<AuthState> {

@@ -76,7 +76,9 @@ export default function ArticleForm({ article, categories, tags, selectedTagIds 
 
       <div className="space-y-5 lg:col-span-2">
         <div>
-          <label htmlFor="title" className={label}>Title</label>
+          <label htmlFor="title" className={label}>
+            Title
+          </label>
           <input
             id="title"
             name="title"
@@ -132,12 +134,22 @@ export default function ArticleForm({ article, categories, tags, selectedTagIds 
         </div>
 
         <div>
-          <label htmlFor="summary" className={label}>Summary</label>
-          <textarea id="summary" name="summary" rows={3} defaultValue={v.summary} className={field} />
+          <label htmlFor="summary" className={label}>
+            Summary
+          </label>
+          <textarea
+            id="summary"
+            name="summary"
+            rows={3}
+            defaultValue={v.summary}
+            className={field}
+          />
         </div>
 
         <div>
-          <label htmlFor="body_markdown" className={label}>Article text (Markdown)</label>
+          <label htmlFor="body_markdown" className={label}>
+            Article text (Markdown)
+          </label>
           <textarea
             id="body_markdown"
             name="body_markdown"
@@ -171,34 +183,54 @@ export default function ArticleForm({ article, categories, tags, selectedTagIds 
           >
             Save as draft
           </button>
-          <Link href="/admin/articles" className="block text-center text-sm text-blue-400 hover:text-blue-300">
+          <Link
+            href="/admin/articles"
+            className="block text-center text-sm text-blue-400 hover:text-blue-300"
+          >
             Cancel
           </Link>
           {state.error && (
-            <p role="alert" className="text-sm text-red-400">{state.error}</p>
+            <p role="alert" className="text-sm text-red-400">
+              {state.error}
+            </p>
           )}
           {slugError && (
-            <p role="alert" className="text-sm text-red-400">Not saved: fix the URL slug.</p>
+            <p role="alert" className="text-sm text-red-400">
+              Not saved: fix the URL slug.
+            </p>
           )}
         </div>
 
         <div className="space-y-4 rounded-xl border border-navy-700 bg-navy-900 p-4">
           <div>
-            <label htmlFor="category_id" className={label}>Category</label>
-            <select id="category_id" name="category_id" defaultValue={v.category_id} className={field}>
+            <label htmlFor="category_id" className={label}>
+              Category
+            </label>
+            <select
+              id="category_id"
+              name="category_id"
+              defaultValue={v.category_id}
+              className={field}
+            >
               <option value="">None</option>
               {categories.map((category) => (
-                <option key={category.id} value={category.id}>{category.name}</option>
+                <option key={category.id} value={category.id}>
+                  {category.name}
+                </option>
               ))}
             </select>
           </div>
 
           <div>
-            <label htmlFor="format" className={label}>Format</label>
+            <label htmlFor="format" className={label}>
+              Format
+            </label>
             <select id="format" name="format" defaultValue={v.format} className={field}>
               <option value="">None</option>
               {FORMAT_OPTIONS.map((option) => (
-                <option key={option.value} value={option.value}>{option.label}</option>
+                <option key={option.value} value={option.value}>
+                  {option.label}
+                </option>
               ))}
             </select>
           </div>
@@ -207,7 +239,11 @@ export default function ArticleForm({ article, categories, tags, selectedTagIds 
             <legend className={label}>Tags</legend>
             {tags.length === 0 ? (
               <p className="text-sm text-ink-400">
-                No tags yet. <Link href="/admin/categories" className="text-blue-400">Create some</Link>.
+                No tags yet.{' '}
+                <Link href="/admin/categories" className="text-blue-400">
+                  Create some
+                </Link>
+                .
               </p>
             ) : (
               <div className="flex flex-wrap gap-2">
@@ -232,16 +268,33 @@ export default function ArticleForm({ article, categories, tags, selectedTagIds 
 
         <div className="space-y-4 rounded-xl border border-navy-700 bg-navy-900 p-4">
           <div>
-            <label htmlFor="cover_image_url" className={label}>Cover image address (optional)</label>
-            <input id="cover_image_url" name="cover_image_url" defaultValue={v.cover_image_url} className={field} />
+            <label htmlFor="cover_image_url" className={label}>
+              Cover image address (optional)
+            </label>
+            <input
+              id="cover_image_url"
+              name="cover_image_url"
+              defaultValue={v.cover_image_url}
+              className={field}
+            />
           </div>
           <div>
-            <label htmlFor="seo_title" className={label}>SEO title (optional)</label>
+            <label htmlFor="seo_title" className={label}>
+              SEO title (optional)
+            </label>
             <input id="seo_title" name="seo_title" defaultValue={v.seo_title} className={field} />
           </div>
           <div>
-            <label htmlFor="seo_description" className={label}>SEO description (optional)</label>
-            <textarea id="seo_description" name="seo_description" rows={3} defaultValue={v.seo_description} className={field} />
+            <label htmlFor="seo_description" className={label}>
+              SEO description (optional)
+            </label>
+            <textarea
+              id="seo_description"
+              name="seo_description"
+              rows={3}
+              defaultValue={v.seo_description}
+              className={field}
+            />
           </div>
         </div>
       </aside>

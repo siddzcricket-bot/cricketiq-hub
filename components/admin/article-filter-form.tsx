@@ -22,12 +22,23 @@ export default function ArticleFilterForm({
       className="grid gap-3 rounded-xl border border-navy-700 bg-navy-900 p-4 sm:grid-cols-2 lg:grid-cols-6"
     >
       <div className="sm:col-span-2">
-        <label htmlFor="q" className="mb-1 block text-xs text-ink-400">Search title or slug</label>
-        <input id="q" name="q" type="search" defaultValue={filters.q} maxLength={100} className={field} />
+        <label htmlFor="q" className="mb-1 block text-xs text-ink-400">
+          Search title or slug
+        </label>
+        <input
+          id="q"
+          name="q"
+          type="search"
+          defaultValue={filters.q}
+          maxLength={100}
+          className={field}
+        />
       </div>
 
       <div>
-        <label htmlFor="status" className="mb-1 block text-xs text-ink-400">Status</label>
+        <label htmlFor="status" className="mb-1 block text-xs text-ink-400">
+          Status
+        </label>
         <select id="status" name="status" defaultValue={filters.status} className={field}>
           <option value="all">All</option>
           <option value="draft">Draft</option>
@@ -36,36 +47,49 @@ export default function ArticleFilterForm({
       </div>
 
       <div>
-        <label htmlFor="category" className="mb-1 block text-xs text-ink-400">Category</label>
+        <label htmlFor="category" className="mb-1 block text-xs text-ink-400">
+          Category
+        </label>
         <select id="category" name="category" defaultValue={filters.category} className={field}>
           <option value="">All</option>
           <option value="none">Uncategorised</option>
           {categories.map((category) => (
-            <option key={category.id} value={category.id}>{category.name}</option>
+            <option key={category.id} value={category.id}>
+              {category.name}
+            </option>
           ))}
         </select>
       </div>
 
       <div>
-        <label htmlFor="format" className="mb-1 block text-xs text-ink-400">Format</label>
+        <label htmlFor="format" className="mb-1 block text-xs text-ink-400">
+          Format
+        </label>
         <select id="format" name="format" defaultValue={filters.format} className={field}>
           <option value="">All</option>
           {FORMAT_OPTIONS.map((option) => (
-            <option key={option.value} value={option.value}>{option.label}</option>
+            <option key={option.value} value={option.value}>
+              {option.label}
+            </option>
           ))}
         </select>
       </div>
 
       <div>
-        <label htmlFor="sort" className="mb-1 block text-xs text-ink-400">Sort by</label>
+        <label htmlFor="sort" className="mb-1 block text-xs text-ink-400">
+          Sort by
+        </label>
         <select id="sort" name="sort" defaultValue={currentSort} className={field}>
           {!isPreset && (
             <option value={currentSort}>
-              {COLUMN_LABELS[filters.sort]} {filters.dir === 'asc' ? '↑ ascending' : '↓ descending'} (from column)
+              {COLUMN_LABELS[filters.sort]} {filters.dir === 'asc' ? '↑ ascending' : '↓ descending'}{' '}
+              (from column)
             </option>
           )}
           {SORT_PRESETS.map((preset) => (
-            <option key={preset.value} value={preset.value}>{preset.label}</option>
+            <option key={preset.value} value={preset.value}>
+              {preset.label}
+            </option>
           ))}
         </select>
       </div>
@@ -77,7 +101,9 @@ export default function ArticleFilterForm({
         >
           Apply filters
         </button>
-        <Link href="/admin/articles" className="text-sm text-blue-400 hover:text-blue-300">Reset</Link>
+        <Link href="/admin/articles" className="text-sm text-blue-400 hover:text-blue-300">
+          Reset
+        </Link>
       </div>
     </form>
   )

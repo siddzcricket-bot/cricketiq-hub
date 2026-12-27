@@ -23,9 +23,11 @@ export default async function ArticleView({ params }: { params: Promise<{ slug: 
     headline: article.title,
     description: article.summary,
     datePublished: article.publishedAt,
-    author: article.authorId?{'@type':'Person',name:article.author,url:SITE_URL+'/authors/'+article.authorId}:{'@type':'Organization',name:article.author},
-    dateModified:article.updatedAt,
-    image:article.coverImage||undefined,
+    author: article.authorId
+      ? { '@type': 'Person', name: article.author, url: SITE_URL + '/authors/' + article.authorId }
+      : { '@type': 'Organization', name: article.author },
+    dateModified: article.updatedAt,
+    image: article.coverImage || undefined,
     mainEntityOfPage: `${SITE_URL}/articles/${article.slug}`,
   }
 
@@ -41,11 +43,26 @@ export default async function ArticleView({ params }: { params: Promise<{ slug: 
       <h1 className="mt-2 text-3xl font-extrabold leading-tight sm:text-4xl">{article.title}</h1>
       <p className="mt-3 text-lg text-ink-400">{article.summary}</p>
       <p className="mt-4 text-sm text-ink-400">
-        {article.authorId?<Link href={"/authors/"+article.authorId} className="text-blue-400">{article.author}</Link>:article.author} · {formatDate(article.publishedAt)} · {article.readMinutes} min read
+        {article.authorId ? (
+          <Link href={'/authors/' + article.authorId} className="text-blue-400">
+            {article.author}
+          </Link>
+        ) : (
+          article.author
+        )}{' '}
+        · {formatDate(article.publishedAt)} · {article.readMinutes} min read
       </p>
 
-      <ArticleEngagement id={article.id} initialViews={article.views??0}/>
-      {article.coverImage&&/* eslint-disable-next-line @next/next/no-img-element */ <img src={article.coverImage} alt="" className="mt-6 max-h-96 w-full rounded-xl object-cover"/>}
+      <ArticleEngagement id={article.id} initialViews={article.views ?? 0} />
+      {article.coverImage && (
+        // External editorial image URLs are not restricted to a fixed image host.
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          src={article.coverImage}
+          alt=""
+          className="mt-6 max-h-96 w-full rounded-xl object-cover"
+        />
+      )}
       <hr className="my-8 border-navy-700" />
 
       <ArticleBody markdown={article.body} />

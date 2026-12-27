@@ -29,7 +29,7 @@ export default async function RecentAttempts() {
           Sign in
         </Link>{' '}
         to save your scores and see your quiz history here. You can still play as a guest.
-      </p>
+      </p>,
     )
   }
 
@@ -44,7 +44,7 @@ export default async function RecentAttempts() {
     return shell(
       <p className="rounded-xl border border-navy-700 bg-navy-900 p-6 text-sm text-ink-400">
         Your results could not be loaded right now.
-      </p>
+      </p>,
     )
   }
 
@@ -52,14 +52,17 @@ export default async function RecentAttempts() {
     return shell(
       <p className="rounded-xl border border-navy-700 bg-navy-900 p-6 text-sm text-ink-400">
         No quizzes played yet. Your results will appear here.
-      </p>
+      </p>,
     )
   }
 
   return shell(
     <ul className="divide-y divide-navy-700 rounded-xl border border-navy-700 bg-navy-900">
       {data.map((attempt) => (
-        <li key={attempt.id} className="flex flex-wrap items-center justify-between gap-2 px-5 py-3 text-sm">
+        <li
+          key={attempt.id}
+          className="flex flex-wrap items-center justify-between gap-2 px-5 py-3 text-sm"
+        >
           <span className="font-semibold">
             {attempt.score} / {attempt.total_questions}
             <span className="ml-2 font-normal text-ink-400">
@@ -67,10 +70,11 @@ export default async function RecentAttempts() {
             </span>
           </span>
           <span className="text-ink-400">
-            {formatDuration(attempt.time_taken_seconds)} · {formatDate(attempt.finished_at as string)}
+            {formatDuration(attempt.time_taken_seconds)} ·{' '}
+            {formatDate(attempt.finished_at as string)}
           </span>
         </li>
       ))}
-    </ul>
+    </ul>,
   )
 }

@@ -1,9 +1,22 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { FORMAT_OPTIONS } from '@/features/articles/filters'
-import { ADMIN_PAGE_SIZE, adminHref, cleanSearch, first, pageFrom, type RawParams } from '@/features/admin/list-params'
+import {
+  ADMIN_PAGE_SIZE,
+  adminHref,
+  cleanSearch,
+  first,
+  pageFrom,
+  type RawParams,
+} from '@/features/admin/list-params'
 
 export const SORT_COLUMNS = [
-  'updated', 'created', 'title', 'category', 'format', 'status', 'published',
+  'updated',
+  'created',
+  'title',
+  'category',
+  'format',
+  'status',
+  'published',
 ] as const
 
 export type SortColumn = (typeof SORT_COLUMNS)[number]
@@ -89,7 +102,7 @@ export function parseArticleFilters(raw: RawParams): ArticleListFilters {
 // Link to the article list with the current filters plus any changes.
 export function articleListHref(
   filters: ArticleListFilters,
-  changes: Partial<ArticleListFilters> = {}
+  changes: Partial<ArticleListFilters> = {},
 ): string {
   const merged = { ...filters, ...changes }
   const isDefaultSort = merged.sort === 'updated' && merged.dir === 'desc'
@@ -107,7 +120,11 @@ export function articleListHref(
 // Link for a column heading: clicking the active column flips its direction.
 export function sortHref(filters: ArticleListFilters, column: SortColumn): string {
   const active = filters.sort === column
-  const dir: SortDirection = active ? (filters.dir === 'asc' ? 'desc' : 'asc') : DEFAULT_DIRECTION[column]
+  const dir: SortDirection = active
+    ? filters.dir === 'asc'
+      ? 'desc'
+      : 'asc'
+    : DEFAULT_DIRECTION[column]
   return articleListHref(filters, { sort: column, dir, page: 1 })
 }
 
@@ -121,7 +138,7 @@ export async function getAdminArticles(supabase: SupabaseClient, filters: Articl
     .from('articles')
     .select(
       'id, title, slug, status, format, created_at, updated_at, published_at, category_id, article_categories(name)',
-      { count: 'exact' }
+      { count: 'exact' },
     )
 
   if (filters.status !== 'all') request = request.eq('status', filters.status)
@@ -164,7 +181,10 @@ export async function getAdminArticles(supabase: SupabaseClient, filters: Articl
 }
 
 // Counts for the category tabs. They follow the status, format and search filters.
-export async function getArticleCategoryTabs(supabase: SupabaseClient, filters: ArticleListFilters) {
+export async function getArticleCategoryTabs(
+  supabase: SupabaseClient,
+  filters: ArticleListFilters,
+) {
   const [categories, counts] = await Promise.all([
     supabase.from('article_categories').select('id, name').order('name'),
     supabase.rpc('admin_article_category_counts', {

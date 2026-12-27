@@ -25,7 +25,8 @@ export async function GET(request: Request) {
   let exchanged = false
   try {
     const { data, error } = await supabase.auth.exchangeCodeForSession(
-      code.code, code.flowId ? { flowId: code.flowId } : undefined,
+      code.code,
+      code.flowId ? { flowId: code.flowId } : undefined,
     )
     if (error || !data.session || !data.user) return go('/reset-password?error=invalid')
     exchanged = true
@@ -39,7 +40,7 @@ export async function GET(request: Request) {
       await supabase.auth.signOut({ scope: 'local' })
       return go('/reset-password?error=invalid')
     }
-    if (!await markRecoverySession(supabase, data.session.access_token, data.user.id)) {
+    if (!(await markRecoverySession(supabase, data.session.access_token, data.user.id))) {
       await supabase.auth.signOut({ scope: 'local' })
       return go('/reset-password?error=invalid')
     }
@@ -48,7 +49,11 @@ export async function GET(request: Request) {
     // If verification failed after exchanging a code, do not leave the newly
     // created recovery session signed in. Leave unrelated sessions alone.
     if (exchanged) {
-      try { await supabase.auth.signOut({ scope: 'local' }) } catch { /* Fail closed in the reset UI. */ }
+      try {
+        await supabase.auth.signOut({ scope: 'local' })
+      } catch {
+        /* Fail closed in the reset UI. */
+      }
       await clearRecoverySession()
     }
     return go('/reset-password?error=invalid')

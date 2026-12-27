@@ -18,7 +18,10 @@ export default function ArticlePagination({ filters, total, pageSize }: Props) {
   const hasNext = filters.page < totalPages
 
   return (
-    <nav aria-label="Article pages" className="mt-10 flex items-center justify-center gap-4 text-sm">
+    <nav
+      aria-label="Article pages"
+      className="mt-10 flex items-center justify-center gap-4 text-sm"
+    >
       {hasPrevious ? (
         <Link href={archiveHref(filters, { page: filters.page - 1 })} className={buttonClass}>
           ← Previous

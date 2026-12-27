@@ -27,7 +27,8 @@ const NOTICES: Record<string, string | undefined> = {
   deleted: 'Article deleted.',
 }
 
-const rowButton = 'rounded-md border border-navy-700 px-2.5 py-1 text-xs transition hover:bg-navy-800'
+const rowButton =
+  'rounded-md border border-navy-700 px-2.5 py-1 text-xs transition hover:bg-navy-800'
 
 async function Content({ searchParams }: { searchParams: Promise<RawParams> }) {
   const raw = await searchParams
@@ -65,7 +66,10 @@ async function Content({ searchParams }: { searchParams: Promise<RawParams> }) {
   return (
     <div className="space-y-5">
       {notice && (
-        <p role="status" className="rounded-lg border border-green-500/40 bg-green-500/10 px-4 py-2 text-sm text-green-400">
+        <p
+          role="status"
+          className="rounded-lg border border-green-500/40 bg-green-500/10 px-4 py-2 text-sm text-green-400"
+        >
           {notice}
         </p>
       )}
@@ -80,32 +84,71 @@ async function Content({ searchParams }: { searchParams: Promise<RawParams> }) {
       {rows.length === 0 ? (
         <div className="rounded-xl border border-navy-700 bg-navy-900 p-10 text-center text-ink-400">
           No articles match these filters.{' '}
-          <Link href="/admin/articles" className="text-blue-400 hover:text-blue-300">Reset filters</Link>
+          <Link href="/admin/articles" className="text-blue-400 hover:text-blue-300">
+            Reset filters
+          </Link>
         </div>
       ) : (
         <div className="overflow-x-auto rounded-xl border border-navy-700 bg-navy-900">
           <table className="w-full text-left text-sm">
             <thead className="border-b border-navy-700 text-ink-400">
               <tr>
-                <SortHeader label="Title" href={sortHref(filters, 'title')} active={filters.sort === 'title'} direction={filters.dir} />
-                <SortHeader label="Category" href={sortHref(filters, 'category')} active={filters.sort === 'category'} direction={filters.dir} />
-                <SortHeader label="Format" href={sortHref(filters, 'format')} active={filters.sort === 'format'} direction={filters.dir} />
-                <SortHeader label="Status" href={sortHref(filters, 'status')} active={filters.sort === 'status'} direction={filters.dir} />
-                <SortHeader label="Published" href={sortHref(filters, 'published')} active={filters.sort === 'published'} direction={filters.dir} />
-                <SortHeader label="Updated" href={sortHref(filters, 'updated')} active={filters.sort === 'updated'} direction={filters.dir} />
-                <th scope="col" className="p-3 text-right font-medium">Actions</th>
+                <SortHeader
+                  label="Title"
+                  href={sortHref(filters, 'title')}
+                  active={filters.sort === 'title'}
+                  direction={filters.dir}
+                />
+                <SortHeader
+                  label="Category"
+                  href={sortHref(filters, 'category')}
+                  active={filters.sort === 'category'}
+                  direction={filters.dir}
+                />
+                <SortHeader
+                  label="Format"
+                  href={sortHref(filters, 'format')}
+                  active={filters.sort === 'format'}
+                  direction={filters.dir}
+                />
+                <SortHeader
+                  label="Status"
+                  href={sortHref(filters, 'status')}
+                  active={filters.sort === 'status'}
+                  direction={filters.dir}
+                />
+                <SortHeader
+                  label="Published"
+                  href={sortHref(filters, 'published')}
+                  active={filters.sort === 'published'}
+                  direction={filters.dir}
+                />
+                <SortHeader
+                  label="Updated"
+                  href={sortHref(filters, 'updated')}
+                  active={filters.sort === 'updated'}
+                  direction={filters.dir}
+                />
+                <th scope="col" className="p-3 text-right font-medium">
+                  Actions
+                </th>
               </tr>
             </thead>
             <tbody>
               {rows.map((row) => (
                 <tr key={row.id} className="border-b border-navy-700 last:border-0">
                   <td className="p-3">
-                    <Link href={`/admin/articles/${row.id}/edit`} className="font-semibold hover:text-orange-400">
+                    <Link
+                      href={`/admin/articles/${row.id}/edit`}
+                      className="font-semibold hover:text-orange-400"
+                    >
                       {row.title}
                     </Link>
                     <p className="text-xs text-ink-400">/{row.slug}</p>
                   </td>
-                  <td className="p-3 text-ink-400">{row.article_categories?.name ?? 'Uncategorised'}</td>
+                  <td className="p-3 text-ink-400">
+                    {row.article_categories?.name ?? 'Uncategorised'}
+                  </td>
                   <td className="p-3 text-ink-400">
                     {FORMAT_OPTIONS.find((option) => option.value === row.format)?.label ?? '—'}
                   </td>
@@ -120,11 +163,15 @@ async function Content({ searchParams }: { searchParams: Promise<RawParams> }) {
                       {row.status}
                     </span>
                   </td>
-                  <td className="p-3 text-ink-400">{row.published_at ? formatDate(row.published_at) : '—'}</td>
+                  <td className="p-3 text-ink-400">
+                    {row.published_at ? formatDate(row.published_at) : '—'}
+                  </td>
                   <td className="p-3 text-ink-400">{formatDate(row.updated_at)}</td>
                   <td className="p-3">
                     <div className="flex flex-wrap items-center justify-end gap-2">
-                      <Link href={`/admin/articles/${row.id}/edit`} className={rowButton}>Edit</Link>
+                      <Link href={`/admin/articles/${row.id}/edit`} className={rowButton}>
+                        Edit
+                      </Link>
                       <form action={setArticleStatus}>
                         <input type="hidden" name="id" value={row.id} />
                         <input
@@ -167,7 +214,9 @@ async function Content({ searchParams }: { searchParams: Promise<RawParams> }) {
 export default function Page({ searchParams }: { searchParams: Promise<RawParams> }) {
   return (
     <div className="mx-auto max-w-6xl space-y-6 px-4 py-8">
-      <Link href="/admin" className="text-sm text-blue-400 hover:text-blue-300">← Dashboard</Link>
+      <Link href="/admin" className="text-sm text-blue-400 hover:text-blue-300">
+        ← Dashboard
+      </Link>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-2xl font-extrabold">Articles</h1>
         <Link

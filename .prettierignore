@@ -1,0 +1,13 @@
+# Generated output, dependencies and imported datasets
+node_modules
+.next
+.cloudflare
+dist
+coverage
+package-lock.json
+next-env.d.ts
+features/rooms/ipl-2027.json
+features/games/guess-players.json
+
+# Historical migrations must stay immutable.
+supabase/migrations

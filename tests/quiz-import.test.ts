@@ -1,16 +1,40 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import {
-  IMPORT_BATCH_BYTES, IMPORT_BATCH_SIZE, MAX_IMPORT_ROWS, QUIZ_IMPORT_HEADERS,
-  normalizeImportRecord, parseQuizCsv, quizImportBatches, toQuizCsv,
-  validateImportQuestions, validateQuestionRecord,
+  IMPORT_BATCH_BYTES,
+  IMPORT_BATCH_SIZE,
+  MAX_IMPORT_ROWS,
+  QUIZ_IMPORT_HEADERS,
+  normalizeImportRecord,
+  parseQuizCsv,
+  quizImportBatches,
+  toQuizCsv,
+  validateImportQuestions,
+  validateQuestionRecord,
 } from '../features/admin/quiz-import-validation.ts'
 
-const base = ['Test question', 'Alpha', 'Beta', 'Gamma', 'Delta', 'A', 'Explanation', '2000s', 'odi', 'beginner', '12']
+const base = [
+  'Test question',
+  'Alpha',
+  'Beta',
+  'Gamma',
+  'Delta',
+  'A',
+  'Explanation',
+  '2000s',
+  'odi',
+  'beginner',
+  '12',
+]
 const header = QUIZ_IMPORT_HEADERS.join(',')
 
 test('a 10,000-question CSV validates and is split into bounded batches', () => {
-  const csv = header + '\n' + Array.from({ length: 10_000 }, (_, i) => [`Question ${i + 1}`, ...base.slice(1)].join(',')).join('\n')
+  const csv =
+    header +
+    '\n' +
+    Array.from({ length: 10_000 }, (_, i) =>
+      [`Question ${i + 1}`, ...base.slice(1)].join(','),
+    ).join('\n')
   const rows = validateImportQuestions(parseQuizCsv(csv), new Set(['12']))
   assert.equal(rows.length, 10_000)
   assert.equal(rows.filter((row) => row.issues.length).length, 0)
@@ -22,8 +46,14 @@ test('a 10,000-question CSV validates and is split into bounded batches', () => 
 
 test('upload cap accepts 20,000 rows and rejects files exceeding it', () => {
   const line = base.join(',')
-  assert.equal(parseQuizCsv(header + '\n' + (line + '\n').repeat(MAX_IMPORT_ROWS)).length, MAX_IMPORT_ROWS)
-  assert.throws(() => parseQuizCsv(header + '\n' + (line + '\n').repeat(MAX_IMPORT_ROWS + 1)), /more than 20,000 questions/)
+  assert.equal(
+    parseQuizCsv(header + '\n' + (line + '\n').repeat(MAX_IMPORT_ROWS)).length,
+    MAX_IMPORT_ROWS,
+  )
+  assert.throws(
+    () => parseQuizCsv(header + '\n' + (line + '\n').repeat(MAX_IMPORT_ROWS + 1)),
+    /more than 20,000 questions/,
+  )
 })
 
 test('CSV parser handles UTF-8 BOM, CRLF, quoted commas, escaped quotes and multiline explanations', () => {
@@ -64,13 +94,25 @@ test('invalid record and duplicate questions receive row-specific reasons; a lat
 })
 
 test('column mismatch marks only that row, rather than rejecting the entire file', () => {
-  const rows = validateImportQuestions(parseQuizCsv(header + '\n' + base.slice(0, -1).join(',') + '\n' + ['Another question', ...base.slice(1)].join(',')))
+  const rows = validateImportQuestions(
+    parseQuizCsv(
+      header +
+        '\n' +
+        base.slice(0, -1).join(',') +
+        '\n' +
+        ['Another question', ...base.slice(1)].join(','),
+    ),
+  )
   assert.match(rows[0].issues.join(' '), /Expected 11 columns, found 10/)
   assert.deepEqual(rows[1].issues, [])
 })
 
 test('normalization makes enumerated values case-insensitive and allows optional columns', () => {
-  const row = normalizeImportRecord(Object.fromEntries(QUIZ_IMPORT_HEADERS.slice(0, 7).map((key, i) => [key, i === 5 ? ' a ' : base[i]])))
+  const row = normalizeImportRecord(
+    Object.fromEntries(
+      QUIZ_IMPORT_HEADERS.slice(0, 7).map((key, i) => [key, i === 5 ? ' a ' : base[i]]),
+    ),
+  )
   assert.equal(row.correct, 'A')
   assert.deepEqual(validateQuestionRecord(row, new Set(['12'])), [])
   const full = normalizeImportRecord({ ...row, format: 'ODI', difficulty: 'ExPeRt', era: '2000S' })
@@ -80,12 +122,29 @@ test('normalization makes enumerated values case-insensitive and allows optional
 })
 
 test('batches respect UTF-8 payload size as well as row count', () => {
-  const rows = validateImportQuestions(parseQuizCsv(toQuizCsv(QUIZ_IMPORT_HEADERS,
-    Array.from({ length: 50 }, (_, i) => [`Question ${i}`, ...base.slice(1, 6), '🏏'.repeat(3500), ...base.slice(7)]))))
+  const rows = validateImportQuestions(
+    parseQuizCsv(
+      toQuizCsv(
+        QUIZ_IMPORT_HEADERS,
+        Array.from({ length: 50 }, (_, i) => [
+          `Question ${i}`,
+          ...base.slice(1, 6),
+          '🏏'.repeat(3500),
+          ...base.slice(7),
+        ]),
+      ),
+    ),
+  )
   const batches = quizImportBatches(rows)
   assert.ok(batches.length > 1)
   assert.equal(batches.flat().length, 50)
-  assert.ok(batches.every((batch) => new TextEncoder().encode(JSON.stringify(batch.map((row) => row.record))).length <= IMPORT_BATCH_BYTES))
+  assert.ok(
+    batches.every(
+      (batch) =>
+        new TextEncoder().encode(JSON.stringify(batch.map((row) => row.record))).length <=
+        IMPORT_BATCH_BYTES,
+    ),
+  )
 })
 
 test('CSV reports protect cells that might be spreadsheet formulas', () => {

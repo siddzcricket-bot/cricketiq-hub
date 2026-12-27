@@ -9,7 +9,9 @@ import type { AuthState } from './actions'
 
 export async function saveProfile(_previous: AuthState, form: FormData): Promise<AuthState> {
   const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
+  const {
+    data: { user },
+  } = await supabase.auth.getUser()
   if (!user) return { error: 'Sign in again to update your personal details.' }
 
   const profile = readProfile(form)
@@ -45,18 +47,22 @@ async function emailConfirmationEnabled() {
 
 export async function requestEmailChange(_previous: AuthState, form: FormData): Promise<AuthState> {
   const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
+  const {
+    data: { user },
+  } = await supabase.auth.getUser()
   if (!user?.email) return { error: 'Sign in again to request an email change.' }
-  if (!user.email_confirmed_at) return { error: 'Verify your current email before requesting a change.' }
+  if (!user.email_confirmed_at)
+    return { error: 'Verify your current email before requesting a change.' }
 
   const email = recoveryEmail(form.get('new_email'))?.toLowerCase()
   const confirmation = recoveryEmail(form.get('confirm_email'))?.toLowerCase()
   const password = String(form.get('current_password') ?? '')
   if (!email) return { error: 'Enter a valid new email address.' }
   if (email !== confirmation) return { error: 'The new email addresses do not match.' }
-  if (email === user.email.toLowerCase()) return { error: 'Enter an email address different from your current one.' }
+  if (email === user.email.toLowerCase())
+    return { error: 'Enter an email address different from your current one.' }
   if (!password) return { error: 'Enter your current password to authorize this request.' }
-  if (!await emailConfirmationEnabled()) {
+  if (!(await emailConfirmationEnabled())) {
     return { error: 'Email changes are temporarily unavailable. Please contact support.' }
   }
 
@@ -71,10 +77,14 @@ export async function requestEmailChange(_previous: AuthState, form: FormData): 
     { emailRedirectTo: new URL('/auth/email-change', recoveryOrigin(SITE_URL)).toString() },
   )
   if (error) {
-    if (error.status === 429) return { error: 'Too many requests. Wait a few minutes before trying again.' }
+    if (error.status === 429)
+      return { error: 'Too many requests. Wait a few minutes before trying again.' }
     return { error: 'We could not request the email change. Check the address and try again.' }
   }
 
   revalidatePath('/profile')
-  return { message: 'Check your current and new email inboxes for confirmation links. Continue using your current email until the new address is confirmed.' }
+  return {
+    message:
+      'Check your current and new email inboxes for confirmation links. Continue using your current email until the new address is confirmed.',
+  }
 }

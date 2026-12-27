@@ -1,15 +1,77 @@
-import {getPublishedArticles,getTrendingArticles} from '@/features/articles/queries'
-import {historyForDate,todayInIndia} from '@/features/history/data'
-import {formatDate} from '@/lib/format-date'
-import HeroCarousel,{type HeroSlide} from './hero-carousel'
-import {connection} from 'next/server'
-export default async function HomeFeatured(){
- await connection()
- const [latest,trending,events]=await Promise.all([getPublishedArticles(2),getTrendingArticles(4),historyForDate(todayInIndia())])
- const featured=latest[0],popular=trending.find(a=>a.id!==featured?.id)??trending[0],event=events[0]
- const slides:HeroSlide[]=[featured?{label:'Featured · '+featured.category,title:featured.title,summary:featured.summary,meta:featured.author+' · '+formatDate(featured.publishedAt)+' · '+featured.readMinutes+' min read',href:'/articles/'+featured.slug}:{label:'Articles',title:'Explore CricketIQ stories',summary:'Discover cricket analysis, history and opinions.',meta:'Read articles',href:'/articles'},
- event?{label:'On This Day · '+event.event_date.slice(0,4),title:event.title,summary:event.description||'Explore historical cricket events on this date.',meta:'View all events today',href:'/history'}:{label:'On This Day in Cricket',title:'Explore cricket history',summary:'Browse published cricket milestones and records by date.',meta:'Browse history',href:'/history'},
- popular?{label:'Trending · '+popular.category,title:popular.title,summary:popular.summary,meta:(popular.recentViews??0)+' views in the last 7 days',href:'/articles/'+popular.slug}:{label:'Trending articles',title:'Find your next cricket story',summary:'Explore cricket articles and discover the latest analysis.',meta:'Browse articles',href:'/articles?sort=views'},
- {label:'IPL Auction Game',title:'Build your dream IPL squad',summary:'Play against computer-controlled franchises or invite your friends to an auction.',meta:'Explore Auction Arena',href:'/games/auction'}]
- return <HeroCarousel slides={slides}/>
+import { getHomeArticles } from '@/features/articles/queries'
+import { historyForDate, todayInIndia } from '@/features/history/data'
+import { formatDate } from '@/lib/format-date'
+import HeroCarousel, { type HeroSlide } from './hero-carousel'
+import { connection } from 'next/server'
+export default async function HomeFeatured() {
+  await connection()
+  const [[latest, trendingArticles], events] = await Promise.all([
+    getHomeArticles(),
+    historyForDate(todayInIndia()),
+  ])
+  const trending = trendingArticles.slice(0, 4)
+  const featured = latest[0],
+    popular = trending.find((a) => a.id !== featured?.id) ?? trending[0],
+    event = events[0]
+  const slides: HeroSlide[] = [
+    featured
+      ? {
+          label: 'Featured · ' + featured.category,
+          title: featured.title,
+          summary: featured.summary,
+          meta:
+            featured.author +
+            ' · ' +
+            formatDate(featured.publishedAt) +
+            ' · ' +
+            featured.readMinutes +
+            ' min read',
+          href: '/articles/' + featured.slug,
+        }
+      : {
+          label: 'Articles',
+          title: 'Explore CricketIQ stories',
+          summary: 'Discover cricket analysis, history and opinions.',
+          meta: 'Read articles',
+          href: '/articles',
+        },
+    event
+      ? {
+          label: 'On This Day · ' + event.event_date.slice(0, 4),
+          title: event.title,
+          summary: event.description || 'Explore historical cricket events on this date.',
+          meta: 'View all events today',
+          href: '/history',
+        }
+      : {
+          label: 'On This Day in Cricket',
+          title: 'Explore cricket history',
+          summary: 'Browse published cricket milestones and records by date.',
+          meta: 'Browse history',
+          href: '/history',
+        },
+    popular
+      ? {
+          label: 'Trending · ' + popular.category,
+          title: popular.title,
+          summary: popular.summary,
+          meta: (popular.recentViews ?? 0) + ' views in the last 7 days',
+          href: '/articles/' + popular.slug,
+        }
+      : {
+          label: 'Trending articles',
+          title: 'Find your next cricket story',
+          summary: 'Explore cricket articles and discover the latest analysis.',
+          meta: 'Browse articles',
+          href: '/articles?sort=views',
+        },
+    {
+      label: 'IPL Auction Game',
+      title: 'Build your dream IPL squad',
+      summary: 'Play against computer-controlled franchises or invite your friends to an auction.',
+      meta: 'Explore Auction Arena',
+      href: '/games/auction',
+    },
+  ]
+  return <HeroCarousel slides={slides} />
 }

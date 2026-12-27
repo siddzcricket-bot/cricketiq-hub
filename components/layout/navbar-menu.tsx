@@ -43,7 +43,7 @@ export default function NavbarMenu({ children }: { children: ReactNode }) {
     <div
       ref={menuRef}
       className="cricket-nav-menu"
-      onKeyDown={event => {
+      onKeyDown={(event) => {
         if (event.key === 'Escape' && open) {
           event.stopPropagation()
           closeMenu(true)
@@ -67,7 +67,7 @@ export default function NavbarMenu({ children }: { children: ReactNode }) {
         id="cricket-nav-content"
         data-open={open}
         className="cricket-nav-content"
-        onClick={event => {
+        onClick={(event) => {
           // Links, including streamed account links, close the mobile panel.
           if (event.target instanceof Element && event.target.closest('a[href]')) closeMenu()
         }}

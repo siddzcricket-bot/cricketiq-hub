@@ -3,7 +3,15 @@
 import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
 import { requireAdmin } from './auth'
-import { DIFFICULTIES, ERAS, QUIZ_FORMATS, quizManagementFilters, quizListHref, parseManagementRequest, validId } from './quiz-list-params'
+import {
+  DIFFICULTIES,
+  ERAS,
+  QUIZ_FORMATS,
+  quizManagementFilters,
+  quizListHref,
+  parseManagementRequest,
+  validId,
+} from './quiz-list-params'
 
 export type QuizFormState = { error?: string; values?: Record<string, string> }
 export type QuizPublicationState = { error?: string }
@@ -21,8 +29,21 @@ function revalidateQuiz() {
 // Creation and editing both write question, options and answer key atomically.
 export async function saveQuestion(_prev: QuizFormState, form: FormData): Promise<QuizFormState> {
   const { supabase } = await requireAdmin()
-  const keys = ['id', 'question', 'option1', 'option2', 'option3', 'option4', 'correct',
-    'explanation', 'category_id', 'era', 'format', 'difficulty', 'status']
+  const keys = [
+    'id',
+    'question',
+    'option1',
+    'option2',
+    'option3',
+    'option4',
+    'correct',
+    'explanation',
+    'category_id',
+    'era',
+    'format',
+    'difficulty',
+    'status',
+  ]
   const values = Object.fromEntries(keys.map((key) => [key, String(form.get(key) ?? '').trim()]))
   const fail = (error: string): QuizFormState => ({ error, values })
 
@@ -33,24 +54,34 @@ export async function saveQuestion(_prev: QuizFormState, form: FormData): Promis
   if (new Set(options.map((option) => option.toLowerCase())).size !== 4) {
     return fail('All four options must be different.')
   }
-  if (!/^[1-4]$/.test(values.correct) ||
-      (values.id && !validId(values.id)) ||
-      (values.category_id && !validId(values.category_id)) ||
-      (values.era && !ERAS.some((value) => value === values.era)) ||
-      (values.format && !QUIZ_FORMATS.some((option) => option.value === values.format)) ||
-      !DIFFICULTIES.some((option) => option.value === values.difficulty) ||
-      !['draft', 'published'].includes(values.status)) {
+  if (
+    !/^[1-4]$/.test(values.correct) ||
+    (values.id && !validId(values.id)) ||
+    (values.category_id && !validId(values.category_id)) ||
+    (values.era && !ERAS.some((value) => value === values.era)) ||
+    (values.format && !QUIZ_FORMATS.some((option) => option.value === values.format)) ||
+    !DIFFICULTIES.some((option) => option.value === values.difficulty) ||
+    !['draft', 'published'].includes(values.status)
+  ) {
     return fail('Check the answer, category, era, format, difficulty and status.')
   }
 
   const p = {
-    question: values.question, options, correct: Number(values.correct),
-    explanation: values.explanation, category_id: values.category_id,
-    era: values.era, format: values.format, difficulty: values.difficulty,
+    question: values.question,
+    options,
+    correct: Number(values.correct),
+    explanation: values.explanation,
+    category_id: values.category_id,
+    era: values.era,
+    format: values.format,
+    difficulty: values.difficulty,
     published: values.status === 'published',
   }
 
-  const { error } = await supabase.rpc('admin_save_managed_quiz', { p_id: values.id ? Number(values.id) : null, p })
+  const { error } = await supabase.rpc('admin_save_managed_quiz', {
+    p_id: values.id ? Number(values.id) : null,
+    p,
+  })
   if (error) return fail(error.message)
   revalidateQuiz()
   redirect('/admin/quiz?notice=saved')
@@ -67,8 +98,12 @@ export async function manageQuizQuestions(
 
   const { filters, action, scope, ids, expected, changes } = request
   const { data, error } = await supabase.rpc('admin_manage_quiz_questions', {
-    p_action: action, p_filters: quizManagementFilters(filters), p_scope: scope,
-    p_ids: ids.map(Number), p_expected: expected, p_changes: changes,
+    p_action: action,
+    p_filters: quizManagementFilters(filters),
+    p_scope: scope,
+    p_ids: ids.map(Number),
+    p_expected: expected,
+    p_changes: changes,
   })
   if (error) return { error: error.message }
   const result = data as { affected: number; blocked: number } | null
@@ -76,7 +111,11 @@ export async function manageQuizQuestions(
 
   revalidateQuiz()
   const href = quizListHref(filters, { page: 1 })
-  const query = new URLSearchParams({ notice: action, changed: String(result.affected), blocked: String(result.blocked) })
+  const query = new URLSearchParams({
+    notice: action,
+    changed: String(result.affected),
+    blocked: String(result.blocked),
+  })
   redirect(`${href}${href.includes('?') ? '&' : '?'}${query}`)
 }
 

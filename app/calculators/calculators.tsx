@@ -61,7 +61,9 @@ function Result({ label, value, unit }: { label: string; value: number | null; u
       <p className="text-sm text-ink-400">{label}</p>
       <p className="mt-1 text-2xl font-bold text-blue-400">
         {value === null ? '—' : value.toFixed(2)}
-        {value !== null && unit && <span className="ml-1 text-sm font-normal text-ink-400">{unit}</span>}
+        {value !== null && unit && (
+          <span className="ml-1 text-sm font-normal text-ink-400">{unit}</span>
+        )}
       </p>
     </div>
   )
@@ -91,9 +93,19 @@ function RunRateCalculator() {
     <div className="space-y-5">
       <div className="grid gap-4 sm:grid-cols-2">
         <Field label="Runs scored" value={runs} onChange={setRuns} />
-        <Field label="Overs faced" value={overs} onChange={setOvers} hint="Cricket notation, e.g. 12.3" />
+        <Field
+          label="Overs faced"
+          value={overs}
+          onChange={setOvers}
+          hint="Cricket notation, e.g. 12.3"
+        />
         <Field label="Target" value={target} onChange={setTarget} />
-        <Field label="Chase quota (overs)" value={quota} onChange={setQuota} hint="Usually 20 or 50" />
+        <Field
+          label="Chase quota (overs)"
+          value={quota}
+          onChange={setQuota}
+          hint="Usually 20 or 50"
+        />
       </div>
       <div className="grid gap-4 sm:grid-cols-2">
         <Result label="Run rate" value={runRate} unit="runs/over" />
@@ -123,9 +135,19 @@ function NetRunRateCalculator() {
     <div className="space-y-5">
       <div className="grid gap-4 sm:grid-cols-2">
         <Field label="Runs scored" value={runs} onChange={setRuns} />
-        <Field label="Overs faced" value={overs} onChange={setOvers} hint="For an all-out innings, use the full quota" />
+        <Field
+          label="Overs faced"
+          value={overs}
+          onChange={setOvers}
+          hint="For an all-out innings, use the full quota"
+        />
         <Field label="Runs conceded" value={conceded} onChange={setConceded} />
-        <Field label="Overs bowled" value={bowled} onChange={setBowled} hint="Use the full quota if all out" />
+        <Field
+          label="Overs bowled"
+          value={bowled}
+          onChange={setBowled}
+          hint="Use the full quota if all out"
+        />
       </div>
       <Result label="Net run rate" value={netRunRate} />
       <p className="text-xs text-ink-400">
@@ -148,11 +170,16 @@ function BattingCalculator() {
   const notOutsValue = parseNumber(notOuts)
   const ballsValue = parseNumber(ballsFaced)
 
-  const dismissals = inningsValue !== null && notOutsValue !== null ? inningsValue - notOutsValue : null
+  const dismissals =
+    inningsValue !== null && notOutsValue !== null ? inningsValue - notOutsValue : null
   const average =
-    runsValue !== null && dismissals !== null && dismissals > 0 ? finite(runsValue / dismissals) : null
+    runsValue !== null && dismissals !== null && dismissals > 0
+      ? finite(runsValue / dismissals)
+      : null
   const strikeRate =
-    runsValue !== null && ballsValue !== null && ballsValue > 0 ? finite((runsValue * 100) / ballsValue) : null
+    runsValue !== null && ballsValue !== null && ballsValue > 0
+      ? finite((runsValue * 100) / ballsValue)
+      : null
 
   return (
     <div className="space-y-5">
@@ -160,7 +187,12 @@ function BattingCalculator() {
         <Field label="Total runs" value={runs} onChange={setRuns} />
         <Field label="Innings batted" value={innings} onChange={setInnings} />
         <Field label="Not outs" value={notOuts} onChange={setNotOuts} />
-        <Field label="Balls faced" value={ballsFaced} onChange={setBallsFaced} hint="Total deliveries faced" />
+        <Field
+          label="Balls faced"
+          value={ballsFaced}
+          onChange={setBallsFaced}
+          hint="Total deliveries faced"
+        />
       </div>
       <div className="grid gap-4 sm:grid-cols-2">
         <Result label="Batting average" value={average} />
@@ -180,15 +212,25 @@ function BowlingCalculator() {
   const bowledBalls = parseOvers(bowled)
 
   const average =
-    concededValue !== null && wicketsValue !== null && wicketsValue > 0 ? finite(concededValue / wicketsValue) : null
-  const economy = concededValue !== null && bowledBalls !== null ? finite((6 * concededValue) / bowledBalls) : null
+    concededValue !== null && wicketsValue !== null && wicketsValue > 0
+      ? finite(concededValue / wicketsValue)
+      : null
+  const economy =
+    concededValue !== null && bowledBalls !== null
+      ? finite((6 * concededValue) / bowledBalls)
+      : null
 
   return (
     <div className="space-y-5">
       <div className="grid gap-4 sm:grid-cols-2">
         <Field label="Runs conceded" value={conceded} onChange={setConceded} />
         <Field label="Wickets taken" value={wickets} onChange={setWickets} />
-        <Field label="Overs bowled" value={bowled} onChange={setBowled} hint="Cricket notation, e.g. 40.2" />
+        <Field
+          label="Overs bowled"
+          value={bowled}
+          onChange={setBowled}
+          hint="Cricket notation, e.g. 40.2"
+        />
       </div>
       <div className="grid gap-4 sm:grid-cols-2">
         <Result label="Bowling average" value={average} />
@@ -204,9 +246,12 @@ function DlsPanel() {
   return (
     <div className="space-y-4">
       <p className="rounded-xl border border-navy-700 bg-navy-800 p-4 text-sm text-ink-400">
-        <strong className="text-orange-400">Educational estimate — not an official DLS calculation.</strong>{' '}
-        Uses the ICC-published Duckworth–Lewis 2002 Standard Edition resource table, with ball-level linear
-        interpolation. Current professional DLS uses updated methodology, so official results may differ.
+        <strong className="text-orange-400">
+          Educational estimate — not an official DLS calculation.
+        </strong>{' '}
+        Uses the ICC-published Duckworth–Lewis 2002 Standard Edition resource table, with ball-level
+        linear interpolation. Current professional DLS uses updated methodology, so official results
+        may differ.
       </p>
       <DlsCalculator />
       <p className="text-sm text-ink-400">
@@ -217,8 +262,8 @@ function DlsPanel() {
         >
           ICC Duckworth–Lewis–Stern resources
         </a>
-        . Enter every interruption that reduces the scheduled quota, including early termination of the first
-        innings.
+        . Enter every interruption that reduces the scheduled quota, including early termination of
+        the first innings.
       </p>
     </div>
   )
@@ -311,11 +356,17 @@ function ToolButton({
       aria-expanded={isActive}
       aria-controls={isActive ? PANEL_ID : undefined}
       className={`rounded-xl border text-left transition ${tool.main ? 'p-5' : 'px-4 py-3'} ${
-        isActive ? 'border-orange-500 bg-navy-800' : 'border-navy-700 bg-navy-900 hover:border-orange-500'
+        isActive
+          ? 'border-orange-500 bg-navy-800'
+          : 'border-navy-700 bg-navy-900 hover:border-orange-500'
       }`}
     >
-      <span className={`block font-bold text-blue-400 ${tool.main ? 'text-lg' : 'text-sm'}`}>{tool.title}</span>
-      <span className={`mt-1 block text-ink-400 ${tool.main ? 'text-sm' : 'text-xs'}`}>{tool.description}</span>
+      <span className={`block font-bold text-blue-400 ${tool.main ? 'text-lg' : 'text-sm'}`}>
+        {tool.title}
+      </span>
+      <span className={`mt-1 block text-ink-400 ${tool.main ? 'text-sm' : 'text-xs'}`}>
+        {tool.description}
+      </span>
     </button>
   )
 }
@@ -333,7 +384,9 @@ function ToolGroup({
   if (group.length === 0) return null
   const isMain = group[0].main
   return (
-    <div className={isMain ? 'grid gap-4 sm:grid-cols-2' : 'grid gap-3 sm:grid-cols-2 lg:grid-cols-4'}>
+    <div
+      className={isMain ? 'grid gap-4 sm:grid-cols-2' : 'grid gap-3 sm:grid-cols-2 lg:grid-cols-4'}
+    >
       {group.map((tool) => (
         <ToolButton key={tool.id} tool={tool} isActive={tool.id === activeId} onSelect={onSelect} />
       ))}
@@ -386,8 +439,16 @@ export default function CricketCalculators() {
         <ToolPanel tool={active} onClose={() => setActiveId(null)} />
         <div className="space-y-4">
           <h2 className="text-lg font-bold">Other tools</h2>
-          <ToolGroup group={others.filter((tool) => tool.main)} activeId={active.id} onSelect={select} />
-          <ToolGroup group={others.filter((tool) => !tool.main)} activeId={active.id} onSelect={select} />
+          <ToolGroup
+            group={others.filter((tool) => tool.main)}
+            activeId={active.id}
+            onSelect={select}
+          />
+          <ToolGroup
+            group={others.filter((tool) => !tool.main)}
+            activeId={active.id}
+            onSelect={select}
+          />
         </div>
       </div>
     )
@@ -410,4 +471,3 @@ export default function CricketCalculators() {
     </div>
   )
 }
-

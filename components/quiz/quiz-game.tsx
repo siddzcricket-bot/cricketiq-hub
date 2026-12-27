@@ -73,7 +73,7 @@ export default function QuizGame({ questions }: { questions: PlayQuestion[] }) {
       setTotalSeconds((seconds) => seconds + used)
       if (response.isCorrect) setScore((value) => value + 1)
     },
-    [question, checking, result, secondsLeft]
+    [question, checking, result, secondsLeft],
   )
 
   // Time ran out: count it as an incorrect answer.
@@ -132,7 +132,9 @@ export default function QuizGame({ questions }: { questions: PlayQuestion[] }) {
 
         <div role="status" aria-live="polite" className="mt-6 text-sm text-ink-400">
           {saveStatus === 'saving' && <p>Saving your result…</p>}
-          {saveStatus === 'saved' && <p className="text-green-500">Result saved to your history.</p>}
+          {saveStatus === 'saved' && (
+            <p className="text-green-500">Result saved to your history.</p>
+          )}
           {saveStatus === 'guest' && (
             <p>
               <Link href="/login" className="text-blue-400 hover:text-blue-300">
@@ -250,8 +252,20 @@ export default function QuizGame({ questions }: { questions: PlayQuestion[] }) {
                     {LETTERS[position]}
                   </span>
                   <span className="flex-1">{option.text}</span>
-                  {isCorrect && <CheckCircle2 size={20} className="text-green-500" aria-label="Correct answer" />}
-                  {isWrongPick && <XCircle size={20} className="text-red-500" aria-label="Your answer was incorrect" />}
+                  {isCorrect && (
+                    <CheckCircle2
+                      size={20}
+                      className="text-green-500"
+                      aria-label="Correct answer"
+                    />
+                  )}
+                  {isWrongPick && (
+                    <XCircle
+                      size={20}
+                      className="text-red-500"
+                      aria-label="Your answer was incorrect"
+                    />
+                  )}
                 </button>
               </li>
             )
@@ -259,7 +273,10 @@ export default function QuizGame({ questions }: { questions: PlayQuestion[] }) {
         </ul>
 
         {error && (
-          <div role="alert" className="mt-5 rounded-lg border border-red-500/50 bg-red-500/10 p-4 text-sm">
+          <div
+            role="alert"
+            className="mt-5 rounded-lg border border-red-500/50 bg-red-500/10 p-4 text-sm"
+          >
             <p>{error}</p>
             <button
               type="button"
@@ -281,7 +298,9 @@ export default function QuizGame({ questions }: { questions: PlayQuestion[] }) {
                     ? "Time's up. The correct answer is highlighted."
                     : 'Not quite. The correct answer is highlighted.'}
               </p>
-              {result.explanation && <p className="mt-2 text-sm text-ink-400">{result.explanation}</p>}
+              {result.explanation && (
+                <p className="mt-2 text-sm text-ink-400">{result.explanation}</p>
+              )}
             </div>
           )}
         </div>

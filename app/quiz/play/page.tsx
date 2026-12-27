@@ -6,11 +6,7 @@ export const metadata = {
   title: 'Play Quiz',
 }
 
-export default function PlayPage({
-  searchParams,
-}: {
-  searchParams: Promise<RawPlayParams>
-}) {
+export default function PlayPage({ searchParams }: { searchParams: Promise<RawPlayParams> }) {
   return (
     <div className="mx-auto max-w-6xl px-4 py-10">
       <Suspense

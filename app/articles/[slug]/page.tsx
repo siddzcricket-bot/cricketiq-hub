@@ -20,15 +20,20 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title,
     description,
-    alternates:{canonical:SITE_URL+"/articles/"+article.slug},
-    twitter:{card:"summary_large_image",title,description,images:article.coverImage?[article.coverImage]:undefined},
+    alternates: { canonical: SITE_URL + '/articles/' + article.slug },
+    twitter: {
+      card: 'summary_large_image',
+      title,
+      description,
+      images: article.coverImage ? [article.coverImage] : undefined,
+    },
     openGraph: {
       title,
       description,
       type: 'article',
-      url:SITE_URL+'/articles/'+article.slug,
-      authors:[article.author],
-      images:article.coverImage?[article.coverImage]:undefined,
+      url: SITE_URL + '/articles/' + article.slug,
+      authors: [article.author],
+      images: article.coverImage ? [article.coverImage] : undefined,
       publishedTime: article.publishedAt,
     },
   }

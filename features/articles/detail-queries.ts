@@ -22,7 +22,7 @@ export const getArticleBySlug = cache(async (slug: string): Promise<ArticleDetai
     .from('article_public_catalog')
     .select(`${ARTICLE_COLUMNS}, category_id, seo_title, seo_description`)
     .eq('slug', slug)
-    
+
     .maybeSingle()
 
   if (error) {
@@ -51,7 +51,7 @@ export const getRelatedArticles = cache(
     const { data, error } = await supabase
       .from('article_public_catalog')
       .select(ARTICLE_COLUMNS)
-      
+
       .eq('category_id', categoryId)
       .neq('id', Number(excludeId))
       .order('published_at', { ascending: false })
@@ -62,5 +62,5 @@ export const getRelatedArticles = cache(
     }
 
     return ((data ?? []) as unknown as ArticleRow[]).map(toArticle)
-  }
+  },
 )

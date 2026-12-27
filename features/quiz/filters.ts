@@ -22,23 +22,28 @@ export type QuizFilters = {
   difficulty?: string
 }
 
-// One published question, reduced to the fields used for counting.
+// Identical filter combinations may represent several published questions.
 export type QuizRow = {
   era: string | null
   format: string | null
   difficulty: string
   subject: string | null
+  count: number
 }
 
 // How many questions match the given filters (no filter = all questions).
 export function countQuestions(rows: QuizRow[], filters: QuizFilters): number {
-  return rows.filter(
-    (row) =>
+  let total = 0
+  for (const row of rows) {
+    if (
       (!filters.era || row.era === filters.era) &&
       (!filters.format || row.format === filters.format) &&
       (!filters.subject || row.subject === filters.subject) &&
       (!filters.difficulty || row.difficulty === filters.difficulty)
-  ).length
+    )
+      total += row.count
+  }
+  return total
 }
 
 // Link to the game page for a set of filters (the game page is built in Step 5.4).

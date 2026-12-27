@@ -9,13 +9,22 @@ export default function Navbar() {
       <nav aria-label="Main navigation" className="cricket-nav-shell">
         <Link href="/" className="cricket-nav-brand" aria-label="CricketIQ home">
           <span aria-hidden="true" className="h-8 w-8 shrink-0 rounded-full cricket-brand-ball" />
-          <span>Cricket<span className="text-orange-500">IQ</span></span>
+          <span>
+            Cricket<span className="text-orange-500">IQ</span>
+          </span>
         </Link>
 
         {/* Keep auth/role checks on the server. The client menu only controls
             responsive navigation; it does not make permission decisions. */}
         <NavbarMenu>
-          <Suspense fallback={<span aria-hidden="true" className="cricket-nav-auth-placeholder animate-pulse rounded-md bg-navy-800" />}>
+          <Suspense
+            fallback={
+              <span
+                aria-hidden="true"
+                className="cricket-nav-auth-placeholder animate-pulse rounded-md bg-navy-800"
+              />
+            }
+          >
             <AuthButton />
           </Suspense>
         </NavbarMenu>

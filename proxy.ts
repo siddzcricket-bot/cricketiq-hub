@@ -18,7 +18,10 @@ export async function proxy(request: NextRequest) {
 
   // The callback exchanges and verifies its own auth session. Refreshing here
   // first could interfere with the one-time PKCE verifier.
-  if (request.method === 'GET' && [RECOVERY_PATH, '/auth/email-change'].includes(request.nextUrl.pathname)) {
+  if (
+    request.method === 'GET' &&
+    [RECOVERY_PATH, '/auth/email-change'].includes(request.nextUrl.pathname)
+  ) {
     return NextResponse.next({ request })
   }
 
@@ -36,11 +39,11 @@ export async function proxy(request: NextRequest) {
           cookiesToSet.forEach(({ name, value }) => request.cookies.set(name, value))
           response = NextResponse.next({ request })
           cookiesToSet.forEach(({ name, value, options }) =>
-            response.cookies.set(name, value, options)
+            response.cookies.set(name, value, options),
           )
         },
       },
-    }
+    },
   )
 
   // Refreshes the session cookie if needed. Do not remove this call.
@@ -50,7 +53,5 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: [
-    '/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)',
-  ],
+  matcher: ['/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)'],
 }

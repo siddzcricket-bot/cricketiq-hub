@@ -14,7 +14,7 @@ import {
 const FEATURED: { title: string; blurb: string; filters: QuizFilters }[] = [
   {
     title: 'World Cup Challenge',
-    blurb: 'Questions on men\'s and women\'s World Cups and T20 World Cups.',
+    blurb: "Questions on men's and women's World Cups and T20 World Cups.",
     filters: { subject: 'world-cups' },
   },
   {
@@ -45,7 +45,7 @@ function Group({ title, children }: { title: string; children: React.ReactNode }
 
 export default async function QuizOverview() {
   const { rows, subjects } = await getQuizOverview()
-  const total = rows.length
+  const total = countQuestions(rows, {})
 
   if (total === 0) {
     return (

@@ -1,2 +1,4 @@
 import { exportContent } from '@/features/content-admin/export'
-export async function GET(request:Request){return exportContent('guess',request)}
+export async function GET(request: Request) {
+  return exportContent('guess', request)
+}

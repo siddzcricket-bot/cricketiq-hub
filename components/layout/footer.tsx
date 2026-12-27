@@ -60,7 +60,11 @@ export default function Footer() {
         </div>
 
         {footerGroups.map((group) => (
-          <nav key={group.title} aria-label={`${group.title} links`} className="flex flex-col gap-2 text-sm">
+          <nav
+            key={group.title}
+            aria-label={`${group.title} links`}
+            className="flex flex-col gap-2 text-sm"
+          >
             <p className="font-semibold text-ink-100">{group.title}</p>
             {group.links.map((link) => (
               <Link key={link.href} href={link.href} className="text-ink-400 hover:text-white">

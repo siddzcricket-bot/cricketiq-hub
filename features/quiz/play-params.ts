@@ -24,7 +24,8 @@ export function parsePlayParams(raw: RawPlayParams): PlayFilters | null {
 
   if (era !== undefined && !(ERAS as readonly string[]).includes(era)) return null
   if (format !== undefined && !FORMATS.some((item) => item.value === format)) return null
-  if (difficulty !== undefined && !DIFFICULTIES.some((item) => item.value === difficulty)) return null
+  if (difficulty !== undefined && !DIFFICULTIES.some((item) => item.value === difficulty))
+    return null
   if (subject !== undefined && !/^[a-z0-9-]{1,60}$/.test(subject)) return null
 
   const parsedCount = Number.parseInt(read(raw.count) ?? '10', 10)

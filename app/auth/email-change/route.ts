@@ -24,7 +24,8 @@ export async function GET(request: Request) {
   const supabase = await createClient()
   try {
     const { data, error } = await supabase.auth.exchangeCodeForSession(
-      code.code, code.flowId ? { flowId: code.flowId } : undefined,
+      code.code,
+      code.flowId ? { flowId: code.flowId } : undefined,
     )
     if (error || !data.user || !data.session) return go('invalid')
     return go('processed')

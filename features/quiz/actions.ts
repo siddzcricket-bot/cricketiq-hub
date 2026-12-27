@@ -25,7 +25,7 @@ export type SaveResult =
 // Checks one answer on the server. optionId is null when time ran out.
 export async function submitAnswer(
   questionId: number,
-  optionId: number | null
+  optionId: number | null,
 ): Promise<AnswerResult> {
   if (!Number.isInteger(questionId) || questionId <= 0) {
     return { ok: false, error: 'Invalid question.' }
@@ -61,7 +61,7 @@ export async function submitAnswer(
 // Saves a finished quiz for the signed-in user. The database calculates the score.
 export async function saveAttempt(
   answers: SavedAnswer[],
-  totalSeconds: number
+  totalSeconds: number,
 ): Promise<SaveResult> {
   const valid =
     Array.isArray(answers) &&
@@ -71,9 +71,8 @@ export async function saveAttempt(
       (answer) =>
         Number.isInteger(answer.questionId) &&
         answer.questionId > 0 &&
-        (answer.optionId === null ||
-          (Number.isInteger(answer.optionId) && answer.optionId > 0)) &&
-        Number.isFinite(answer.timeMs)
+        (answer.optionId === null || (Number.isInteger(answer.optionId) && answer.optionId > 0)) &&
+        Number.isFinite(answer.timeMs),
     ) &&
     Number.isFinite(totalSeconds)
 

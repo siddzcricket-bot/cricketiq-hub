@@ -4,7 +4,7 @@ import { FORMAT_OPTIONS, type ArchiveFilters } from '@/features/articles/filters
 type Props = {
   filters: ArchiveFilters
   categories: { name: string; slug: string }[]
-  authors: { user_id:string;name:string }[]
+  authors: { user_id: string; name: string }[]
 }
 
 const fieldClass =
@@ -37,7 +37,12 @@ export default function ArticleFilters({ filters, categories, authors }: Props) 
         <label htmlFor="category" className="mb-1 block text-sm text-ink-400">
           Category
         </label>
-        <select id="category" name="category" defaultValue={filters.category ?? ''} className={fieldClass}>
+        <select
+          id="category"
+          name="category"
+          defaultValue={filters.category ?? ''}
+          className={fieldClass}
+        >
           <option value="">All categories</option>
           {categories.map((category) => (
             <option key={category.slug} value={category.slug}>
@@ -51,7 +56,12 @@ export default function ArticleFilters({ filters, categories, authors }: Props) 
         <label htmlFor="format" className="mb-1 block text-sm text-ink-400">
           Format
         </label>
-        <select id="format" name="format" defaultValue={filters.format ?? ''} className={fieldClass}>
+        <select
+          id="format"
+          name="format"
+          defaultValue={filters.format ?? ''}
+          className={fieldClass}
+        >
           <option value="">All formats</option>
           {FORMAT_OPTIONS.map((option) => (
             <option key={option.value} value={option.value}>
@@ -72,9 +82,25 @@ export default function ArticleFilters({ filters, categories, authors }: Props) 
         </select>
       </div>
 
-      <label className="block text-sm text-ink-400">Author<select name="author" defaultValue={filters.author??""} className={fieldClass}><option value="">All authors</option>{authors.map(a=><option key={a.user_id} value={a.user_id}>{a.name}</option>)}</select></label>
-      <label className="block text-sm text-ink-400">Published from<input type="date" name="from" defaultValue={filters.from??""} className={fieldClass}/></label>
-      <label className="block text-sm text-ink-400">Published to<input type="date" name="to" defaultValue={filters.to??""} className={fieldClass}/></label>
+      <label className="block text-sm text-ink-400">
+        Author
+        <select name="author" defaultValue={filters.author ?? ''} className={fieldClass}>
+          <option value="">All authors</option>
+          {authors.map((a) => (
+            <option key={a.user_id} value={a.user_id}>
+              {a.name}
+            </option>
+          ))}
+        </select>
+      </label>
+      <label className="block text-sm text-ink-400">
+        Published from
+        <input type="date" name="from" defaultValue={filters.from ?? ''} className={fieldClass} />
+      </label>
+      <label className="block text-sm text-ink-400">
+        Published to
+        <input type="date" name="to" defaultValue={filters.to ?? ''} className={fieldClass} />
+      </label>
       <div className="flex items-end gap-3 sm:col-span-2 lg:col-span-5">
         <button
           type="submit"

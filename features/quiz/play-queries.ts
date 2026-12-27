@@ -45,7 +45,8 @@ export async function getPlayQuestions(filters: PlayFilters): Promise<PlayQuesti
   const candidateIds: number[] = []
   let lastId = 0
   while (true) {
-    let request = supabase.from('quiz_questions')
+    let request = supabase
+      .from('quiz_questions')
       .select('id, quiz_options(id)')
       .eq('is_published', true)
       .gt('id', lastId)

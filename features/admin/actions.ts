@@ -35,7 +35,11 @@ async function isSlugTaken(supabase: SupabaseClient, slug: string, id: string): 
 
 // Finds a free alternative such as "my-title-2".
 async function suggestSlug(supabase: SupabaseClient, slug: string): Promise<string> {
-  const { data } = await supabase.from('articles').select('slug').like('slug', `${slug}-%`).limit(500)
+  const { data } = await supabase
+    .from('articles')
+    .select('slug')
+    .like('slug', `${slug}-%`)
+    .limit(500)
   const used = new Set(((data ?? []) as { slug: string }[]).map((row) => row.slug))
   for (let n = 2; n < 1000; n++) {
     if (!used.has(`${slug}-${n}`)) return `${slug}-${n}`
@@ -50,12 +54,27 @@ export async function saveArticle(_prev: ArticleFormState, f: FormData): Promise
 
   const values: Record<string, string> = {}
   for (const key of [
-    'id', 'title', 'slug', 'summary', 'body_markdown', 'category_id',
-    'format', 'cover_image_url', 'seo_title', 'seo_description',
+    'id',
+    'title',
+    'slug',
+    'summary',
+    'body_markdown',
+    'category_id',
+    'format',
+    'cover_image_url',
+    'seo_title',
+    'seo_description',
   ]) {
     values[key] = val(f, key)
   }
-  const tagIds = [...new Set(f.getAll('tag_id').map(String).filter((t) => /^\d{1,9}$/.test(t)))]
+  const tagIds = [
+    ...new Set(
+      f
+        .getAll('tag_id')
+        .map(String)
+        .filter((t) => /^\d{1,9}$/.test(t)),
+    ),
+  ]
   const status = val(f, 'status')
 
   const fail = (error: string): ArticleFormState => ({ error, values, tagIds })
@@ -66,9 +85,12 @@ export async function saveArticle(_prev: ArticleFormState, f: FormData): Promise
     tagIds,
   })
 
-  if (!values.title || values.title.length > 200) return fail('Enter a title (up to 200 characters).')
+  if (!values.title || values.title.length > 200)
+    return fail('Enter a title (up to 200 characters).')
   if (!SLUG.test(values.slug)) {
-    return failSlug('The URL slug may only contain lowercase letters, numbers and single hyphens, for example "my-first-article".')
+    return failSlug(
+      'The URL slug may only contain lowercase letters, numbers and single hyphens, for example "my-first-article".',
+    )
   }
   if (!['draft', 'published'].includes(status)) return fail('Invalid status.')
   if (values.id && !/^\d{1,9}$/.test(values.id)) return fail('Invalid article.')
@@ -91,7 +113,11 @@ export async function saveArticle(_prev: ArticleFormState, f: FormData): Promise
   // Keep the original publish date when editing; set it the first time an article is published.
   let publishedAt: string | null = null
   if (values.id) {
-    const existing = await supabase.from('articles').select('published_at').eq('id', values.id).single()
+    const existing = await supabase
+      .from('articles')
+      .select('published_at')
+      .eq('id', values.id)
+      .single()
     if (existing.error) return fail('That article no longer exists.')
     publishedAt = existing.data.published_at
   }
@@ -138,13 +164,19 @@ export async function saveArticle(_prev: ArticleFormState, f: FormData): Promise
 
   // Replace the article's tags with the ticked ones.
   const removed = await supabase.from('article_tags').delete().eq('article_id', articleId)
-  if (removed.error) return fail('The article was saved, but its tags could not be updated. Open it from the list to retry.')
+  if (removed.error)
+    return fail(
+      'The article was saved, but its tags could not be updated. Open it from the list to retry.',
+    )
 
   if (tagIds.length > 0) {
     const added = await supabase
       .from('article_tags')
       .insert(tagIds.map((tag) => ({ article_id: articleId, tag_id: Number(tag) })))
-    if (added.error) return fail('The article was saved, but its tags could not be updated. Open it from the list to retry.')
+    if (added.error)
+      return fail(
+        'The article was saved, but its tags could not be updated. Open it from the list to retry.',
+      )
   }
 
   revalidateArticles()
@@ -156,7 +188,8 @@ export async function setArticleStatus(f: FormData) {
   const { supabase } = await requireAdmin()
   const id = val(f, 'id')
   const status = val(f, 'status')
-  if (!/^\d{1,9}$/.test(id) || !['draft', 'published'].includes(status)) throw new Error('Invalid request')
+  if (!/^\d{1,9}$/.test(id) || !['draft', 'published'].includes(status))
+    throw new Error('Invalid request')
 
   const existing = await supabase.from('articles').select('published_at').eq('id', id).single()
   if (existing.error) throw new Error('Article not found')
@@ -189,11 +222,27 @@ export async function deleteArticle(f: FormData) {
 // Maintain article taxonomy through the protected admin workflow.
 export async function saveCategory(f: FormData) {
   const { supabase } = await requireAdmin()
-  const kind = val(f, 'kind'), name = val(f, 'name'), slug = val(f, 'slug'), id = val(f, 'id')
-  if (!name || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug) || !['article', 'quiz', 'tag'].includes(kind)) throw new Error('Invalid category')
-  const table = kind === 'article' ? 'article_categories' : kind === 'quiz' ? 'quiz_categories' : 'tags'
-  const row = { name, slug, ...(kind === 'tag' ? {} : { is_active: f.get('active') === 'on' }), ...(kind === 'quiz' ? { type: val(f, 'type') } : {}) }
-  const result = id ? await supabase.from(table).update(row).eq('id', id) : await supabase.from(table).insert(row)
+  const kind = val(f, 'kind'),
+    name = val(f, 'name'),
+    slug = val(f, 'slug'),
+    id = val(f, 'id')
+  if (
+    !name ||
+    !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug) ||
+    !['article', 'quiz', 'tag'].includes(kind)
+  )
+    throw new Error('Invalid category')
+  const table =
+    kind === 'article' ? 'article_categories' : kind === 'quiz' ? 'quiz_categories' : 'tags'
+  const row = {
+    name,
+    slug,
+    ...(kind === 'tag' ? {} : { is_active: f.get('active') === 'on' }),
+    ...(kind === 'quiz' ? { type: val(f, 'type') } : {}),
+  }
+  const result = id
+    ? await supabase.from(table).update(row).eq('id', id)
+    : await supabase.from(table).insert(row)
   if (result.error) throw new Error(result.error.message)
   revalidatePath('/admin/categories')
 }
@@ -203,21 +252,34 @@ export async function setAccount(f: FormData) {
   const { supabase, user } = await requireAdmin()
   const id = val(f, 'id')
   if (id === user.id) throw new Error('Cannot deactivate your own account')
-  const { error } = await supabase.from('profiles').update({ is_active: val(f, 'active') === 'true' }).eq('id', id).eq('role', 'user')
+  const { error } = await supabase
+    .from('profiles')
+    .update({ is_active: val(f, 'active') === 'true' })
+    .eq('id', id)
+    .eq('role', 'user')
   if (error) throw new Error(error.message)
   revalidatePath('/admin/users')
 }
 
 // Deleting a tag removes only its article links; articles themselves are retained.
-export async function manageTag(f:FormData){
-  const {supabase}=await requireAdmin()
-  const id=val(f,'id'),action=val(f,'action'),name=val(f,'name'),slug=val(f,'slug')
-  if(action==='delete'){
-    if(!/^\d{1,12}$/.test(id))throw Error('Invalid tag')
-    const {error}=await supabase.from('tags').delete().eq('id',id);if(error)throw Error(error.message)
-  }else{
-    if(!name||name.length>100||!SLUG.test(slug)||slug.length>100)throw Error('Invalid tag name or slug')
-    const {error}=id?await supabase.from('tags').update({name,slug}).eq('id',id):await supabase.from('tags').insert({name,slug});if(error)throw Error(error.message)
+export async function manageTag(f: FormData) {
+  const { supabase } = await requireAdmin()
+  const id = val(f, 'id'),
+    action = val(f, 'action'),
+    name = val(f, 'name'),
+    slug = val(f, 'slug')
+  if (action === 'delete') {
+    if (!/^\d{1,12}$/.test(id)) throw Error('Invalid tag')
+    const { error } = await supabase.from('tags').delete().eq('id', id)
+    if (error) throw Error(error.message)
+  } else {
+    if (!name || name.length > 100 || !SLUG.test(slug) || slug.length > 100)
+      throw Error('Invalid tag name or slug')
+    const { error } = id
+      ? await supabase.from('tags').update({ name, slug }).eq('id', id)
+      : await supabase.from('tags').insert({ name, slug })
+    if (error) throw Error(error.message)
   }
-  revalidatePath('/admin/tags');revalidateArticles()
+  revalidatePath('/admin/tags')
+  revalidateArticles()
 }

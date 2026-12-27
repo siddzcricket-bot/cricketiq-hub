@@ -20,7 +20,9 @@ export default function AdminPagination({ page, total, pageSize, hrefFor }: Prop
           ← Previous
         </Link>
       ) : (
-        <span aria-disabled="true" className={`${button} opacity-40`}>← Previous</span>
+        <span aria-disabled="true" className={`${button} opacity-40`}>
+          ← Previous
+        </span>
       )}
       <span className="text-ink-400">
         Page {page} of {pages}
@@ -30,7 +32,9 @@ export default function AdminPagination({ page, total, pageSize, hrefFor }: Prop
           Next →
         </Link>
       ) : (
-        <span aria-disabled="true" className={`${button} opacity-40`}>Next →</span>
+        <span aria-disabled="true" className={`${button} opacity-40`}>
+          Next →
+        </span>
       )}
     </nav>
   )

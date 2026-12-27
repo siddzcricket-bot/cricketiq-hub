@@ -13,13 +13,17 @@ export function pageFrom(raw: RawParams): number {
 
 // Cleans text typed into a search box so it is safe inside a database filter.
 export function cleanSearch(value: string): string {
-  return value.replace(/[%_,()*\\]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 100)
+  return value
+    .replace(/[%_,()*\\]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, 100)
 }
 
 // Builds a link such as /admin/articles?status=draft. Empty values are left out.
 export function adminHref(
   base: string,
-  values: Record<string, string | number | null | undefined>
+  values: Record<string, string | number | null | undefined>,
 ): string {
   const params = new URLSearchParams()
 
