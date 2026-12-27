@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { AdvertisingPreferences } from '@/components/ads/preferences'
 
 export const metadata: Metadata = {
   title: 'Privacy Policy',
@@ -21,6 +22,10 @@ const sections = [
   [
     'Why we use information',
     'Information supports account access, game functionality, shared scores and auctions, security, article view analytics, editorial applications, moderation history, bookmarks and troubleshooting. Hosting and database providers may process technical information necessary to deliver the service.',
+  ],
+  [
+    'Advertising',
+    'When advertising is enabled, you may allow or decline optional third-party advertisements. If allowed, Adsterra and its advertising partners may receive device, browser, IP address and advertising interaction information, and use cookies or similar technologies for delivery and measurement. We remember your choice in browser storage. You can withdraw permission below; this stops new ad loads, but does not erase information already collected by a third party. We do not intentionally pass your CricketIQ account details to the ad provider.',
   ],
   [
     'Retention and your choices',
@@ -51,6 +56,17 @@ export default function Page() {
             <p className="mt-3 leading-relaxed text-ink-400">{body}</p>
           </section>
         ))}
+      </div>
+      <div className="mt-6">
+        <AdvertisingPreferences />
+        <a
+          href="https://adsterra.com/privacy-policy-managed/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-3 inline-block text-sm text-blue-400"
+        >
+          Adsterra privacy policy
+        </a>
       </div>
       <Link href="/contact-us" className="mt-6 inline-block text-orange-500 cricket-inline-action">
         Contact Us

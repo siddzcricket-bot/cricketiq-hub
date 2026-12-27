@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import AdSlot from '@/components/ads/ad-slot'
 import ArticleCard from '@/components/articles/article-card'
 import ArticleFilters from '@/components/articles/article-filters'
 import ArticlePagination from '@/components/articles/article-pagination'
@@ -70,6 +71,8 @@ export default async function ArticleArchive({ searchParams }: Props) {
           ))}
         </div>
       )}
+
+      {articles.length > 0 && <AdSlot placement="articles" className="mt-8" />}
 
       <ArticlePagination filters={filters} total={total} pageSize={PAGE_SIZE} />
     </>

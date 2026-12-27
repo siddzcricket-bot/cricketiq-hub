@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { ADS_ENABLED } from '@/features/ads/config'
 
 // Every public page, grouped for the footer. Add new pages here.
 const footerGroups = [
@@ -34,6 +35,9 @@ const footerGroups = [
       { href: '/about-us', label: 'About Us' },
       { href: '/contact-us', label: 'Contact Us' },
       { href: '/privacy-policy', label: 'Privacy Policy' },
+      ...(ADS_ENABLED
+        ? [{ href: '/privacy-policy#advertising-preferences', label: 'Advertising preferences' }]
+        : []),
       { href: '/disclaimer', label: 'Disclaimer' },
     ],
   },

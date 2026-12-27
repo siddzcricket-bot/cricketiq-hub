@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { Calculator, Gamepad2 } from 'lucide-react'
 import HomeFeatured from '@/components/articles/home-featured'
 import HomeLatest from '@/components/articles/home-latest'
+import AdSlot from '@/components/ads/ad-slot'
 
 export default function HomePage() {
   return (
@@ -47,6 +48,8 @@ export default function HomePage() {
           <HomeFeatured />
         </Suspense>
       </section>
+
+      <AdSlot placement="home" />
 
       {/* Latest articles: streamed from the database */}
       <Suspense
