@@ -1,7 +1,5 @@
 'use client'
 import { useConfirmation } from '@/components/use-confirmation'
-import { useConfirmation } from '@/components/use-confirmation'
-import { useConfirmation } from '@/components/use-confirmation'
 
 import { useEffect, useMemo, useRef, useState, type DragEvent } from 'react'
 import Link from 'next/link'
@@ -41,9 +39,7 @@ function ErrorNotice({ title, message }: { title: string; message: string }) {
 export default function ImportForm({ categories }: { categories: QuizCategory[] }) {
   const { ask, confirmation } = useConfirmation()
 
-  const { ask, confirmation } = useConfirmation()
 
-  const { ask, confirmation } = useConfirmation()
 
   const [file, setFile] = useState<SelectedFile | null>(null)
   const [rows, setRows] = useState<CsvQuestion[]>([])
@@ -87,7 +83,7 @@ export default function ImportForm({ categories }: { categories: QuizCategory[] 
     return () => window.removeEventListener('beforeunload', warn)
   }, [isImporting])
 
-  async async async function clearFile() {
+  async function clearFile() {
     if (readingRef.current || runningRef.current) return
     if (phase === 'paused' &&
         !await ask('Remove this file?', 'Imported questions will remain in your quiz bank. The remaining rows will be discarded.', 'Remove file')) return
@@ -223,9 +219,7 @@ export default function ImportForm({ categories }: { categories: QuizCategory[] 
     <div className="space-y-6">
       {confirmation}
 
-      {confirmation}
 
-      {confirmation}
 
       <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)]">
         <section className="space-y-4 rounded-xl border border-navy-700 bg-navy-900 p-5 sm:p-6">

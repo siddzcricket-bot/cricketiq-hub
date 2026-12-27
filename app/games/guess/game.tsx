@@ -1,7 +1,5 @@
 'use client'
 import { useConfirmation } from '@/components/use-confirmation'
-import { useConfirmation } from '@/components/use-confirmation'
-import { useConfirmation } from '@/components/use-confirmation'
 
 import { useState } from 'react'
 import { makeRound,type GuessPlayer,type GuessQuestion } from '@/features/games/guess'
@@ -18,9 +16,7 @@ const panel = 'rounded-xl border border-navy-700 bg-navy-900 p-5'
 export default function GuessGame({players}:{players:GuessPlayer[]}) {
   const { ask, confirmation } = useConfirmation()
 
-  const { ask, confirmation } = useConfirmation()
 
-  const { ask, confirmation } = useConfirmation()
 
   const [filters, setFilters] = useState<Record<Category, string>>({
     country: '', era: '',
@@ -82,9 +78,7 @@ export default function GuessGame({players}:{players:GuessPlayer[]}) {
     <main className="mx-auto max-w-4xl space-y-5 p-5">
       {confirmation}
 
-      {confirmation}
 
-      {confirmation}
 
       <header>
         <p className="text-sm font-semibold text-orange-400">CRICKETIQ GAMES</p>
