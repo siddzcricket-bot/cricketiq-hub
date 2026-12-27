@@ -5,8 +5,8 @@ import { createBrowserSupabase } from '@/lib/supabase/browser'
 import { encodeBlock, parseBlock, games, tableKinds, type EditorialBlock, type GameKey } from '@/features/articles/editorial-blocks'
 
 const field = 'w-full rounded-lg border border-navy-700 bg-navy-950 p-2 text-sm'
-export default function BlockInsert({ insert, close }: { insert: (value: string) => void; close: () => void }) {
-  const [kind, setKind] = useState('Game')
+export default function BlockInsert({ insert, close, initialKind = 'Game' }: { insert: (value: string) => void; close: () => void; initialKind?: string }) {
+  const [kind, setKind] = useState(initialKind)
   const [title, setTitle] = useState('')
   const [data, setData] = useState('')
   const [game, setGame] = useState<GameKey>('quiz')
