@@ -219,6 +219,7 @@ export default function Page({ searchParams }: { searchParams: Promise<RawParams
       </Link>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-2xl font-extrabold">Articles</h1>
+        <Link href="/admin/articles/calendar" className="rounded border border-navy-700 px-4 py-2 text-sm hover:border-blue-500">Editorial calendar</Link>
         <Link
           href="/admin/articles/new"
           className="flex items-center gap-1.5 rounded-md bg-orange-500 px-4 py-2 text-sm font-semibold text-white transition hover:bg-orange-400"

@@ -11,6 +11,7 @@ export type AuditArticle = {
   cover_image_url: string | null
   body_markdown: string
   status: string
+  updated_at?: string
 }
 export function auditArticle(
   article: AuditArticle,
@@ -28,7 +29,7 @@ export function auditArticle(
   if ((titles.get(title.toLowerCase()) ?? 0) > 1) issues.push('Duplicate search title')
   const broken = new Set<string>()
   for (const match of article.body_markdown.matchAll(/\]\(([^\s)]+)(?:\s+[^)]*)?\)/g)) {
-    const target = match[1]
+    const target = match[1].replace(/^<|>$/g,'')
     if (!target.startsWith('/') && !target.startsWith(SITE_URL + '/')) continue
     try {
       const url = new URL(target, SITE_URL)

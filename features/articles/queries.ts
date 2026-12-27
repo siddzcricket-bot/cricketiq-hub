@@ -1,3 +1,4 @@
+import { visibleBody } from './editorial-blocks'
 import { cache } from 'react'
 import { createPublicClient } from '@/lib/supabase/public'
 import type { Article } from '@/types/article'
@@ -34,7 +35,7 @@ export function toArticle(row: ArticleRow): Article {
     updatedAt: row.updated_at,
     readMinutes: Math.max(
       1,
-      Math.round(row.body_markdown.trim().split(/\s+/).filter(Boolean).length / 200),
+      Math.round(visibleBody(row.body_markdown).trim().split(/\s+/).filter(Boolean).length / 200),
     ),
     format: row.format,
     coverImage: row.cover_image_url,
@@ -71,6 +72,11 @@ export const getTrendingArticles = cache(async (limit = 6): Promise<Article[]> =
 })
 // Both homepage sections use this request-scoped snapshot rather than querying
 // the same article catalog and trending ranking with different limits.
+export const getCuratedArticle = cache(async (): Promise<Article | null> => {
+  const {data,error}=await createPublicClient().rpc('curated_article')
+  if(error || !data) return null
+  return {...toArticle(data as ArticleRow),featured:data.featured===true,breaking:data.breaking===true}
+})
 export const getHomeArticles = cache(async () =>
   Promise.all([getPublishedArticles(12), getTrendingArticles(6)]),
 )

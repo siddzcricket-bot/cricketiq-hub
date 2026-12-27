@@ -14,4 +14,6 @@ export interface Article {
   coverImage?: string | null
   views?: number
   recentViews?: number
+  featured?: boolean
+  breaking?: boolean
 }

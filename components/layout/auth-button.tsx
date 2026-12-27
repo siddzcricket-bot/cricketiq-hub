@@ -1,3 +1,4 @@
+import AdminNotificationBell from './admin-notification-bell'
 import Link from 'next/link'
 import { createClient } from '@/lib/supabase/server'
 import { signOut } from '@/features/auth/actions'
@@ -28,6 +29,7 @@ export default async function AuthButton() {
           Admin
         </Link>
       )}
+      {admin?.data === true && <AdminNotificationBell/>}
       <div className="cricket-nav-account">
         {user && (
           <Link href="/profile" className="cricket-nav-link">

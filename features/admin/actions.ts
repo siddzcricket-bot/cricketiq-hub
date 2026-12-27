@@ -1,5 +1,6 @@
 'use server'
 import type { SupabaseClient } from '@supabase/supabase-js'
+import { readSettings } from '@/features/articles/editorial-blocks'
 import { requireAdmin } from './auth'
 import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
@@ -75,7 +76,10 @@ export async function saveArticle(_prev: ArticleFormState, f: FormData): Promise
         .filter((t) => /^\d{1,9}$/.test(t)),
     ),
   ]
-  const status = val(f, 'status')
+  const requestedStatus = val(f, 'status')
+  const status = requestedStatus === 'scheduled' ? 'draft' : requestedStatus
+  const schedule = val(f, 'scheduled_at')
+  const scheduledAt = requestedStatus === 'scheduled' && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(schedule) ? Date.parse(schedule+'+05:30') : NaN
 
   const fail = (error: string): ArticleFormState => ({ error, values, tagIds })
   const failSlug = (message: string, slugSuggestion?: string): ArticleFormState => ({
@@ -93,6 +97,7 @@ export async function saveArticle(_prev: ArticleFormState, f: FormData): Promise
     )
   }
   if (!['draft', 'published'].includes(status)) return fail('Invalid status.')
+  if (requestedStatus === 'scheduled' && (!Number.isFinite(scheduledAt) || scheduledAt <= Date.now())) return fail('Select a future publication date and time.')
   if (values.id && !/^\d{1,9}$/.test(values.id)) return fail('Invalid article.')
   if (values.category_id && !/^\d{1,9}$/.test(values.category_id)) return fail('Invalid category.')
   if (values.format && !ARTICLE_FORMATS.includes(values.format)) return fail('Invalid format.')
@@ -115,15 +120,19 @@ export async function saveArticle(_prev: ArticleFormState, f: FormData): Promise
   if (values.id) {
     const existing = await supabase
       .from('articles')
-      .select('published_at')
+      .select('published_at,status')
       .eq('id', values.id)
       .single()
     if (existing.error) return fail('That article no longer exists.')
+    if (requestedStatus === 'scheduled' && existing.data.status === 'published') return fail('A published article cannot be scheduled as a draft.')
     publishedAt = existing.data.published_at
   }
   if (status === 'published' && !publishedAt) publishedAt = new Date().toISOString()
 
+  const settings = readSettings(values.body_markdown)
   const row = {
+    is_featured: settings.featured ?? false,
+    is_breaking: settings.breaking ?? false,
     title: values.title,
     slug: values.slug,
     status,
@@ -135,6 +144,7 @@ export async function saveArticle(_prev: ArticleFormState, f: FormData): Promise
     seo_title: values.seo_title || null,
     seo_description: values.seo_description || null,
     published_at: publishedAt,
+    scheduled_at: requestedStatus === 'scheduled' ? new Date(scheduledAt).toISOString() : null,
     updated_at: new Date().toISOString(),
   }
 
@@ -199,7 +209,7 @@ export async function setArticleStatus(f: FormData) {
 
   const { error } = await supabase
     .from('articles')
-    .update({ status, published_at: publishedAt, updated_at: new Date().toISOString() })
+    .update({ status, scheduled_at: null, published_at: publishedAt, updated_at: new Date().toISOString() })
     .eq('id', id)
   if (error) throw new Error(error.message)
 

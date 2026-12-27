@@ -1,22 +1,23 @@
-import { getHomeArticles } from '@/features/articles/queries'
+import { getHomeArticles, getCuratedArticle } from '@/features/articles/queries'
 import { historyForDate, todayInIndia } from '@/features/history/data'
 import { formatDate } from '@/lib/format-date'
 import HeroCarousel, { type HeroSlide } from './hero-carousel'
 import { connection } from 'next/server'
 export default async function HomeFeatured() {
   await connection()
-  const [[latest, trendingArticles], events] = await Promise.all([
+  const [[latest, trendingArticles], events, curated] = await Promise.all([
     getHomeArticles(),
     historyForDate(todayInIndia()),
+    getCuratedArticle(),
   ])
   const trending = trendingArticles.slice(0, 4)
-  const featured = latest[0],
+  const featured = curated ?? latest[0],
     popular = trending.find((a) => a.id !== featured?.id) ?? trending[0],
     event = events[0]
   const slides: HeroSlide[] = [
     featured
       ? {
-          label: 'Featured · ' + featured.category,
+          label: (featured.breaking ? 'Breaking news · ' : 'Featured · ') + featured.category,
           title: featured.title,
           summary: featured.summary,
           meta:

@@ -1,3 +1,5 @@
+import { readSettings } from '@/features/articles/editorial-blocks'
+import { articleBlocks } from '@/features/articles/social-embeds'
 import Link from 'next/link'
 import { JsonLd, BreadcrumbSchema } from '@/components/seo/json-ld'
 import { notFound } from 'next/navigation'
@@ -16,7 +18,9 @@ export default async function ArticleView({ params }: { params: Promise<{ slug: 
 
   if (!article) notFound()
 
-  const related = await getRelatedArticles(article.categoryId, article.id)
+  const settings = readSettings(article.body)
+  const related = await getRelatedArticles(article.categoryId, article.id, settings.related ?? [])
+  const faqs = articleBlocks(article.body).flatMap(b => 'content' in b && b.content.type === 'faq' ? [{'@type': 'Question', name:b.content.question, acceptedAnswer:{'@type':'Answer',text:b.content.answer}}] : [])
 
   // Structured data so search engines understand the page.
   const jsonLd = {
@@ -57,7 +61,7 @@ export default async function ArticleView({ params }: { params: Promise<{ slug: 
         ) : (
           article.author
         )}{' '}
-        · {formatDate(article.publishedAt)} · {article.readMinutes} min read
+        {settings.coauthors && <> · With {settings.coauthors}</>} · {formatDate(article.publishedAt)} · {article.readMinutes} min read
       </p>
 
       <ArticleEngagement id={article.id} initialViews={article.views ?? 0} />
@@ -66,13 +70,14 @@ export default async function ArticleView({ params }: { params: Promise<{ slug: 
         // eslint-disable-next-line @next/next/no-img-element
         <img
           src={article.coverImage}
-          alt=""
+          alt={settings.coverAlt || article.title}
           className="mt-6 max-h-96 w-full rounded-xl object-cover"
         />
       )}
+      {settings.coverCredit && <p className="mt-2 text-xs text-ink-400">Image credit: {settings.coverCredit}</p>}
       <hr className="my-8 border-navy-700" />
 
-      <ArticleBody markdown={article.body} />
+      <ArticleBody markdown={article.body} promoteGames />
 
       <hr className="my-8 border-navy-700" />
       <ShareLinks title={article.title} slug={article.slug} />
@@ -93,6 +98,7 @@ export default async function ArticleView({ params }: { params: Promise<{ slug: 
       )}
 
       <JsonLd data={jsonLd} />
+      {faqs.length > 0 && <JsonLd data={{'@context':'https://schema.org','@type':'FAQPage',mainEntity:faqs}}/>}
       <BreadcrumbSchema
         items={[
           { name: 'Articles', path: '/articles' },

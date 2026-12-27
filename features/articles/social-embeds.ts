@@ -1,3 +1,4 @@
+import { parseBlock, visibleBody, type EditorialBlock } from './editorial-blocks.ts'
 // Only public, explicitly supported post URLs are stored. Provider snippets
 // are parsed as text: their scripts, HTML and attributes are never executed.
 export type SocialPlatform = 'X' | 'Facebook' | 'Instagram'
@@ -135,7 +136,7 @@ export function parseSocialPost(input: string): SocialPost | null {
   return null
 }
 
-export type ArticleBlock = { markdown: string } | { post: SocialPost }
+export type ArticleBlock = { markdown: string } | { post: SocialPost } | { content: EditorialBlock } | { toc: true }
 
 // Standalone markers preserve their position between paragraphs and avoid
 // accidentally turning examples inside fenced code blocks into live embeds.
@@ -143,7 +144,7 @@ export function articleBlocks(markdown: string): ArticleBlock[] {
   const blocks: ArticleBlock[] = []
   let lines: string[] = []
   let fence = ''
-  for (const line of markdown.split(/\r?\n/)) {
+  for (const line of visibleBody(markdown).split(/\r?\n/)) {
     const marker = line.match(/^ {0,3}(`{3,}|~{3,})(.*)$/)
     if (marker) {
       if (!fence) fence = marker[1]
@@ -152,9 +153,13 @@ export function articleBlocks(markdown: string): ArticleBlock[] {
     }
     const match = !fence && line.match(/^\s*\[\[embed:(https:\/\/[^\s\]]+)\]\]\s*$/)
     const post = match ? parseSocialPost(match[1]) : null
-    if (post) {
+    const content = !fence ? parseBlock(line) : null
+    const toc = !fence && line.trim() === "[[toc]]"
+    if (post || content || toc) {
       if (lines.join('\n').trim()) blocks.push({ markdown: lines.join('\n') })
-      blocks.push({ post })
+      if (post) blocks.push({ post })
+      else if (content) blocks.push({ content })
+      else if (toc) blocks.push({ toc: true })
       lines = []
     } else lines.push(line)
   }

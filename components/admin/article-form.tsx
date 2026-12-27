@@ -20,6 +20,7 @@ export type ArticleFormArticle = {
   category_id: number | null
   format: string | null
   status: string
+  scheduled_at?: string | null
 }
 
 type Props = {
@@ -186,6 +187,12 @@ export default function ArticleForm({ article, categories, tags, selectedTagIds 
           >
             Save as draft
           </button>
+          {article?.status !== 'published' && <div className="space-y-2 border-t border-navy-700 pt-3">
+            <label className={label}>Schedule publication (India time)<input name="scheduled_at" type="datetime-local" defaultValue={article?.scheduled_at ? new Date(Date.parse(article.scheduled_at)+19800000).toISOString().slice(0,16) : ''} className={field}/></label>
+            <button type="submit" name="status" value="scheduled" disabled={pending} className="w-full rounded border border-navy-700 px-3 py-2 font-semibold hover:border-blue-500">Schedule publication</button>
+            <p className="text-xs text-ink-400">Saving as draft cancels the schedule.</p>
+          </div>}
+          {article && <div className="flex flex-wrap gap-3 text-sm text-blue-400"><Link href={'/admin/articles/'+article.id+'/history'}>Revision history</Link><Link href={'/admin/articles/'+article.id+'/preview'}>Private preview</Link></div>}
           <Link
             href="/admin/articles"
             className="block text-center text-sm text-blue-400 hover:text-blue-300"
@@ -313,6 +320,7 @@ export default function ArticleForm({ article, categories, tags, selectedTagIds 
             slug={slug}
           />
           <SeoScoreCalculator
+            onChange={setBody} admin
             title={seoTitle || title}
             description={seoDescription || summary}
             slug={slug}

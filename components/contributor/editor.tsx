@@ -326,6 +326,7 @@ export default function Editor({
             slug={c.slug}
           />
           <SeoScoreCalculator
+            onChange={(body) => change('body_markdown', body)}
             title={c.seo_title || c.title}
             description={c.seo_description || c.summary}
             slug={c.slug}

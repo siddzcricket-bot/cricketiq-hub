@@ -40,7 +40,7 @@ function visibleMarkdown(markdown: string): string {
   return markdown
     .replace(/^`{3,}[^\n]*\n[\s\S]*?^`{3,}[^\n]*$/gm, '')
     .replace(/^~{3,}[^\n]*\n[\s\S]*?^~{3,}[^\n]*$/gm, '')
-    .replace(/^\s*\[\[embed:[^\n]+\]\]\s*$/gm, '')
+    .replace(/^\s*\[\[(?:editorial|block|embed):[^\n]+\]\]\s*$/gm, '')
     .replace(/!\[[^\]]*\]\([^\n)]*\)/g, '')
     .replace(/\[([^\]]+)\]\([^\n)]*\)/g, '$1')
     .replace(/<[^>]*>/g, '')
@@ -62,7 +62,7 @@ export function calculateSeoScore(input: SeoScoreInput) {
   const exactUses = occurrences(clean, exact)
   const images = [...input.markdown.matchAll(/!\[([^\]]*)\]\([^\n)]*\)/g)]
   // Relative internal links are recognizable without performing network requests.
-  const hasInternalLink = /(?<!!)\[[^\]]+\]\(\/(?!\/)[^\s)]+\)/.test(input.markdown)
+  const hasInternalLink = /(?<!!)\[[^\]]+\]\(<?\/(?!\/)[^\s)]+\)/.test(input.markdown)
   const checks: Check[] = [
     {
       label: 'Focus keyword in search title',

@@ -43,16 +43,15 @@ export const getArticleBySlug = cache(async (slug: string): Promise<ArticleDetai
 
 // Up to three other published articles from the same category.
 export const getRelatedArticles = cache(
-  async (categoryId: number | null, excludeId: string): Promise<Article[]> => {
-    if (categoryId === null) return []
+  async (categoryId: number | null, excludeId: string, slugs: string[] = []): Promise<Article[]> => {
 
     const supabase = createPublicClient()
 
-    const { data, error } = await supabase
-      .from('article_public_catalog')
-      .select(ARTICLE_COLUMNS)
-
-      .eq('category_id', categoryId)
+    let request = supabase.from('article_public_catalog').select(ARTICLE_COLUMNS)
+    if (slugs.length) request = request.in('slug', slugs)
+    else if (categoryId !== null) request = request.eq('category_id', categoryId)
+    else return []
+    const { data, error } = await request
       .neq('id', Number(excludeId))
       .order('published_at', { ascending: false })
       .limit(6)
