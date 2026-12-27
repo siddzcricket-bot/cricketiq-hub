@@ -1,3 +1,4 @@
+import { pageMetadata } from '@/features/seo/catalog'
 import { Suspense } from 'react'
 import Link from 'next/link'
 import { connection } from 'next/server'
@@ -125,3 +126,5 @@ export default function Page({
     </main>
   )
 }
+
+export const metadata = pageMetadata('/history')

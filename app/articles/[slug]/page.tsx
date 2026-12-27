@@ -12,7 +12,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
   const article = await getArticleBySlug(slug)
 
-  if (!article) return { title: 'Article not found' }
+  if (!article) return { title: 'Article not found', robots: { index: false } }
 
   const title = article.seoTitle || article.title
   const description = article.seoDescription || article.summary
@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description,
     alternates: { canonical: SITE_URL + '/articles/' + article.slug },
     twitter: {
-      card: 'summary_large_image',
+      card: article.coverImage ? 'summary_large_image' : 'summary',
       title,
       description,
       images: article.coverImage ? [article.coverImage] : undefined,
@@ -35,6 +35,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       authors: [article.author],
       images: article.coverImage ? [article.coverImage] : undefined,
       publishedTime: article.publishedAt,
+      modifiedTime: article.updatedAt,
+      siteName: 'CricketIQ',
     },
   }
 }

@@ -2,6 +2,8 @@
 
 import { useActionState, useState } from 'react'
 import Link from 'next/link'
+import MarkdownEditor from '@/components/articles/markdown-editor'
+import SeoPreview from '@/components/articles/seo-preview'
 import { saveArticle, type ArticleFormState } from '@/features/admin/actions'
 import { FORMAT_OPTIONS } from '@/features/articles/filters'
 
@@ -59,6 +61,10 @@ export default function ArticleForm({ article, categories, tags, selectedTagIds 
   const v = state.values ?? initial
   const checkedTags = new Set(state.tagIds ?? selectedTagIds.map(String))
 
+  const [body, setBody] = useState(v.body_markdown)
+  const [seoTitle, setSeoTitle] = useState(v.seo_title)
+  const [seoDescription, setSeoDescription] = useState(v.seo_description)
+  const [summary, setSummary] = useState(v.summary)
   const [title, setTitle] = useState(v.title)
   const [slug, setSlug] = useState(v.slug)
   // New articles suggest a slug from the title until the slug is edited by hand.
@@ -141,7 +147,8 @@ export default function ArticleForm({ article, categories, tags, selectedTagIds 
             id="summary"
             name="summary"
             rows={3}
-            defaultValue={v.summary}
+            value={summary}
+            onChange={(event) => setSummary(event.target.value)}
             className={field}
           />
         </div>
@@ -150,13 +157,7 @@ export default function ArticleForm({ article, categories, tags, selectedTagIds 
           <label htmlFor="body_markdown" className={label}>
             Article text (Markdown)
           </label>
-          <textarea
-            id="body_markdown"
-            name="body_markdown"
-            rows={18}
-            defaultValue={v.body_markdown}
-            className={`${field} font-mono`}
-          />
+          <MarkdownEditor id="body_markdown" name="body_markdown" value={body} onChange={setBody} />
         </div>
       </div>
 
@@ -282,7 +283,13 @@ export default function ArticleForm({ article, categories, tags, selectedTagIds 
             <label htmlFor="seo_title" className={label}>
               SEO title (optional)
             </label>
-            <input id="seo_title" name="seo_title" defaultValue={v.seo_title} className={field} />
+            <input
+              id="seo_title"
+              name="seo_title"
+              value={seoTitle}
+              onChange={(event) => setSeoTitle(event.target.value)}
+              className={field}
+            />
           </div>
           <div>
             <label htmlFor="seo_description" className={label}>
@@ -292,10 +299,16 @@ export default function ArticleForm({ article, categories, tags, selectedTagIds 
               id="seo_description"
               name="seo_description"
               rows={3}
-              defaultValue={v.seo_description}
+              value={seoDescription}
+              onChange={(event) => setSeoDescription(event.target.value)}
               className={field}
             />
           </div>
+          <SeoPreview
+            title={seoTitle || title}
+            description={seoDescription || summary}
+            slug={slug}
+          />
         </div>
       </aside>
     </form>

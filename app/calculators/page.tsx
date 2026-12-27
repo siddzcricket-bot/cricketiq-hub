@@ -1,11 +1,8 @@
-import type { Metadata } from 'next'
+import Link from 'next/link'
+import { calculatorPages, pageMetadata } from '@/features/seo/catalog'
 import CricketCalculators from './calculators'
 
-export const metadata: Metadata = {
-  title: 'Cricket Calculators',
-  description:
-    'DLS calculator, tournament manager, run rate, required rate, net run rate, batting and bowling averages, strike rate and economy.',
-}
+export const metadata = pageMetadata('/calculators')
 
 export default function CalculatorsPage() {
   return (
@@ -20,6 +17,20 @@ export default function CalculatorsPage() {
       </header>
 
       <CricketCalculators />
+      <section className="space-y-3">
+        <h2 className="text-xl font-bold">Calculator guides and examples</h2>
+        <div className="grid gap-3 sm:grid-cols-2">
+          {calculatorPages.map((tool) => (
+            <Link
+              key={tool.id}
+              href={'/calculators/' + tool.id}
+              className="rounded-xl border border-navy-700 p-4 text-blue-400 hover:border-blue-500"
+            >
+              {tool.title}
+            </Link>
+          ))}
+        </div>
+      </section>
     </div>
   )
 }

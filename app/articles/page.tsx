@@ -2,9 +2,33 @@ import { Suspense } from 'react'
 import ArticleArchive from '@/components/articles/article-archive'
 import type { RawSearchParams } from '@/features/articles/filters'
 
-export const metadata = {
-  title: 'Articles',
-  description: 'Cricket stories, analysis and history from CricketIQ.',
+import { pageMetadata } from '@/features/seo/catalog'
+import { parseArchiveParams } from '@/features/articles/filters'
+
+export async function generateMetadata({ searchParams }: PageProps) {
+  const filters = parseArchiveParams(await searchParams)
+  const filtered = Boolean(
+    filters.query ||
+      filters.category ||
+      filters.author ||
+      filters.format ||
+      filters.from ||
+      filters.to ||
+      filters.sort !== 'newest',
+  )
+  const path =
+    filters.category &&
+    !filters.query &&
+    !filters.author &&
+    !filters.format &&
+    !filters.from &&
+    !filters.to
+      ? '/articles/category/' + encodeURIComponent(filters.category)
+      : '/articles'
+  return {
+    ...pageMetadata(path + (!filtered && filters.page > 1 ? '?page=' + filters.page : '')),
+    ...(filtered ? { robots: { index: false, follow: true } } : {}),
+  }
 }
 
 type PageProps = {

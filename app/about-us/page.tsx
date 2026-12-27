@@ -1,7 +1,6 @@
-import type { Metadata } from 'next'
+import { pageMetadata } from '@/features/seo/catalog'
 import Link from 'next/link'
 
-export const metadata: Metadata = { title: 'About Us', description: 'The smarter side of cricket.' }
 const sections = [
   [
     'Who we are',
@@ -38,3 +37,5 @@ export default function Page() {
     </article>
   )
 }
+
+export const metadata = pageMetadata('/about-us')

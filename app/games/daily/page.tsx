@@ -1,3 +1,4 @@
+import { pageMetadata } from '@/features/seo/catalog'
 import Daily from './daily'
 export default function Page() {
   return (
@@ -7,3 +8,5 @@ export default function Page() {
     </div>
   )
 }
+
+export const metadata = pageMetadata('/games/daily')

@@ -4,6 +4,8 @@ import { useRouter } from 'next/navigation'
 import { saveRevision } from '@/features/contributor/actions'
 import { type RevisionContent, type Submission } from '@/features/contributor/data'
 import ArticleBody from '@/components/articles/article-body'
+import MarkdownEditor from '@/components/articles/markdown-editor'
+import SeoPreview from '@/components/articles/seo-preview'
 import { createBrowserSupabase } from '@/lib/supabase/browser'
 import { button, primary, field, panel, Notice } from '@/components/auction/ui'
 const defaultContent: RevisionContent = {
@@ -247,15 +249,16 @@ export default function Editor({
               </select>
             </label>
           </div>
-          <label className="block text-sm">
-            Article body (Markdown)
-            <textarea
-              className={field + ' mt-1 block min-h-80 w-full font-mono'}
-              maxLength={100000}
+          <div>
+            <label htmlFor="contributor-body" className="block mb-1 text-sm">
+              Article body
+            </label>
+            <MarkdownEditor
+              id="contributor-body"
               value={c.body_markdown}
-              onChange={(e) => change('body_markdown', e.target.value)}
+              onChange={(value) => change('body_markdown', value)}
             />
-          </label>
+          </div>
           <label className="block text-sm">
             Cover image URL
             <input
@@ -316,6 +319,11 @@ export default function Editor({
               onChange={(e) => change('seo_description', e.target.value)}
             />
           </label>
+          <SeoPreview
+            title={c.seo_title || c.title}
+            description={c.seo_description || c.summary}
+            slug={c.slug}
+          />
         </fieldset>
       )}
       {!locked && (

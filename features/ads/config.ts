@@ -26,13 +26,15 @@ export function selectAdUnit(placement: AdPlacement, availableWidth: number): Ad
 
 // Each unit runs in its own isolated document. In particular, the provider's
 // global atOptions must never be shared between units or the application.
+// Assign a deletable Window property: Adsterra deletes atOptions after reading it.
+// A top-level "var" creates a non-configurable property and breaks its script.
 export function adDocument(unit: AdUnit): string {
   const { key, width, height } = adUnits[unit]
   const code =
     unit === 'native'
       ? `<div id="container-${key}"></div>
          <script async fetchpriority="high" data-cfasync="false" src="https://bicea.org/21/${key}"></script>`
-      : `<script>var atOptions = ${JSON.stringify({ key, format: 'iframe', height, width, params: {} })};</script>
+      : `<script>window.atOptions = ${JSON.stringify({ key, format: 'iframe', height, width, params: {} })};</script>
          <script data-cfasync="false" src="https://bicea.org/22/${key}"></script>`
 
   return `<!doctype html><html lang="en"><head><meta charset="utf-8">

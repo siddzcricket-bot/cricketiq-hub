@@ -39,6 +39,7 @@ const footerGroups = [
         ? [{ href: '/privacy-policy#advertising-preferences', label: 'Advertising preferences' }]
         : []),
       { href: '/disclaimer', label: 'Disclaimer' },
+      { href: '/terms-of-use', label: 'Terms of use' },
     ],
   },
   {

@@ -1,3 +1,4 @@
+import { pageMetadata } from '@/features/seo/catalog'
 import { Suspense } from 'react'
 import { connection } from 'next/server'
 import { createPublicClient } from '@/lib/supabase/public'
@@ -40,3 +41,5 @@ export default function Page() {
     </Suspense>
   )
 }
+
+export const metadata = pageMetadata('/games/guess')

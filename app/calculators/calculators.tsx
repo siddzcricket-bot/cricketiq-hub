@@ -471,3 +471,14 @@ export default function CricketCalculators() {
     </div>
   )
 }
+
+// Dedicated landing pages share the same calculators and validation rules.
+export function SingleCalculator({ id }: { id: string }) {
+  const tool = tools.find((item) => item.id === id)
+  if (!tool) return null
+  return (
+    <section className="rounded-xl border border-orange-500/60 bg-navy-900 p-5">
+      {tool.render()}
+    </section>
+  )
+}

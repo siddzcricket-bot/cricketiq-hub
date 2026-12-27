@@ -69,7 +69,7 @@ export default async function HomeLatest() {
         <h2 className="mb-4 text-2xl font-bold">Explore by category</h2>
         <div className="flex flex-wrap gap-2">
           {categories.map((c) => (
-            <Link className="auction-button" href={'/articles?category=' + c.slug} key={c.slug}>
+            <Link className="auction-button" href={'/articles/category/' + c.slug} key={c.slug}>
               {c.name}
             </Link>
           ))}

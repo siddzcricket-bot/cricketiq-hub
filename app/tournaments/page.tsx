@@ -1,3 +1,4 @@
+import { pageMetadata } from '@/features/seo/catalog'
 import Tournament from './tournament'
 export default function Page() {
   return (
@@ -11,3 +12,5 @@ export default function Page() {
     </div>
   )
 }
+
+export const metadata = pageMetadata('/tournaments')

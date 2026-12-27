@@ -1,11 +1,7 @@
+import { pageMetadata } from '@/features/seo/catalog'
 import { Suspense } from 'react'
 import QuizOverview from '@/components/quiz/quiz-overview'
 import RecentAttempts from '@/components/quiz/recent-attempts'
-
-export const metadata = {
-  title: 'Quiz Arena',
-  description: 'Timed cricket trivia by era, format, subject and difficulty.',
-}
 
 function BlockSkeleton({ height }: { height: string }) {
   return <div aria-hidden="true" className={`${height} animate-pulse rounded-xl bg-navy-900`} />
@@ -39,3 +35,5 @@ export default function QuizPage() {
     </div>
   )
 }
+
+export const metadata = pageMetadata('/quiz')

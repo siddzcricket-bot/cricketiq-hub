@@ -1,10 +1,8 @@
-import type { Metadata } from 'next'
+import { pageMetadata } from '@/features/seo/catalog'
 import Link from 'next/link'
 
-export const metadata: Metadata = {
-  title: 'Contact Us',
-  description: 'We welcome feedback from cricket fans.',
-}
+const email = process.env.NEXT_PUBLIC_SUPPORT_EMAIL ?? ''
+const hasEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
 const sections = [
   [
     'Get in touch',
@@ -16,7 +14,9 @@ const sections = [
   ],
   [
     'Contact availability',
-    'A dedicated support email and contact form have not yet been published. This page will be updated when an official support channel is available.',
+    hasEmail
+      ? 'Use the email address below to contact CricketIQ.'
+      : 'A dedicated support email has not yet been published.',
   ],
 ]
 export default function Page() {
@@ -28,6 +28,14 @@ export default function Page() {
       <h1 className="mt-3 text-4xl font-black sm:text-5xl">Contact Us</h1>
       <p className="mt-4 text-lg text-ink-400">We welcome feedback from cricket fans.</p>
       <div className="mt-8 space-y-6">
+        {hasEmail && (
+          <a
+            href={'mailto:' + email}
+            className="block rounded-lg border border-blue-500 p-4 text-blue-400"
+          >
+            {email}
+          </a>
+        )}
         {sections.map(([heading, body]) => (
           <section
             key={heading}
@@ -41,3 +49,5 @@ export default function Page() {
     </article>
   )
 }
+
+export const metadata = pageMetadata('/contact-us')

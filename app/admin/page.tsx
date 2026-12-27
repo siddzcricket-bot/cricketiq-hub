@@ -17,6 +17,7 @@ const groups = [
       ['Categories', 'categories'],
       ['Tags', 'tags'],
       ['Content quality', 'content-quality'],
+      ['SEO & search visibility', 'seo'],
     ],
   ],
   [

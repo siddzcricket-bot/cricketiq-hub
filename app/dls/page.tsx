@@ -1,8 +1,5 @@
+import { pageMetadata } from '@/features/seo/catalog'
 import DlsCalculator from '@/components/dls/dls-calculator'
-export const metadata = {
-  title: 'DLS Calculator',
-  description: 'Educational cricket rain interruption and revised target estimates.',
-}
 export default function DlsPage() {
   return (
     <div className="mx-auto max-w-6xl space-y-6 px-4 py-10">
@@ -35,3 +32,5 @@ export default function DlsPage() {
     </div>
   )
 }
+
+export const metadata = pageMetadata('/dls')

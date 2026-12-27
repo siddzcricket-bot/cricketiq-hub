@@ -25,6 +25,13 @@ export async function proxy(request: NextRequest) {
     return NextResponse.next({ request })
   }
 
+  // Anonymous visitors have no Supabase session to refresh. Protected pages
+  // still enforce authorization in their own server-side access guards.
+  if (
+    !request.cookies.getAll().some((cookie) => /^sb-.+-auth-token(?:\.\d+)?$/.test(cookie.name))
+  ) {
+    return NextResponse.next({ request })
+  }
   let response = NextResponse.next({ request })
 
   const supabase = createServerClient(
@@ -53,5 +60,7 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)'],
+  matcher: [
+    '/((?!_next/static|_next/image|favicon.ico|robots.txt|sitemap.xml|ads.txt|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)',
+  ],
 }

@@ -1,4 +1,7 @@
+import { pageMetadata } from '@/features/seo/catalog'
 import { Suspense } from 'react'
+import { JsonLd } from '@/components/seo/json-ld'
+import { SITE_URL } from '@/lib/site'
 import Link from 'next/link'
 import { Calculator, Gamepad2 } from 'lucide-react'
 import HomeFeatured from '@/components/articles/home-featured'
@@ -8,6 +11,26 @@ import AdSlot from '@/components/ads/ad-slot'
 export default function HomePage() {
   return (
     <div className="mx-auto max-w-6xl space-y-16 px-4 py-10">
+      <JsonLd
+        data={{
+          '@context': 'https://schema.org',
+          '@graph': [
+            {
+              '@type': 'Organization',
+              '@id': SITE_URL + '/#organization',
+              name: 'CricketIQ',
+              url: SITE_URL,
+            },
+            {
+              '@type': 'WebSite',
+              '@id': SITE_URL + '/#website',
+              name: 'CricketIQ',
+              url: SITE_URL,
+              publisher: { '@id': SITE_URL + '/#organization' },
+            },
+          ],
+        }}
+      />
       {/* Hero: static, shown immediately */}
       <section
         aria-labelledby="hero-heading"
@@ -119,3 +142,5 @@ export default function HomePage() {
     </div>
   )
 }
+
+export const metadata = pageMetadata('/')

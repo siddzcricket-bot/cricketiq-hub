@@ -1,11 +1,8 @@
-import type { Metadata } from 'next'
+import { pageMetadata } from '@/features/seo/catalog'
 import Link from 'next/link'
+import { AnalyticsPreferences } from '@/components/seo/analytics'
 import { AdvertisingPreferences } from '@/components/ads/preferences'
 
-export const metadata: Metadata = {
-  title: 'Privacy Policy',
-  description: 'How CricketIQ Hub handles information. Last updated: 27 December 2026.',
-}
 const sections = [
   [
     'Information we process',
@@ -26,6 +23,10 @@ const sections = [
   [
     'Advertising',
     'When advertising is enabled, ads may appear automatically in supported regions. In other or unknown regions, optional ads require an affirmative choice. Adsterra and its advertising partners may receive device, browser, IP address and advertising interaction information, and use cookies or similar technologies for delivery and measurement. We use the country code supplied by our hosting provider to select a regional advertising preference, and remember your choice in browser storage. You can decline ads below; this stops new ad loads but does not erase information already collected by a third party. We do not intentionally pass your CricketIQ account details to the ad provider.',
+  ],
+  [
+    'Optional analytics and embedded posts',
+    'If you enable optional Google Analytics, public page visits may be measured by Google. Embedded X and Facebook posts load only when you choose to show them; those services may receive device and browser information. Their own privacy notices apply.',
   ],
   [
     'Retention and your choices',
@@ -59,6 +60,7 @@ export default function Page() {
       </div>
       <div className="mt-6">
         <AdvertisingPreferences />
+        <AnalyticsPreferences />
         <a
           href="https://adsterra.com/privacy-policy-managed/"
           target="_blank"
@@ -74,3 +76,5 @@ export default function Page() {
     </article>
   )
 }
+
+export const metadata = pageMetadata('/privacy-policy')

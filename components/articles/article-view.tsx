@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { JsonLd, BreadcrumbSchema } from '@/components/seo/json-ld'
 import { notFound } from 'next/navigation'
 import AdSlot from '@/components/ads/ad-slot'
 import ArticleBody from '@/components/articles/article-body'
@@ -27,6 +28,7 @@ export default async function ArticleView({ params }: { params: Promise<{ slug: 
     author: article.authorId
       ? { '@type': 'Person', name: article.author, url: SITE_URL + '/authors/' + article.authorId }
       : { '@type': 'Organization', name: article.author },
+    publisher: { '@type': 'Organization', name: 'CricketIQ', url: SITE_URL },
     dateModified: article.updatedAt,
     image: article.coverImage || undefined,
     mainEntityOfPage: `${SITE_URL}/articles/${article.slug}`,
@@ -39,7 +41,11 @@ export default async function ArticleView({ params }: { params: Promise<{ slug: 
       </Link>
 
       <p className="mt-6 text-xs font-semibold uppercase tracking-wider text-blue-400">
-        {article.category}
+        {article.categorySlug ? (
+          <Link href={'/articles/category/' + article.categorySlug}>{article.category}</Link>
+        ) : (
+          article.category
+        )}
       </p>
       <h1 className="mt-2 text-3xl font-extrabold leading-tight sm:text-4xl">{article.title}</h1>
       <p className="mt-3 text-lg text-ink-400">{article.summary}</p>
@@ -86,11 +92,15 @@ export default async function ArticleView({ params }: { params: Promise<{ slug: 
         </section>
       )}
 
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c'),
-        }}
+      <JsonLd data={jsonLd} />
+      <BreadcrumbSchema
+        items={[
+          { name: 'Articles', path: '/articles' },
+          ...(article.categorySlug
+            ? [{ name: article.category, path: '/articles/category/' + article.categorySlug }]
+            : []),
+          { name: article.title, path: '/articles/' + article.slug },
+        ]}
       />
     </article>
   )
