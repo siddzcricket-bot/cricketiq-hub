@@ -2,27 +2,32 @@ import Link from 'next/link'
 import { createClient } from '@/lib/supabase/server'
 import { signOut } from '@/features/auth/actions'
 
-// Reads the signed-in user. Rendered inside <Suspense> by the navbar.
 export default async function AuthButton() {
   const supabase = await createClient()
   const { data: { user } } = await supabase.auth.getUser()
-
-  if (!user) {
-    return <Link href="/login" className="cricket-nav-link cricket-nav-sign-in">Sign in</Link>
-  }
-
-  const { data: isAdmin } = await supabase.rpc('is_admin')
+  const [admin, contributor] = user
+    ? await Promise.all([supabase.rpc('is_admin'), supabase.rpc('is_contributor')])
+    : []
 
   return (
-    <div className="cricket-nav-account">
-      <Link href="/bookmarks" className="cricket-nav-link">Saved</Link>
-      <Link href="/contributor" className="cricket-nav-link cricket-nav-contributor">Contributor</Link>
-      {isAdmin === true && (
-        <Link href="/admin" className="cricket-nav-link cricket-nav-admin">Admin</Link>
+    <>
+      {!user && <Link href="/login" className="cricket-nav-link cricket-nav-sign-in">Sign in</Link>}
+      {contributor?.data === true && (
+        <Link href="/contributor" className="cricket-nav-link cricket-nav-contributor">Contributor</Link>
       )}
-      <form action={signOut}>
-        <button type="submit" className="cricket-nav-link cricket-nav-sign-out">Sign out</button>
-      </form>
-    </div>
+      {admin?.data === true && <Link href="/admin" className="cricket-nav-link cricket-nav-admin">Admin</Link>}
+      <div className="cricket-nav-account">
+        {user && <Link href="/profile" className="cricket-nav-link">My profile</Link>}
+        {user && <Link href="/bookmarks" className="cricket-nav-link">Saved articles</Link>}
+        {contributor?.data !== true && <Link href="/contributor" className="cricket-nav-link">Write for us</Link>}
+        <Link href="/about-us" className="cricket-nav-link">About us</Link>
+        <Link href="/contact-us" className="cricket-nav-link">Contact us</Link>
+        {user ? (
+          <form action={signOut}>
+            <button type="submit" className="cricket-nav-link cricket-nav-sign-out">Sign out</button>
+          </form>
+        ) : <Link href="/signup" className="cricket-nav-link">Create account</Link>}
+      </div>
+    </>
   )
 }

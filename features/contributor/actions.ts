@@ -8,11 +8,13 @@ import { redirect } from 'next/navigation'
 const value=(f:FormData,k:string)=>String(f.get(k)??'').trim()
 const refresh=()=>{for(const path of ['/','/articles','/contributor','/admin','/admin/contributors','/admin/users','/admin/analytics']) revalidatePath(path)}
 // RPC authorization is enforced on every call, not by client navigation.
-export async function requestAccess(f:FormData){
+export async function requestAccess(_previous: string, f: FormData) {
+  if (value(f, 'intro').length < 10) return 'Please introduce yourself in at least 10 characters.'
   const s=await createClient()
   const {error}=await s.rpc('request_contributor',{p_intro:value(f,'intro'),p_interests:value(f,'interests'),p_sample:value(f,'sample')})
-  if(error)throw Error(error.message)
+  if (error) return 'We couldn’t submit your application. Check your sign-in and application status before trying again.'
   refresh()
+  return ''
 }
 export async function reviewAccess(f:FormData){
   const {supabase:s}=await requireAdmin()

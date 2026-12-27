@@ -20,9 +20,9 @@ type Props = {
 // button's name/value for multi-action forms and optional typed confirmation.
 export default function ConfirmButton({
   message,
-  title = 'Please confirm',
+  title,
   confirmLabel,
-  pendingLabel = 'Working…',
+  pendingLabel = 'Applying changes…',
   className,
   children,
   name,
@@ -50,7 +50,7 @@ export default function ConfirmButton({
         onClick={event => { if (event.target === ref.current) ref.current?.close() }}
         className="m-auto w-[calc(100%-2rem)] max-w-md rounded-xl border border-navy-700 bg-navy-900 p-0 text-ink-100 shadow-xl backdrop:bg-black/60">
         <div className="space-y-4 p-6">
-          <h2 id={titleId} className="text-lg font-bold">{title}</h2>
+          <h2 id={titleId} className="text-lg font-bold">{title ?? (typeof children === 'string' ? children : 'Review changes')}</h2>
           <p id={textId} className="text-sm leading-relaxed text-ink-400">{message}</p>
           {confirmText && <label className="block text-sm">Type <strong>{confirmText}</strong> to continue
             <input autoComplete="off" value={typed} onChange={event => setTyped(event.target.value)}

@@ -2,7 +2,7 @@
 // accept a caller-supplied external redirect.
 export function safeRoomReturn(value:unknown):string {
   if(typeof value!=='string'||value.length>200)return '/'
-  if(value==='/contributor'||value==='/bookmarks')return value
+  if(value==='/profile'||value==='/contributor'||value==='/bookmarks')return value
   if(value==='/games/auction/automatic'||/^\/games\/auction\/automatic\?mode=(solo|multi)$/.test(value)||/^\/games\/auction\/automatic\?game=[0-9a-f-]{36}$/i.test(value))return value
   try{
     const url=new URL(value,'https://local.invalid')

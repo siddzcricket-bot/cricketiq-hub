@@ -17,7 +17,7 @@ export default function Page() {
     <div className="mx-auto max-w-6xl space-y-6 px-4 py-8">
       <Link href="/admin/quiz" className="text-sm text-blue-400 hover:text-blue-300">← All questions</Link>
       <h1 className="text-2xl font-extrabold">New question</h1>
-      <Suspense fallback={<p className="text-ink-400">Loading…</p>}><Content /></Suspense>
+      <Suspense fallback={<p className="text-ink-400">Loading question editor…</p>}><Content /></Suspense>
     </div>
   )
 }

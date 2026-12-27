@@ -1,5 +1,6 @@
 'use server'
 
+import { readProfile } from './profile'
 import { redirect } from 'next/navigation'
 import { createClient } from '@/lib/supabase/server'
 import { safeRoomReturn } from './room-return'
@@ -19,13 +20,20 @@ export async function signUp(_prev: AuthState, formData: FormData): Promise<Auth
   if (!email.includes('@')) return { error: 'Enter a valid email address.' }
   if (password.length < 8) return { error: 'Password must be at least 8 characters.' }
 
-  const supabase = await createClient()
-  const { error } = await supabase.auth.signUp({ email, password })
+  const profile = readProfile(formData)
+  if (!profile.data) return { error: profile.error }
 
-  if (error) return { error: error.message }
-  return {
-    message: 'Account created. If email confirmation is on, check your inbox first, then sign in.',
+  const supabase = await createClient()
+  const { data, error } = await supabase.auth.signUp({
+    email, password, options: { data: profile.data },
+  })
+  if (error) {
+    if (error.status === 429) return { error: 'Too many registration attempts. Please try again in a few minutes.' }
+    if (error.code === 'weak_password') return { error: 'Choose a stronger password with letters, numbers and symbols.' }
+    return { error: 'We could not complete registration. Check your details or sign in if you already have an account.' }
   }
+  if (data.session) redirect(safeRoomReturn(formData.get('returnTo')))
+  return { message: 'Check your inbox for a confirmation link before signing in. If you already have an account, sign in with your existing password.' }
 }
 
 export async function signIn(_prev: AuthState, formData: FormData): Promise<AuthState> {

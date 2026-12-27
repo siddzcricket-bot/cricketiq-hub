@@ -1,4 +1,7 @@
 'use client'
+import { useConfirmation } from '@/components/use-confirmation'
+import { useConfirmation } from '@/components/use-confirmation'
+import { useConfirmation } from '@/components/use-confirmation'
 
 import { useEffect, useMemo, useRef, useState, type DragEvent } from 'react'
 import Link from 'next/link'
@@ -36,6 +39,12 @@ function ErrorNotice({ title, message }: { title: string; message: string }) {
 }
 
 export default function ImportForm({ categories }: { categories: QuizCategory[] }) {
+  const { ask, confirmation } = useConfirmation()
+
+  const { ask, confirmation } = useConfirmation()
+
+  const { ask, confirmation } = useConfirmation()
+
   const [file, setFile] = useState<SelectedFile | null>(null)
   const [rows, setRows] = useState<CsvQuestion[]>([])
   const [phase, setPhase] = useState<Phase>('idle')
@@ -78,10 +87,10 @@ export default function ImportForm({ categories }: { categories: QuizCategory[] 
     return () => window.removeEventListener('beforeunload', warn)
   }, [isImporting])
 
-  function clearFile() {
+  async async async function clearFile() {
     if (readingRef.current || runningRef.current) return
     if (phase === 'paused' &&
-        !window.confirm('Clear this import session? Questions already imported will remain in the database.')) return
+        !await ask('Remove this file?', 'Imported questions will remain in your quiz bank. The remaining rows will be discarded.', 'Remove file')) return
     setRows([])
     setResults([])
     setBatchId('')
@@ -99,7 +108,7 @@ export default function ImportForm({ categories }: { categories: QuizCategory[] 
 
   async function chooseFile(selected: File) {
     if (readingRef.current || runningRef.current) return
-    if (phase === 'paused' && !window.confirm('Replace this import session? Completed database writes will be kept.')) return
+    if (phase === 'paused' && !await ask('Replace the current file?', 'Imported questions will remain in your quiz bank. The new file will replace the unfinished rows.', 'Replace file')) return
     readingRef.current = true
     setFile({ name: selected.name, size: selected.size })
     setRows([])
@@ -146,7 +155,7 @@ export default function ImportForm({ categories }: { categories: QuizCategory[] 
   async function runImport() {
     if (runningRef.current || readingRef.current || !file || !ready.length || pending <= 0) return
     if (phase === 'ready' && publish &&
-        !window.confirm(`Publish ${formatCount(ready.length)} validated questions immediately? Successful imports will be available for public quizzes.`)) return
+        !await ask('Publish imported questions?', `Up to ${formatCount(ready.length)} questions will become available in public quizzes as soon as they are imported.`, 'Import and publish')) return
 
     runningRef.current = true
     pauseRef.current = false
@@ -212,6 +221,12 @@ export default function ImportForm({ categories }: { categories: QuizCategory[] 
 
   return (
     <div className="space-y-6">
+      {confirmation}
+
+      {confirmation}
+
+      {confirmation}
+
       <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)]">
         <section className="space-y-4 rounded-xl border border-navy-700 bg-navy-900 p-5 sm:p-6">
           <div className="flex items-center justify-between gap-3">

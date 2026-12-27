@@ -1,6 +1,6 @@
 'use client'
 
-import { useRef, useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import Link from 'next/link'
 import { Calculator, Gamepad2, Menu, Newspaper, X } from 'lucide-react'
 import ThemeToggle from '@/components/layout/theme-toggle'
@@ -20,6 +20,20 @@ export default function NavbarMenu({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false)
   const toggleRef = useRef<HTMLButtonElement>(null)
 
+  const menuRef = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    if (!open) return
+    function dismiss(event: Event) {
+      if (!menuRef.current?.contains(event.target as Node)) setOpen(false)
+    }
+    document.addEventListener('pointerdown', dismiss)
+    document.addEventListener('focusin', dismiss)
+    return () => {
+      document.removeEventListener('pointerdown', dismiss)
+      document.removeEventListener('focusin', dismiss)
+    }
+  }, [open])
+
   function closeMenu(restoreFocus = false) {
     setOpen(false)
     if (restoreFocus) toggleRef.current?.focus()
@@ -27,6 +41,7 @@ export default function NavbarMenu({ children }: { children: ReactNode }) {
 
   return (
     <div
+      ref={menuRef}
       className="cricket-nav-menu"
       onKeyDown={event => {
         if (event.key === 'Escape' && open) {

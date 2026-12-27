@@ -1,15 +1,36 @@
 import { Suspense } from 'react'
 import Link from 'next/link'
 import { signedIn,type Submission } from '@/features/contributor/data'
-import { requestAccess,saveAuthor,markNotifications,openRevision } from '@/features/contributor/actions'
+import ApplicationForm from './application-form'
+import { saveAuthor,markNotifications,openRevision } from '@/features/contributor/actions'
 import { panel,field,primary,button,Metric } from '@/components/auction/ui'
 import { PenLine,BarChart3,Bell,BookOpen } from 'lucide-react'
 
 export const metadata={title:'Contributor Studio',robots:{index:false,follow:false}}
 async function Studio(){
   const {supabase:s,user,allowed}=await signedIn()
-  const {data:access}=await s.from('contributor_access').select('*').eq('user_id',user.id).maybeSingle()
-  if(!allowed)return <section className={panel+' mx-auto max-w-2xl space-y-4'}><h1 className="text-3xl font-black">Become a CricketIQ contributor</h1><p className="text-ink-400">Apply for article-writing access. Every submission will be reviewed by an administrator before publication.</p>{access&&<div className="rounded-lg bg-navy-800 p-3"><p className="font-bold capitalize">Application: {access.status}</p><p className="text-sm text-ink-400">{access.feedback||'An administrator will review your application.'}</p></div>}{(!access||access.status==='rejected')&&<form action={requestAccess} className="space-y-3"><label className="block text-sm">About you<textarea name="intro" required minLength={10} maxLength={3000} className={field+' mt-1 block min-h-28 w-full'}/></label><label className="block text-sm">Cricket writing interests<input name="interests" maxLength={500} className={field+' mt-1 block w-full'}/></label><label className="block text-sm">Optional writing sample<textarea name="sample" maxLength={10000} className={field+' mt-1 block w-full'}/></label><button className={primary}>Request access</button></form>}</section>
+  if (!allowed) {
+    const {data: access, error} = await s.from('contributor_access')
+      .select('status,feedback').eq('user_id', user.id).maybeSingle()
+    if (error) return <p role="alert">We couldn’t load your application status. Refresh this page to try again.</p>
+    const pending = access?.status === 'pending'
+    const rejected = access?.status === 'rejected'
+    return (
+      <section className={panel + ' mx-auto max-w-2xl space-y-5'}>
+        <h1 className="text-3xl font-black">Write for CricketIQ</h1>
+        <p className="text-ink-400">Share your analysis, match reports and cricket stories. Our editorial team reviews every article before publication.</p>
+        {access && (
+          <div role="status" className="rounded-lg border-l-4 border-blue-500 bg-navy-800 p-4">
+            <h2 className="font-bold">{pending ? 'Application under review' : rejected ? 'Application declined' : 'Contributor access suspended'}</h2>
+            <p className="mt-1 text-sm">{access.feedback || (pending
+              ? 'We’ve received your application. Return here to check the editorial team’s decision.'
+              : rejected ? 'You can update your application and submit it again.' : 'Contact the editorial team for more information.')}</p>
+          </div>
+        )}
+        {(!access || rejected) && <ApplicationForm />}
+      </section>
+    )
+  }
   const [subs,articles,profile,notes,activity]=await Promise.all([s.from('article_submissions').select('*').eq('author_id',user.id).order('updated_at',{ascending:false}).limit(100),s.from('articles').select('id,title,slug,status,view_count').eq('author_id',user.id).order('updated_at',{ascending:false}).limit(100),s.from('author_profiles').select('*').eq('user_id',user.id).maybeSingle(),s.from('contributor_notifications').select('*').eq('user_id',user.id).order('created_at',{ascending:false}).limit(30),s.from('editorial_activity').select('id,action,feedback,created_at,submission_id,snapshot').eq('author_id',user.id).order('created_at',{ascending:false}).limit(30)])
   const list=(subs.data??[]) as Submission[],live=articles.data??[]
   return <div className="space-y-5"><header className="cricket-hero flex flex-wrap items-center justify-between gap-3 rounded-2xl p-6"><div><h1 className="text-3xl font-black">Contributor Studio</h1><p className="text-ink-400">Write, submit, revise and track your article reach.</p></div><div className="flex flex-wrap gap-2"><Link className={primary} href="/contributor/editor"><PenLine size={16}/> New article</Link><Link className={button} href="/contributor/analytics"><BarChart3 size={16}/> Analytics</Link><Link className={button} href="/bookmarks"><BookOpen size={16}/> Bookmarks</Link></div></header>

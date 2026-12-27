@@ -7,7 +7,7 @@ const db=new PGlite()
 await db.exec(`create role anon; create role authenticated; create schema auth; create table auth.users(id uuid primary key,email text);
 create function auth.uid() returns uuid language sql stable as $$ select nullif(current_setting('request.jwt.claim.sub',true),'')::uuid $$;
 grant usage on schema auth to anon,authenticated;`)
-for(const f of ['0001_core_schema.sql','0002_core_schema.sql','0004_grants.sql','0011_cricket_rooms.sql','0012_auction_rules.sql','0013_auction_rounds.sql','0014_auction_timer.sql','0018_auction_platform.sql','0019_editorial_platform.sql','0020_automatic_ipl_game.sql']){
+for(const f of ['0001_core_schema.sql','0002_core_schema.sql','0004_grants.sql','0011_cricket_rooms.sql','0012_auction_rules.sql','0013_auction_rounds.sql','0014_auction_timer.sql','0018_auction_platform.sql','0019_editorial_platform.sql','0020_automatic_ipl_game.sql','0023_automatic_auction_skip.sql']){
  try{await db.exec(readFileSync('supabase/migrations/'+f,'utf8'));console.log('Applied',f)}catch(e){console.error('Migration failed',f,e.message,e.position,e.detail);process.exit(1)}
 }
 const [admin,author,normal,friend,visitor]=Array.from({length:5},(_,i)=>'00000000-0000-0000-0000-'+String(i+1).padStart(12,'0'))
@@ -91,4 +91,41 @@ g=await one('select auto_ipl_read($1)',[multi]);assert.equal(g.state.leader,'PBK
 await db.exec('reset role');await db.query("update ipl_auto_games set state=jsonb_set(state,'{deadline}',to_jsonb(clock_timestamp()-interval '1 second')) where id=$1",[multi])
 await who(normal);g=await one('select auto_ipl_read($1)',[multi]);assert.equal(g.state.sold[0].name,lot.name);assert.equal(g.state.sold[0].team,'PBKS');assert.equal(g.state.lot,null)
 console.log('PASS solo/multiplayer isolation, unique franchises, automatic nomination/bid/settlement, private bot caps, stale versions and saved watchlist')
+// Reproduce simultaneous clicks using the same version for both members.
+async function setClock(game, patch) {
+  await db.exec('reset role')
+  await db.query('update ipl_auto_games set state=state || $2::jsonb where id=$1',[game,patch])
+  await who(normal)
+}
+const read = id => one('select auto_ipl_read($1)',[id])
+const skip = game => one("select auto_ipl_action($1,$2,'pass',$3)",[
+  game.id,game.version,{player:game.state.lot.name,recall:game.state.recallRound}
+])
+await setClock(solo,{caps:{PBKS:300,SRH:300},nextAt:'2099-01-01',deadline:'2099-01-01'})
+const player = await read(solo)
+await skip(player)
+const finished = await read(solo)
+assert.equal(finished.state.lot,null)
+assert.equal(finished.state.sold.length,1)
+assert.ok(finished.state.lotBids.length>1)
+assert.equal(finished.state.lastResult.amount,300)
+const winner=finished.state.lastResult.team
+assert.equal(finished.state.teams[winner].purse,player.state.teams[winner].purse-300)
+await setClock(multi,{nextAt:'2000-01-01'})
+await read(multi)
+await setClock(multi,{caps:{},nextAt:'2099-01-01'})
+const next = await read(multi)
+await skip(next)
+assert.deepEqual((await read(multi)).state.passed,['CSK'])
+await who(friend)
+await skip(next)
+const closed = await read(multi)
+assert.equal(closed.state.lastResult.status,'unsold')
+assert.equal(closed.state.lot,null)
+await setClock(multi,{nextAt:'2000-01-01'})
+const fresh = await read(multi)
+assert.deepEqual(fresh.state.passed,[])
+await assert.rejects(skip(next),/nomination has ended/)
+await assert.rejects(skip({...fresh,state:{...fresh.state,recallRound:true}}),/nomination has ended/)
+console.log('PASS instant solo settlement, simultaneous multiplayer skips, stale skips and reset')
 await db.close()
