@@ -1,8 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import vm from 'node:vm'
 import { parseSocialPost, articleBlocks } from '../features/articles/social-embeds.ts'
-import { adDocument, selectAdUnit } from '../features/ads/config.ts'
 
 test('official X embed snippets produce only a validated post URL', () => {
   assert.deepEqual(
@@ -46,18 +44,6 @@ test('embeds preserve ordering and ignore fenced code examples', () => {
     { markdown: '```\n' + marker + '\n```' },
   ])
 })
-test('Adsterra can delete the global configuration after reading it', () => {
-  const code = adDocument('desktop').match(/<script>(.*?)<\/script>/)?.[1]
-  assert.ok(code)
-  const context = vm.createContext({})
-  vm.runInContext('window = globalThis; ' + code, context)
-  assert.equal(vm.runInContext('atOptions.width', context), 728)
-  assert.equal(vm.runInContext('"use strict"; delete window.atOptions', context), true)
-  assert.equal(vm.runInContext('typeof window.atOptions', context), 'undefined')
-  assert.equal(selectAdUnit('home', 728), 'desktop')
-  assert.equal(selectAdUnit('home', 320), 'mobile')
-})
-
 test('Instagram posts and reels accept official permalinks and iframe snippets', () => {
   assert.deepEqual(
     parseSocialPost(

@@ -1,7 +1,6 @@
 import { pageMetadata } from '@/features/seo/catalog'
 import Link from 'next/link'
 import { AnalyticsPreferences } from '@/components/seo/analytics'
-import { AdvertisingPreferences } from '@/components/ads/preferences'
 
 const sections = [
   [
@@ -19,10 +18,6 @@ const sections = [
   [
     'Why we use information',
     'Information supports account access, game functionality, shared scores and auctions, security, article view analytics, editorial applications, moderation history, bookmarks and troubleshooting. Hosting and database providers may process technical information necessary to deliver the service.',
-  ],
-  [
-    'Advertising',
-    'When advertising is enabled, ads may appear automatically in supported regions. In other or unknown regions, optional ads require an affirmative choice. Adsterra and its advertising partners may receive device, browser, IP address and advertising interaction information, and use cookies or similar technologies for delivery and measurement. We use the country code supplied by our hosting provider to select a regional advertising preference, and remember your choice in browser storage. You can decline ads below; this stops new ad loads but does not erase information already collected by a third party. We do not intentionally pass your CricketIQ account details to the ad provider.',
   ],
   [
     'Optional analytics and embedded posts',
@@ -59,16 +54,7 @@ export default function Page() {
         ))}
       </div>
       <div className="mt-6">
-        <AdvertisingPreferences />
         <AnalyticsPreferences />
-        <a
-          href="https://adsterra.com/privacy-policy-managed/"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mt-3 inline-block text-sm text-blue-400"
-        >
-          Adsterra privacy policy
-        </a>
       </div>
       <Link href="/contact-us" className="mt-6 inline-block text-orange-500 cricket-inline-action">
         Contact Us

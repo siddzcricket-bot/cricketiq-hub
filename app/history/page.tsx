@@ -8,7 +8,6 @@ import {
   todayInIndia,
   HISTORY_CATEGORIES,
 } from '@/features/history/data'
-import AdSlot from '@/components/ads/ad-slot'
 import EventCard from '@/components/history/event-card'
 import { field, button, primary } from '@/components/auction/ui'
 async function Content({
@@ -83,7 +82,6 @@ async function Content({
           No published events match this date or filter yet.
         </p>
       )}
-      {result.events.length > 0 && <AdSlot placement="history" />}
       {all && (
         <div className="flex justify-between">
           {page > 1 ? (

@@ -3,7 +3,6 @@ import { articleBlocks } from '@/features/articles/social-embeds'
 import Link from 'next/link'
 import { JsonLd, BreadcrumbSchema } from '@/components/seo/json-ld'
 import { notFound } from 'next/navigation'
-import AdSlot from '@/components/ads/ad-slot'
 import ArticleBody from '@/components/articles/article-body'
 import ArticleCard from '@/components/articles/article-card'
 import ArticleEngagement from '@/components/articles/article-engagement'
@@ -81,8 +80,6 @@ export default async function ArticleView({ params }: { params: Promise<{ slug: 
 
       <hr className="my-8 border-navy-700" />
       <ShareLinks title={article.title} slug={article.slug} />
-
-      <AdSlot placement="article" className="mt-8" />
 
       {related.length > 0 && (
         <section aria-labelledby="related-heading" className="mt-14">

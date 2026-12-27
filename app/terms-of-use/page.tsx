@@ -24,7 +24,7 @@ export default function Page() {
       <section className="space-y-2">
         <h2 className="text-xl font-semibold">External services</h2>
         <p>
-          External links, social posts and advertising are operated by third parties. Their own
+          External links, social posts and embedded content may be operated by third parties. Their own
           terms and privacy notices apply. CricketIQ does not control their availability or content.
         </p>
       </section>
