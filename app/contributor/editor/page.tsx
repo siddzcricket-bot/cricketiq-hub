@@ -6,7 +6,7 @@ import Editor from '@/components/contributor/editor'
 async function Content({ params }: { params: Promise<{ id?: string }> }) {
   const { supabase: s, user } = await requireContributor()
   const id = (await params).id
-  const [a, b, c] = await Promise.all([
+  const [a, b, c, admin] = await Promise.all([
     id
       ? s
           .from('article_submissions')
@@ -17,6 +17,7 @@ async function Content({ params }: { params: Promise<{ id?: string }> }) {
       : Promise.resolve({ data: null, error: null }),
     s.from('article_categories').select('id,name').eq('is_active', true).order('name'),
     s.from('tags').select('id,name').order('name'),
+    s.rpc('is_admin'),
   ])
   if (id && (!a.data || a.error)) notFound()
   return (
@@ -25,6 +26,7 @@ async function Content({ params }: { params: Promise<{ id?: string }> }) {
       categories={b.data ?? []}
       tags={c.data ?? []}
       userId={user.id}
+      isAdmin={admin.data === true}
     />
   )
 }

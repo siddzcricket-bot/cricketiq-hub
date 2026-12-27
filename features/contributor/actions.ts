@@ -4,6 +4,7 @@ import { createClient } from '@/lib/supabase/server'
 import { requireAdmin } from '@/features/admin/auth'
 import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
+import { revisionErrorMessage, SAVE_FAILED, type RevisionResult, type SaveMode } from './revision-result'
 
 const value = (f: FormData, k: string) => String(f.get(k) ?? '').trim()
 const refresh = () => {
@@ -62,22 +63,50 @@ export async function saveAuthor(f: FormData) {
   if (error) throw Error(error.message)
   refresh()
 }
-// Edits create or update a revision; the moderation RPC controls what becomes public.
+// Expected save failures are returned, not thrown as masked production React errors.
+// The database functions independently enforce the caller's role and ownership.
 export async function saveRevision(
   id: number | null,
   version: number,
   content: Record<string, unknown>,
-  submit: boolean,
-) {
-  const s = await createClient()
-  const { data, error } = await s.rpc('save_article_revision', {
-    p_id: id,
-    p_version: version,
-    p_content: content,
-    p_submit: submit,
-  })
-  if (error) throw Error(error.message)
-  return data as { id: number; version: number; status: string }
+  mode: SaveMode,
+): Promise<RevisionResult> {
+  if (!['draft', 'submit', 'publish'].includes(mode)) {
+    return { ok: false, message: 'Invalid article action.' }
+  }
+  try {
+    const s = await createClient()
+    const args = { p_id: id, p_version: version, p_content: content }
+    if (mode === 'publish') {
+      const { data: isAdmin, error: roleError } = await s.rpc('is_admin')
+      if (roleError) {
+        console.error('[article-revision] role check failed', { code: roleError.code })
+        return { ok: false, message: SAVE_FAILED }
+      }
+      if (isAdmin !== true) return { ok: false, message: 'Only administrators can publish directly.' }
+    }
+    const { data, error } = mode === 'publish'
+      ? await s.rpc('publish_own_admin_article_revision', args)
+      : await s.rpc('save_article_revision', { ...args, p_submit: mode === 'submit' })
+    if (error) {
+      console.error('[article-revision] save failed', { mode, code: error.code, message: error.message })
+      return { ok: false, message: revisionErrorMessage(error) }
+    }
+    if (mode !== 'draft') {
+      // The database has committed. Do not report a failed save if refreshing
+      // a framework cache fails afterward (which could encourage a duplicate).
+      try {
+        refresh()
+        if (mode === 'publish') revalidatePath('/articles/[slug]', 'page')
+      } catch (error) {
+        console.error('[article-revision] cache refresh failed', { mode, error })
+      }
+    }
+    return { ok: true, ...(data as { id: number; version: number; status: string; slug?: string }) }
+  } catch (error) {
+    console.error('[article-revision] unexpected save failure', { mode, error })
+    return { ok: false, message: SAVE_FAILED }
+  }
 }
 export async function openRevision(f: FormData) {
   const s = await createClient()

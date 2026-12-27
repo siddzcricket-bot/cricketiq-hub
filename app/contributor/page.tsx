@@ -53,7 +53,7 @@ async function Studio() {
       </section>
     )
   }
-  const [subs, articles, profile, notes, activity] = await Promise.all([
+  const [subs, articles, profile, notes, activity, admin] = await Promise.all([
     s
       .from('article_submissions')
       .select('*')
@@ -79,7 +79,9 @@ async function Studio() {
       .eq('author_id', user.id)
       .order('created_at', { ascending: false })
       .limit(30),
+    s.rpc('is_admin'),
   ])
+  const isAdmin = admin.data === true
   const list = (subs.data ?? []) as Submission[],
     live = articles.data ?? []
   return (
@@ -87,7 +89,7 @@ async function Studio() {
       <header className="cricket-hero flex flex-wrap items-center justify-between gap-3 rounded-2xl p-6">
         <div>
           <h1 className="text-3xl font-black">Contributor Studio</h1>
-          <p className="text-ink-400">Write, submit, revise and track your article reach.</p>
+          <p className="text-ink-400">{isAdmin ? 'Write, publish, revise and track your article reach.' : 'Write, submit, revise and track your article reach.'}</p>
         </div>
         <div className="flex flex-wrap gap-2">
           <Link className={primary} href="/contributor/editor">
@@ -138,7 +140,7 @@ async function Studio() {
               {list.map((a) => (
                 <tr className="border-b border-navy-700" key={a.id}>
                   <td className="p-3 font-semibold">{a.content.title || 'Untitled draft'}</td>
-                  <td className="p-3 capitalize">{a.status.replaceAll('_', ' ')}</td>
+                  <td className="p-3 capitalize">{a.status === 'approved' ? 'Published' : a.status.replaceAll('_', ' ')}</td>
                   <td className="p-3">
                     {new Date(a.updated_at).toLocaleDateString('en-IN', {
                       timeZone: 'Asia/Kolkata',
@@ -147,7 +149,7 @@ async function Studio() {
                   <td className="p-3 max-w-xs text-ink-400">{a.feedback || '—'}</td>
                   <td className="p-3">
                     <Link className={button} href={'/contributor/editor?id=' + a.id}>
-                      {['submitted', 'in_review'].includes(a.status) ? 'View' : 'Edit / revise'}
+                      {['submitted', 'in_review'].includes(a.status) ? (isAdmin ? 'View / publish' : 'View') : 'Edit / revise'}
                     </Link>
                   </td>
                 </tr>
@@ -174,12 +176,12 @@ async function Studio() {
             </div>
             <form action={openRevision}>
               <input type="hidden" name="article" value={a.id} />
-              <button className={button}>Edit through review</button>
+              <button className={button}>{isAdmin ? 'Edit article' : 'Edit through review'}</button>
             </form>
           </div>
         ))}
         {!live.length && (
-          <p className="text-sm text-ink-400">Your approved articles will appear here.</p>
+          <p className="text-sm text-ink-400">{isAdmin ? 'Your published articles will appear here.' : 'Your approved articles will appear here.'}</p>
         )}
       </section>
       <div className="grid gap-4 lg:grid-cols-2">

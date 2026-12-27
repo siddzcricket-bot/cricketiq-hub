@@ -1,7 +1,8 @@
 'use client'
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { saveRevision } from '@/features/contributor/actions'
+import { SAVE_FAILED, type SaveMode } from '@/features/contributor/revision-result'
 import { type RevisionContent, type Submission } from '@/features/contributor/data'
 import ArticleBody from '@/components/articles/article-body'
 import MarkdownEditor from '@/components/articles/markdown-editor'
@@ -27,11 +28,13 @@ export default function Editor({
   categories,
   tags,
   userId,
+  isAdmin,
 }: {
   submission: Submission | null
   categories: { id: number; name: string }[]
   tags: { id: number; name: string }[]
   userId: string
+  isAdmin: boolean
 }) {
   const initial = {
     ...defaultContent,
@@ -44,17 +47,41 @@ export default function Editor({
   const [c, setC] = useState<RevisionContent>(initial)
   const [id, setId] = useState(submission?.id ?? null)
   const [version, setVersion] = useState(submission?.version ?? 0)
+  const [status, setStatus] = useState(submission?.status ?? 'draft')
+  const [autosaving, setAutosaving] = useState(false)
   const [message, setMessage] = useState('')
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
   const [preview, setPreview] = useState(false)
-  const locked = ['submitted', 'in_review'].includes(submission?.status ?? '')
+  const locked = ['submitted', 'in_review'].includes(status)
   const router = useRouter()
   const saving = useRef(false)
   const last = useRef(JSON.stringify(initial))
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null)
   const change = (key: keyof RevisionContent, val: string | string[]) =>
     setC((prev) => ({ ...prev, [key]: val }))
+  // Keep edits made during an in-flight autosave, updating the recovery
+  // copy to the new server version instead of deleting newer text.
+  const reconcileCache = useCallback(
+    (oldId: number | null, newId: number, savedVersion: number, saved: RevisionContent) => {
+      try {
+        const oldKey = 'cricketiq-draft-' + userId + '-' + (oldId ?? 'new')
+        const raw = localStorage.getItem(oldKey)
+        if (raw) {
+          const cached = JSON.parse(raw)
+          if (JSON.stringify(cached.content) !== JSON.stringify(saved)) {
+            localStorage.setItem(
+              'cricketiq-draft-' + userId + '-' + newId,
+              JSON.stringify({ version: savedVersion, content: cached.content }),
+            )
+            if (oldId === newId) return
+          }
+        }
+        localStorage.removeItem(oldKey)
+      } catch {}
+    },
+    [userId],
+  )
   // Autosave is local for unsaved new drafts, then server-backed for saved drafts.
   // A version conflict is reported instead of overwriting another tab's work.
   useEffect(() => {
@@ -82,43 +109,61 @@ export default function Editor({
     timer.current = setTimeout(async () => {
       if (saving.current) return
       saving.current = true
+      setAutosaving(true)
       try {
-        const r = await saveRevision(id, version, c, false)
+        const r = await saveRevision(id, version, c, 'draft')
+        if (!r.ok) {
+          setError(r.message)
+          return
+        }
         last.current = JSON.stringify(c)
+        reconcileCache(id, r.id, r.version, c)
         setVersion(r.version)
+        setStatus(r.status)
         setMessage('Draft autosaved')
-        try {
-          localStorage.removeItem('cricketiq-draft-' + userId + '-' + id)
-        } catch {}
-      } catch (e) {
-        setError(e instanceof Error ? e.message : String(e))
+      } catch {
+        setError(SAVE_FAILED)
       } finally {
         saving.current = false
+        setAutosaving(false)
       }
     }, 2500)
     return () => {
       if (timer.current) clearTimeout(timer.current)
     }
-  }, [c, id, version, locked, busy, error, userId])
-  async function save(submit: boolean) {
-    if (saving.current || locked) return
+  }, [c, id, version, locked, busy, error, userId, reconcileCache])
+  async function save(mode: SaveMode) {
+    if (saving.current || (locked && !(isAdmin && mode === 'publish'))) return
     saving.current = true
     setBusy(true)
     setError('')
     if (timer.current) clearTimeout(timer.current)
+    // Persist a recovery copy before contacting the server.
+    if (!locked) {
+      try {
+        localStorage.setItem('cricketiq-draft-' + userId + '-' + (id ?? 'new'),
+          JSON.stringify({ version, content: c }))
+      } catch {}
+    }
     try {
-      const r = await saveRevision(id, version, c, submit)
+      const r = await saveRevision(id, version, c, mode)
+      if (!r.ok) {
+        setError(r.message)
+        return
+      }
       last.current = JSON.stringify(c)
+      reconcileCache(id, r.id, r.version, c)
       setId(r.id)
       setVersion(r.version)
-      try {
-        localStorage.removeItem('cricketiq-draft-' + userId + '-' + (id ?? 'new'))
-      } catch {}
-      setMessage(submit ? 'Submitted for review' : 'Draft saved')
-      if (submit) router.push('/contributor')
+      setStatus(r.status)
+      setMessage(
+        mode === 'publish' ? 'Article published' : mode === 'submit' ? 'Submitted for approval' : 'Draft saved',
+      )
+      if (mode === 'publish' && r.slug) router.push('/articles/' + r.slug)
+      else if (mode !== 'draft') router.push('/contributor')
       else if (!id) router.replace('/contributor/editor?id=' + r.id)
-    } catch (e) {
-      setError(e instanceof Error ? e.message : String(e))
+    } catch {
+      setError(SAVE_FAILED)
     } finally {
       saving.current = false
       setBusy(false)
@@ -151,8 +196,8 @@ export default function Editor({
         <div>
           <h1 className="text-3xl font-black">Article editor</h1>
           <p className="text-ink-400 capitalize">
-            {submission?.status.replaceAll('_', ' ') ?? 'New draft'} ·{' '}
-            {message || 'Write in Markdown'}
+            {status === 'approved' ? 'Published' : status.replaceAll('_', ' ')} ·{' '}
+            {autosaving ? 'Saving draft…' : message || (isAdmin ? 'Direct publishing' : 'Editorial approval required')}
           </p>
         </div>
         <button className={button} onClick={() => setPreview(!preview)}>
@@ -163,7 +208,9 @@ export default function Editor({
       {error && <Notice error>{error}</Notice>}
       {locked && (
         <Notice>
-          Review in progress. This revision is read-only until the administrator makes a decision.
+          {isAdmin
+            ? 'This revision was submitted earlier. You can publish it directly below.'
+            : 'Review in progress. This revision is read-only until the administrator makes a decision.'}
         </Notice>
       )}
       {preview ? (
@@ -335,13 +382,19 @@ export default function Editor({
           />
         </fieldset>
       )}
-      {!locked && (
-        <div className="flex gap-2">
-          <button className={button} disabled={busy} onClick={() => void save(false)}>
-            Save draft
-          </button>
-          <button className={primary} disabled={busy} onClick={() => void save(true)}>
-            Submit for approval
+      {(!locked || isAdmin) && (
+        <div className="flex flex-wrap gap-2">
+          {!locked && (
+            <button className={button} disabled={busy || autosaving} onClick={() => void save('draft')}>
+              Save draft
+            </button>
+          )}
+          <button
+            className={primary}
+            disabled={busy || autosaving}
+            onClick={() => void save(isAdmin ? 'publish' : 'submit')}
+          >
+            {busy ? 'Saving…' : isAdmin ? (submission?.article_id ? 'Publish changes' : 'Publish article') : 'Submit for approval'}
           </button>
         </div>
       )}
