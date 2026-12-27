@@ -26,7 +26,7 @@ const sections = [
   ],
   [
     'Optional analytics and embedded posts',
-    'If you enable optional Google Analytics, public page visits may be measured by Google. Embedded X and Facebook posts load only when you choose to show them; those services may receive device and browser information. Their own privacy notices apply.',
+    'If you enable optional Google Analytics, public page visits may be measured by Google. Embedded X, Facebook, Instagram posts and other third-party content (such as videos, charts and published documents) load only when you choose to show them; those services may receive device and browser information. Their own privacy notices apply.',
   ],
   [
     'Retention and your choices',

@@ -21,7 +21,7 @@ Google Analytics is disabled until a visitor explicitly enables it in Privacy Po
 
 ## Editorial
 
-Both editors allow formatting selected text and inserting social posts at the cursor. Paste the public X/Facebook post URL or provider-generated HTML snippet. Only the validated post URL is stored as a standalone [[embed:URL]] marker. Arbitrary scripts are not executed. Visitors choose whether to load the external widget and can open the original if unavailable. Private, deleted, restricted or non-embeddable posts may not display. Existing articles are unchanged.
+Both editors allow formatting selected text and inserting social posts at the cursor. Paste a public X, Facebook or Instagram post/reel URL or provider-generated HTML snippet. The general Embed control also accepts supported YouTube, Vimeo, Flourish, Datawrapper and publicly published Google document iframe sources. Only the validated post URL is stored as a standalone [[embed:URL]] marker. Arbitrary scripts, iframe attributes, unknown providers and private/local URLs are not executed or rendered. The source is validated again when displaying an article. Visitors choose whether to load the external widget and can open the original if unavailable. Private, deleted, restricted or non-embeddable posts may not display. Existing articles are unchanged. Both editors offer an SEO score calculator with a focus keyword and an optional exact phrase. The score uses weighted editorial checks, not Google ranking data; the keywords are transient and are not saved in Supabase or published as meta tags.
 
 ## Ads
 

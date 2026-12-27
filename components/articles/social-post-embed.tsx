@@ -8,6 +8,8 @@ export default function SocialPostEmbed({ post }: { post: SocialPost }) {
   const [height, setHeight] = useState(440)
   const frame = useRef<HTMLIFrameElement>(null)
   const x = post.platform === 'X'
+  const provider = post.platform === 'Embed' ? post.provider : post.platform
+  const video = post.platform === 'Embed' && post.layout === 'video'
   // The official X widget runs only in an opaque-origin iframe, never in
   // CricketIQ's document. Resize messages must come from this particular frame.
   useEffect(() => {
@@ -29,39 +31,68 @@ export default function SocialPostEmbed({ post }: { post: SocialPost }) {
   const facebookUrl =
     'https://www.facebook.com/plugins/post.php?' +
     new URLSearchParams({ href: post.url, show_text: 'true', width: '500' })
+  const source =
+    post.platform === 'Facebook'
+      ? facebookUrl
+      : post.platform === 'Instagram'
+        ? post.url + 'embed/'
+        : post.url
+  const original =
+    post.platform === 'Embed' && provider === 'YouTube'
+      ? 'https://www.youtube.com/watch?v=' + post.url.split('/').at(-1)
+      : post.platform === 'Embed' && provider === 'Vimeo'
+        ? 'https://vimeo.com/' + post.url.split('/').at(-1)
+        : post.url
   return (
-    <figure className="mx-auto my-6 max-w-lg rounded-xl border border-navy-700 bg-navy-900 p-3 text-sm">
+    <figure
+      className={
+        'mx-auto my-6 rounded-xl border border-navy-700 bg-navy-900 p-3 text-sm ' +
+        (post.platform === 'Embed' ? 'max-w-3xl' : 'max-w-lg')
+      }
+    >
       {!loaded && (
         <div className="space-y-3 p-4 text-center">
-          <p className="font-semibold">Embedded {post.platform} post</p>
+          <p className="font-semibold">Embedded {provider} content</p>
           <p className="text-ink-400">
-            Loading a post connects to {post.platform} and may share browser information.
+            Loading this content connects to {provider} and may share browser information.
           </p>
           <button
             type="button"
             onClick={() => setLoaded(true)}
             className="rounded-lg bg-blue-600 px-4 py-2 font-semibold text-white hover:bg-blue-500"
           >
-            Show post
+            Show {post.platform === 'Embed' ? 'embed' : 'post'}
           </button>
         </div>
       )}
       {loaded && (
         <iframe
           ref={frame}
-          title={post.platform + ' post'}
+          title={provider + ' embedded content'}
           srcDoc={x ? xDocument : undefined}
-          src={x ? undefined : facebookUrl}
-          sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"
+          src={x ? undefined : source}
+          // The X srcdoc must remain opaque-origin. Approved external player origins
+          // may use their own cookies/storage, but cannot access CricketIQ's origin.
+          sandbox={
+            x
+              ? 'allow-scripts allow-popups allow-popups-to-escape-sandbox'
+              : 'allow-scripts allow-same-origin allow-presentation'
+          }
+          allow={video ? 'fullscreen; encrypted-media; picture-in-picture' : undefined}
+          allowFullScreen={video}
           referrerPolicy="strict-origin-when-cross-origin"
           loading="lazy"
           className="w-full rounded-lg border-0 bg-white"
-          style={{ height: x ? height : 540 }}
+          style={
+            video
+              ? { aspectRatio: '16 / 9', minHeight: 200 }
+              : { height: x ? height : post.platform === 'Instagram' ? 650 : 540 }
+          }
         />
       )}
       <figcaption className="flex justify-between gap-2 p-2">
-        <a href={post.url} target="_blank" rel="noopener noreferrer" className="text-blue-400">
-          Open original post on {post.platform}
+        <a href={original} target="_blank" rel="noopener noreferrer" className="text-blue-400">
+          Open on {provider}
         </a>
         {loaded && (
           <button type="button" onClick={() => setLoaded(false)} className="text-ink-400">

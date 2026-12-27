@@ -6,6 +6,7 @@ import { type RevisionContent, type Submission } from '@/features/contributor/da
 import ArticleBody from '@/components/articles/article-body'
 import MarkdownEditor from '@/components/articles/markdown-editor'
 import SeoPreview from '@/components/articles/seo-preview'
+import SeoScoreCalculator from '@/components/articles/seo-score-calculator'
 import { createBrowserSupabase } from '@/lib/supabase/browser'
 import { button, primary, field, panel, Notice } from '@/components/auction/ui'
 const defaultContent: RevisionContent = {
@@ -323,6 +324,13 @@ export default function Editor({
             title={c.seo_title || c.title}
             description={c.seo_description || c.summary}
             slug={c.slug}
+          />
+          <SeoScoreCalculator
+            title={c.seo_title || c.title}
+            description={c.seo_description || c.summary}
+            slug={c.slug}
+            markdown={c.body_markdown}
+            coverImage={c.cover_image_url ?? ''}
           />
         </fieldset>
       )}

@@ -2,7 +2,7 @@
 
 import { useRef, useState } from 'react'
 import { Bold, Italic, Heading2, Heading3, Quote, List, Link2, Eye } from 'lucide-react'
-import { parseSocialPost } from '@/features/articles/social-embeds'
+import { parseSocialPost, type SocialPlatform } from '@/features/articles/social-embeds'
 import ArticleBody from './article-body'
 
 type Props = {
@@ -18,7 +18,7 @@ const button =
 export default function MarkdownEditor({ id, name, value, onChange, maxLength = 100000 }: Props) {
   const textarea = useRef<HTMLTextAreaElement>(null)
   const selection = useRef({ start: 0, end: 0 })
-  const [social, setSocial] = useState<'X' | 'Facebook' | null>(null)
+  const [social, setSocial] = useState<SocialPlatform | 'Embed' | null>(null)
   const [snippet, setSnippet] = useState('')
   const [error, setError] = useState('')
   const [preview, setPreview] = useState(false)
@@ -36,7 +36,7 @@ export default function MarkdownEditor({ id, name, value, onChange, maxLength = 
     const next = value.slice(0, start) + text + value.slice(end)
     if (next.length > maxLength) {
       setError('Article text exceeds the maximum length.')
-      return
+      return false
     }
     onChange(next)
     setError('')
@@ -45,6 +45,7 @@ export default function MarkdownEditor({ id, name, value, onChange, maxLength = 
       textarea.current?.setSelectionRange(start + selectStart, start + selectEnd)
       remember()
     })
+    return true
   }
   function format(before: string, after: string, placeholder: string, block = false) {
     remember()
@@ -68,79 +69,89 @@ export default function MarkdownEditor({ id, name, value, onChange, maxLength = 
   }
   function insertPost() {
     const post = parseSocialPost(snippet)
-    if (!post || post.platform !== social) {
-      setError('Paste a public ' + social + ' post URL or its official embed code.')
+    if (!post || (social !== 'Embed' && post.platform !== social)) {
+      setError(
+        social === 'Embed'
+          ? 'Use a supported public iframe or post URL: YouTube, Vimeo, Flourish, Datawrapper, Google published documents, X, Facebook or Instagram. Scripts and unsupported sites are not accepted.'
+          : 'Paste a public ' + social + ' post URL or its official embed code.',
+      )
       return
     }
     const { start, end } = selection.current
-    replace('\n\n[[embed:' + post.url + ']]\n\n', start, end)
+    if (!replace('\n\n[[embed:' + post.url + ']]\n\n', start, end)) return
     setSocial(null)
     setSnippet('')
   }
   return (
     <div className="overflow-hidden rounded-xl border border-navy-700 bg-navy-950">
       <div className="flex flex-wrap gap-1.5 border-b border-navy-700 bg-navy-900 p-2">
-        <button
-          type="button"
-          className={button}
-          onClick={() => format('## ', '', 'Section title', true)}
-        >
-          <Heading2 size={15} /> Heading
-        </button>
-        <button
-          type="button"
-          className={button}
-          onClick={() => format('### ', '', 'Mini title', true)}
-        >
-          <Heading3 size={15} /> Mini title
-        </button>
-        <button type="button" className={button} onClick={() => format('**', '**', 'Bold text')}>
-          <Bold size={15} /> Bold
-        </button>
-        <button type="button" className={button} onClick={() => format('*', '*', 'Italic text')}>
-          <Italic size={15} /> Italic
-        </button>
-        <button
-          type="button"
-          className={button}
-          onClick={() => format('> *', '*', 'Quotation', true)}
-        >
-          <Quote size={15} /> Quote
-        </button>
-        <button
-          type="button"
-          className={button}
-          onClick={() => format('- ', '', 'List item', true)}
-        >
-          <List size={15} /> List
-        </button>
-        <button
-          type="button"
-          className={button}
-          onClick={() => format('[', '](https://example.com)', 'Link text')}
-        >
-          <Link2 size={15} /> Link
-        </button>
-        {(['X', 'Facebook'] as const).map((platform) => (
+        <fieldset disabled={preview} className="contents disabled:opacity-50">
           <button
-            key={platform}
             type="button"
             className={button}
-            onClick={() => {
-              remember()
-              setSocial(platform)
-              setSnippet('')
-              setError('')
-            }}
+            onClick={() => format('## ', '', 'Section title', true)}
           >
-            + {platform} post
+            <Heading2 size={15} /> Heading
           </button>
-        ))}
+          <button
+            type="button"
+            className={button}
+            onClick={() => format('### ', '', 'Mini title', true)}
+          >
+            <Heading3 size={15} /> Mini title
+          </button>
+          <button type="button" className={button} onClick={() => format('**', '**', 'Bold text')}>
+            <Bold size={15} /> Bold
+          </button>
+          <button type="button" className={button} onClick={() => format('*', '*', 'Italic text')}>
+            <Italic size={15} /> Italic
+          </button>
+          <button
+            type="button"
+            className={button}
+            onClick={() => format('> *', '*', 'Quotation', true)}
+          >
+            <Quote size={15} /> Quote
+          </button>
+          <button
+            type="button"
+            className={button}
+            onClick={() => format('- ', '', 'List item', true)}
+          >
+            <List size={15} /> List
+          </button>
+          <button
+            type="button"
+            className={button}
+            onClick={() => format('[', '](https://example.com)', 'Link text')}
+          >
+            <Link2 size={15} /> Link
+          </button>
+          {(['X', 'Facebook', 'Instagram', 'Embed'] as const).map((platform) => (
+            <button
+              key={platform}
+              type="button"
+              className={button}
+              onClick={() => {
+                remember()
+                setSocial(platform)
+                setSnippet('')
+                setError('')
+              }}
+            >
+              {platform === 'Embed' ? 'Embed' : '+ ' + platform + ' post'}
+            </button>
+          ))}
+        </fieldset>
         <button
           type="button"
           className={button}
           aria-pressed={preview}
-          onClick={() => setPreview(!preview)}
+          onClick={() => {
+            setPreview(!preview)
+            setSocial(null)
+            setError('')
+          }}
         >
           <Eye size={15} />
           {preview ? 'Edit text' : 'Preview'}
@@ -149,7 +160,9 @@ export default function MarkdownEditor({ id, name, value, onChange, maxLength = 
       {social && (
         <div className="space-y-2 border-b border-navy-700 bg-navy-900 p-3">
           <label htmlFor={id + '-embed'} className="block font-semibold text-sm">
-            Insert {social} post at your cursor
+            {social === 'Embed'
+              ? 'Insert embedded content at your cursor'
+              : 'Insert ' + social + ' post at your cursor'}
           </label>
           <textarea
             id={id + '-embed'}
@@ -157,11 +170,21 @@ export default function MarkdownEditor({ id, name, value, onChange, maxLength = 
             onChange={(e) => setSnippet(e.target.value)}
             rows={3}
             className="w-full rounded-lg border border-navy-700 bg-navy-950 p-2 text-sm"
-            placeholder="Paste the post URL or official embed HTML"
+            placeholder={
+              social === 'Embed'
+                ? 'Paste an iframe embed tag or supported public URL'
+                : 'Paste the post URL or official embed HTML'
+            }
           />
+          {social === 'Embed' && (
+            <p className="text-xs text-ink-400">
+              Supports YouTube, Vimeo, Flourish, Datawrapper, published Google documents and
+              supported social posts. Only the validated URL is saved.
+            </p>
+          )}
           <div className="flex gap-2">
             <button type="button" className={button} onClick={insertPost}>
-              Insert post
+              {social === 'Embed' ? 'Insert embed' : 'Insert post'}
             </button>
             <button
               type="button"

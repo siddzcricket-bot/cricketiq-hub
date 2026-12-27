@@ -4,6 +4,7 @@ import { useActionState, useState } from 'react'
 import Link from 'next/link'
 import MarkdownEditor from '@/components/articles/markdown-editor'
 import SeoPreview from '@/components/articles/seo-preview'
+import SeoScoreCalculator from '@/components/articles/seo-score-calculator'
 import { saveArticle, type ArticleFormState } from '@/features/admin/actions'
 import { FORMAT_OPTIONS } from '@/features/articles/filters'
 
@@ -61,6 +62,7 @@ export default function ArticleForm({ article, categories, tags, selectedTagIds 
   const v = state.values ?? initial
   const checkedTags = new Set(state.tagIds ?? selectedTagIds.map(String))
 
+  const [coverImage, setCoverImage] = useState(v.cover_image_url)
   const [body, setBody] = useState(v.body_markdown)
   const [seoTitle, setSeoTitle] = useState(v.seo_title)
   const [seoDescription, setSeoDescription] = useState(v.seo_description)
@@ -275,7 +277,8 @@ export default function ArticleForm({ article, categories, tags, selectedTagIds 
             <input
               id="cover_image_url"
               name="cover_image_url"
-              defaultValue={v.cover_image_url}
+              value={coverImage}
+              onChange={(event) => setCoverImage(event.target.value)}
               className={field}
             />
           </div>
@@ -308,6 +311,13 @@ export default function ArticleForm({ article, categories, tags, selectedTagIds 
             title={seoTitle || title}
             description={seoDescription || summary}
             slug={slug}
+          />
+          <SeoScoreCalculator
+            title={seoTitle || title}
+            description={seoDescription || summary}
+            slug={slug}
+            markdown={body}
+            coverImage={coverImage}
           />
         </div>
       </aside>
