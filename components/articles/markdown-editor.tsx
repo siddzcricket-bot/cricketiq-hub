@@ -149,14 +149,14 @@ export default function MarkdownEditor({ id, name, value: storedValue, onChange:
           <button
             type="button"
             className={button}
-            onClick={() => { remember(); setLinkText(value.slice(selection.current.start, selection.current.end)); setLinkUrl(''); setSuggestions([]); setLink(true); setSocial(null); setBlock(false); setError('') }}
+            onClick={() => { remember(); setLinkText(value.slice(selection.current.start, selection.current.end)); setLinkUrl(''); setSuggestions([]); setLink(true); setSocial(null); setBlock(null); setError('') }}
           >
             <Link2 size={15} /> Link
           </button>
           <button type="button" className={button} onClick={()=>format('1. ', '', 'List item', true)}>Numbered list</button>
           <button type="button" className={button} onClick={()=>{remember();replace('\n\n---\n\n',selection.current.start,selection.current.end)}}>Separator</button>
           <button type="button" className={button} onClick={()=>{remember();replace('\n\n[[toc]]\n\n',selection.current.start,selection.current.end)}}>Contents</button>
-          <button type="button" className={button} onClick={()=>{remember();setBlock(true);setLink(false);setSocial(null)}}>+ Content block</button>
+          <button type="button" className={button} onClick={()=>{remember();setBlock('Game');setLink(false);setSocial(null)}}>+ Content block</button>
           <button type="button" className={button} onClick={()=>{remember();setBlock('Table');setLink(false);setSocial(null);setError('')}}>+ Table</button>
           <button type="button" className={button} disabled={!undo.length} onClick={()=>{setRedo(r=>[value,...r]);onChange(undo[undo.length-1]);setUndo(u=>u.slice(0,-1))}}>Undo</button>
           <button type="button" className={button} disabled={!redo.length} onClick={()=>{setUndo(u=>[...u,value]);onChange(redo[0]);setRedo(r=>r.slice(1))}}>Redo</button>
@@ -168,7 +168,7 @@ export default function MarkdownEditor({ id, name, value: storedValue, onChange:
               className={button}
               onClick={() => {
                 remember()
-                setLink(false); setBlock(false)
+                setLink(false); setBlock(null)
                 setSocial(platform)
                 setSnippet('')
                 setError('')
