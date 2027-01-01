@@ -8,6 +8,7 @@ export default function Page() {
         {[
           ['Daily challenge', 'daily'],
           ['Guess the cricketer', 'guess'],
+          ['Friend challenges', 'friends'],
           ['Auction simulator', 'auction'],
         ].map(([n, p]) => (
           <Link

@@ -10,9 +10,12 @@ async function moderate(form: FormData) {
   const { supabase } = await requireAdmin()
   const user = String(form.get('user') ?? '')
   const report = Number(form.get('report'))
+  const chat = Number(form.get('chat'))
   let error = true
   if (user && form.get('confirm') === 'yes' && /^[0-9a-f-]{36}$/i.test(user)) {
     error = !!(await supabase.rpc('mobile_fulfill_deletion', { p_user: user })).error
+  } else if (Number.isSafeInteger(chat) && chat > 0) {
+    error = !!(await supabase.rpc('friend_chat_resolve', {p_message:chat})).error
   } else if (Number.isSafeInteger(report) && report > 0) {
     error = !!(await supabase.rpc('mobile_resolve_report', { p_id: report })).error
   }
@@ -22,13 +25,17 @@ async function moderate(form: FormData) {
 async function Queue({ searchParams }: { searchParams: Promise<{ status?: string }> }) {
   const { supabase } = await requireAdmin()
   const status = (await searchParams).status
-  const [reports, deletions] = await Promise.all([
+  const [reports, deletions, chatReports] = await Promise.all([
     supabase.from('mobile_question_reports').select('id,question_id,reason,note,created_at').is('resolved_at', null).order('created_at').limit(100),
     supabase.from('mobile_account_deletion_requests').select('user_id,requested_at').order('requested_at').limit(100),
+    supabase.rpc('friend_chat_admin_reports'),
   ])
   if (reports.error || deletions.error) return <p role="alert">Support queue unavailable. Verify mobile database migration 0028.</p>
   return <div className="space-y-6">
     {status && <p role="status">{status === 'done' ? 'Request processed.' : 'Action failed. Check the request and database logs before retrying.'}</p>}
+    <section className="space-y-3"><h2 className="text-xl font-bold">Room chat reports</h2>
+      {chatReports.error ? <p className="text-ink-400">Chat queue unavailable. Apply migration 0031.</p> : (chatReports.data as {id:number;body:string;reports:number;created_at:string}[]).length ? (chatReports.data as {id:number;body:string;reports:number;created_at:string}[]).map(r=><div key={r.id} className="rounded-xl border border-navy-700 bg-navy-900 p-4"><p className="break-words">{r.body}</p><p className="text-sm text-ink-400">{r.reports} reports · {r.created_at}</p><form action={moderate}><button className="mt-2 rounded-lg border border-navy-700 px-3 py-2" name="chat" value={r.id}>Mark reviewed</button></form></div>) : <p className="text-ink-400">No chat reports.</p>}
+    </section>
     <section className="space-y-3"><h2 className="text-xl font-bold">Question reports</h2>
       {!reports.data.length && <p className="text-ink-400">No pending reports.</p>}
       {reports.data.map(r => <div key={r.id} className="space-y-2 rounded-xl border border-navy-700 bg-navy-900 p-4">

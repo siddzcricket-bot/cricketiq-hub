@@ -1,5 +1,6 @@
 import { pageMetadata } from '@/features/seo/catalog'
 import { Suspense } from 'react'
+import Link from 'next/link'
 import QuizOverview from '@/components/quiz/quiz-overview'
 import RecentAttempts from '@/components/quiz/recent-attempts'
 
@@ -15,6 +16,7 @@ export default function QuizPage() {
         <p className="mt-2 text-ink-400">
           Choose your challenge and test your cricket knowledge.
         </p>
+        <Link href="/games/friends" className="mt-3 inline-block rounded-lg bg-orange-500 px-4 py-2 font-bold text-white">Challenge friends</Link>
       </header>
 
       <Suspense
