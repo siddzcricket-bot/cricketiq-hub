@@ -725,6 +725,24 @@ body {
   letter-spacing: -0.022em;
 }
 
+/* Restore the spacious homepage introduction without resizing other page headers. */
+.home-intro {
+  max-width: 1120px;
+  margin-top: 1rem;
+}
+.home-intro .home-featured-carousel,
+.home-intro .home-featured-track {
+  min-height: 330px;
+}
+[data-theme='light'] .home-intro .home-featured-carousel .text-white {
+  color: #fff;
+}
+@media (min-width: 1024px) {
+  .home-intro {
+    min-height: 428px;
+  }
+}
+
 /* Keep page titles readable without turning them into oversized hero banners. */
 main h1:not(#hero-heading) {
   font-size: clamp(1.5rem, 3.2vw, 2rem);
@@ -775,7 +793,7 @@ main .premium-reading h1 {
     from { opacity: 0; transform: translateY(6px); }
     to { opacity: 1; transform: translateY(0); }
   }
-  .premium-home-hero, .quiz-selector[open] .quiz-selector-body {
+  .premium-home-hero, .home-intro, .quiz-selector[open] .quiz-selector-body {
     animation: cricket-enter 260ms ease-out both;
   }
   .premium-module-icon, .game-arrow {

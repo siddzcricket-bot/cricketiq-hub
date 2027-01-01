@@ -4,11 +4,9 @@ import { JsonLd } from '@/components/seo/json-ld'
 import { SITE_URL } from '@/lib/site'
 import Link from 'next/link'
 import {
-  ArrowDownRight,
   ArrowRight,
   Calculator,
   CalendarDays,
-  Gamepad2,
   Gavel,
   History,
   Target,
@@ -42,28 +40,27 @@ export default function HomePage() {
       />
       <section
         aria-labelledby="hero-heading"
-        className="premium-home-hero grid gap-3 rounded-[20px] p-2.5 sm:p-3 lg:grid-cols-12"
+        className="cricket-hero home-intro mx-auto grid w-full gap-8 rounded-3xl p-6 lg:grid-cols-5"
       >
-        <div className="relative flex min-h-[190px] flex-col justify-center overflow-hidden rounded-[16px] px-4 py-5 sm:px-6 lg:col-span-5">
-          <p className="text-sm font-semibold tracking-wide text-orange-400">
+        <div className="flex min-w-0 flex-col justify-center lg:col-span-2">
+          <p className="text-sm font-semibold uppercase tracking-widest text-orange-500">
             The smarter side of cricket
           </p>
-          <h1
-            id="hero-heading"
-            className="mt-3 max-w-xl text-[clamp(1.8rem,3.4vw,2.75rem)] font-extrabold leading-[1.08] tracking-[-0.055em]"
-          >
-            Cricket, beyond <span className="text-blue-400">the score.</span>
+          <h1 id="hero-heading" className="mt-3 text-4xl font-extrabold leading-tight sm:text-5xl">
+            Stories. Quizzes. Analytics. <span className="text-blue-400">Cricket Calculators.</span>
           </h1>
-          <p className="mt-3 max-w-sm text-sm leading-relaxed text-ink-400">
-            Stories, quizzes, analytics and cricket tools. Everything for the curious cricket fan.
-          </p>
-          <div className="mt-4 flex flex-wrap gap-2">
-            <Link href="/quiz" className="premium-cta">
-              <Gamepad2 size={19} aria-hidden="true" /> Play Quiz Arena{' '}
-              <ArrowRight size={17} aria-hidden="true" />
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Link
+              href="/quiz"
+              className="rounded-md bg-orange-500 px-5 py-2.5 font-semibold text-white transition hover:bg-orange-400"
+            >
+              Play the Quiz Arena
             </Link>
-            <Link href="/articles" className="premium-secondary">
-              Read articles <ArrowDownRight size={17} aria-hidden="true" />
+            <Link
+              href="/articles"
+              className="rounded-md border border-navy-700 px-5 py-2.5 font-semibold transition hover:bg-navy-800"
+            >
+              Read articles
             </Link>
           </div>
         </div>
@@ -71,7 +68,7 @@ export default function HomePage() {
           fallback={
             <div
               aria-hidden="true"
-              className="min-h-[245px] animate-pulse rounded-2xl bg-navy-800 lg:col-span-7"
+              className="home-featured-carousel animate-pulse rounded-2xl bg-navy-900 lg:col-span-3"
             />
           }
         >
