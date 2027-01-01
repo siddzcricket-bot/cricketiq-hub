@@ -63,15 +63,15 @@ export default function RecordTable({ kind, f, data }: { kind: Kind; f: Filters;
       <input type="hidden" name="scope" value={scope} />
       <input type="hidden" name="expected" value={n} />
       <div className="flex flex-wrap items-center gap-2">
-        <h2 className="font-bold">{data.total.toLocaleString('en-IN')} matching records</h2>
+        <h2 className="font-bold">{data.total.toLocaleString('en-IN')} Matching Records</h2>
         <select
-          aria-label="Bulk selection scope"
+          aria-label="Bulk Selection Scope"
           className={field}
           value={scope}
           onChange={(e) => setScope(e.target.value)}
         >
-          <option value="selected">Selected on this page ({chosen.length})</option>
-          <option value="matching">All matching filters ({data.total})</option>
+          <option value="selected">Selected on This Page ({chosen.length})</option>
+          <option value="matching">All Matching Filters ({data.total})</option>
         </select>
         <span className="text-xs text-ink-400">{n} selected</span>
         {n > 0 && (
@@ -106,19 +106,19 @@ export default function RecordTable({ kind, f, data }: { kind: Kind; f: Filters;
         ))}
         {!trash && (
           <details className="border border-navy-700 rounded-lg p-2">
-            <summary className="cursor-pointer">Bulk classification</summary>
+            <summary className="cursor-pointer">Bulk Classification</summary>
             <div className="flex flex-wrap gap-2 pt-2">
               {kind === 'guess' ? (
                 <>
                   <input name="edit_era" className={field} placeholder="Era (keep if blank)" />
                   <select name="edit_role" className={field}>
-                    <option value="">Keep role</option>
+                    <option value="">Keep Role</option>
                     {HINT_ROLES.map((x) => (
                       <option key={x}>{x}</option>
                     ))}
                   </select>
                   <select name="edit_difficulty" className={field}>
-                    <option value="">Keep difficulty</option>
+                    <option value="">Keep Difficulty</option>
                     {HINT_DIFFICULTIES.map((x) => (
                       <option key={x}>{x}</option>
                     ))}
@@ -126,7 +126,7 @@ export default function RecordTable({ kind, f, data }: { kind: Kind; f: Filters;
                 </>
               ) : (
                 <select name="edit_category" className={field}>
-                  <option value="">Keep category</option>
+                  <option value="">Keep Category</option>
                   {HISTORY_CATEGORIES.map((x) => (
                     <option key={x}>{x}</option>
                   ))}
@@ -172,7 +172,7 @@ export default function RecordTable({ kind, f, data }: { kind: Kind; f: Filters;
               <th className="p-2">
                 <input
                   type="checkbox"
-                  aria-label="Select all on page"
+                  aria-label="Select All on Page"
                   checked={!!ids.length && chosen.length === ids.length}
                   onChange={(e) => setSelected(e.target.checked ? ids : [])}
                 />

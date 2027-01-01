@@ -241,7 +241,7 @@ export default function ImportWorkspace({ kind }: { kind: Kind }) {
               )
             }
           >
-            <Download size={16} /> CSV template
+            <Download size={16} /> CSV Template
           </button>
         </div>
         <div
@@ -268,7 +268,7 @@ export default function ImportWorkspace({ kind }: { kind: Kind }) {
             type="file"
             accept=".csv,text/csv"
             className="sr-only"
-            aria-label="Choose CSV file"
+            aria-label="Choose CSV File"
             disabled={busy}
             onChange={(e) => {
               void load(e.target.files?.[0])
@@ -280,11 +280,11 @@ export default function ImportWorkspace({ kind }: { kind: Kind }) {
             disabled={busy}
             onClick={() => fileInput.current?.click()}
           >
-            Choose file
+            Choose File
           </button>
         </div>
         <details>
-          <summary className="cursor-pointer font-semibold">Supported CSV columns</summary>
+          <summary className="cursor-pointer font-semibold">Supported CSV Columns</summary>
           <p className="mt-2 break-words text-sm text-ink-400">{HEADERS[kind].join(', ')}</p>
           <p className="text-sm text-ink-400">
             Use the template; the import publication switch overrides CSV status. URLs are optional.
@@ -306,10 +306,10 @@ export default function ImportWorkspace({ kind }: { kind: Kind }) {
       {!!rows.length && (
         <>
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-            <Metric label="Total CSV rows" value={rows.length} />
+            <Metric label="Total CSV Rows" value={rows.length} />
             <Metric label="Ready" value={valid} color="text-status-success" />
             <Metric label="Invalid" value={invalid} color="text-status-error" />
-            <Metric label="Duplicate rows" value={duplicates} color="text-status-warning" />
+            <Metric label="Duplicate Rows" value={duplicates} color="text-status-warning" />
           </div>
           <section className={panel + ' space-y-3'}>
             <div className="flex flex-wrap items-center justify-between gap-2">
@@ -331,9 +331,9 @@ export default function ImportWorkspace({ kind }: { kind: Kind }) {
                   setPage(1)
                 }}
               >
-                <option value="all">All rows</option>
+                <option value="all">All Rows</option>
                 <option value="ready">Ready</option>
-                <option value="issues">Invalid / duplicate</option>
+                <option value="issues">Invalid / Duplicate</option>
                 <option value="warnings">Warnings</option>
               </select>
             </div>
@@ -344,7 +344,7 @@ export default function ImportWorkspace({ kind }: { kind: Kind }) {
                     <th className="p-2">Line</th>
                     <th>{kind === 'guess' ? 'Player / hint' : 'Event / date'}</th>
                     <th>Validation</th>
-                    <th>Hints / issues</th>
+                    <th>Hints / Issues</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -485,11 +485,11 @@ export default function ImportWorkspace({ kind }: { kind: Kind }) {
                   )
                 }
               >
-                Download issue report
+                Download Issue Report
               </button>
               {!!batch && (
                 <Link className={button} href={base(kind) + '/imports?batch=' + batch}>
-                  Import history #{batch}
+                  Import History #{batch}
                 </Link>
               )}
             </div>

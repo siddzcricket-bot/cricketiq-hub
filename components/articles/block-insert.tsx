@@ -5,8 +5,8 @@ import { createBrowserSupabase } from '@/lib/supabase/browser'
 import { encodeBlock, parseBlock, games, tableKinds, type EditorialBlock, type GameKey } from '@/features/articles/editorial-blocks'
 
 const field = 'w-full rounded-lg border border-navy-700 bg-navy-950 p-2 text-sm'
-export default function BlockInsert({ insert, close, initialKind = 'Game' }: { insert: (value: string) => void; close: () => void; initialKind?: string }) {
-  const [kind, setKind] = useState(initialKind)
+export default function BlockInsert({ insert, close }: { insert: (value: string) => void; close: () => void }) {
+  const [kind, setKind] = useState('Game')
   const [title, setTitle] = useState('')
   const [data, setData] = useState('')
   const [game, setGame] = useState<GameKey>('quiz')
@@ -51,18 +51,18 @@ export default function BlockInsert({ insert, close, initialKind = 'Game' }: { i
     insert(encoded)
   }
   return <div className="space-y-3 border-b border-navy-700 bg-navy-900 p-3">
-    <label className="block text-sm font-semibold">Insert content block<select className={field} value={kind} onChange={e=>{setKind(e.target.value);setError('')}}>{['Game', 'Image', 'FAQ', 'Performance chart', ...tableKinds].map(k=><option key={k}>{k}</option>)}</select></label>
-    {kind==='Game' ? <label className="block text-sm">Choose a CricketIQ module<select className={field} value={game} onChange={e=>setGame(e.target.value as GameKey)}>{Object.entries(games).map(([key,g])=><option key={key} value={key}>{g.title}</option>)}</select></label> : <>
+    <label className="block text-sm font-semibold">Insert Content Block<select className={field} value={kind} onChange={e=>{setKind(e.target.value);setError('')}}>{['Game', 'Image', 'FAQ', 'Performance chart', ...tableKinds].map(k=><option key={k}>{k}</option>)}</select></label>
+    {kind==='Game' ? <label className="block text-sm">Choose a CricketIQ Module<select className={field} value={game} onChange={e=>setGame(e.target.value as GameKey)}>{Object.entries(games).map(([key,g])=><option key={key} value={key}>{g.title}</option>)}</select></label> : <>
       <label className="block text-sm">{kind==='Image'?'Image alternative text (required)':kind==='FAQ'?'Question':'Title'}<input className={field} value={title} onChange={e=>setTitle(e.target.value)} maxLength={300}/></label>
       {kind==='Image' ? <>
         <label className="block text-sm">Image URL<input className={field} value={url} onChange={e=>setUrl(e.target.value)} /></label>
-        <div className="flex flex-wrap gap-2"><label className="text-sm">Upload image<input type="file" accept="image/jpeg,image/png,image/webp" disabled={busy} onChange={e=>{const f=e.target.files?.[0];if(f)void library(f)}}/></label><button type="button" disabled={busy} onClick={()=>void library()} className="rounded border border-navy-700 px-3 py-2 text-sm">My media library</button></div>
+        <div className="flex flex-wrap gap-2"><label className="text-sm">Upload Image<input type="file" accept="image/jpeg,image/png,image/webp" disabled={busy} onChange={e=>{const f=e.target.files?.[0];if(f)void library(f)}}/></label><button type="button" disabled={busy} onClick={()=>void library()} className="rounded border border-navy-700 px-3 py-2 text-sm">My Media Library</button></div>
         {media.length>0 && <div className="grid max-h-60 grid-cols-3 gap-2 overflow-auto">{media.map((src,i)=><button key={src} type="button" aria-label={'Select image '+(i+1)} onClick={()=>setUrl(src)} className="rounded border border-navy-700">{/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={src} alt={'Library image '+(i+1)} loading="lazy" className="h-20 w-full object-cover"/></button>)}</div>}
-        <label className="block text-sm">Caption<input className={field} value={caption} onChange={e=>setCaption(e.target.value)}/></label><label className="block text-sm">Image credit<input className={field} value={credit} onChange={e=>setCredit(e.target.value)}/></label>
+        <label className="block text-sm">Caption<input className={field} value={caption} onChange={e=>setCaption(e.target.value)}/></label><label className="block text-sm">Image Credit<input className={field} value={credit} onChange={e=>setCredit(e.target.value)}/></label>
       </> : <label className="block text-sm">{kind==='FAQ'?'Answer':kind==='Performance chart'?'One label | value per line':'One row per line; separate columns with |. First row is the header.'}<textarea rows={5} className={field} value={data} onChange={e=>setData(e.target.value)} placeholder={kind==='FAQ'?'Answer the question':kind==='Performance chart'?'Player A | 45\nPlayer B | 60':'Player | Runs | Average\nPlayer A | 45 | 30'}/></label>}
     </>}
     {error&&<p role="alert" className="text-sm text-red-400">{error}</p>}
-    <div className="flex gap-2"><button type="button" disabled={busy} onClick={add} className="rounded bg-orange-500 px-3 py-2 text-sm font-semibold text-white">Insert block</button><button type="button" onClick={close} className="rounded border border-navy-700 px-3 py-2 text-sm">Cancel</button></div>
+    <div className="flex gap-2"><button type="button" disabled={busy} onClick={add} className="rounded bg-orange-500 px-3 py-2 text-sm font-semibold text-white">Insert Block</button><button type="button" onClick={close} className="rounded border border-navy-700 px-3 py-2 text-sm">Cancel</button></div>
   </div>
 }

@@ -92,24 +92,24 @@ function RunRateCalculator() {
   return (
     <div className="space-y-5">
       <div className="grid gap-4 sm:grid-cols-2">
-        <Field label="Runs scored" value={runs} onChange={setRuns} />
+        <Field label="Runs Scored" value={runs} onChange={setRuns} />
         <Field
-          label="Overs faced"
+          label="Overs Faced"
           value={overs}
           onChange={setOvers}
           hint="Cricket notation, e.g. 12.3"
         />
         <Field label="Target" value={target} onChange={setTarget} />
         <Field
-          label="Chase quota (overs)"
+          label="Chase Quota (Overs)"
           value={quota}
           onChange={setQuota}
           hint="Usually 20 or 50"
         />
       </div>
       <div className="grid gap-4 sm:grid-cols-2">
-        <Result label="Run rate" value={runRate} unit="runs/over" />
-        <Result label="Required rate" value={requiredRate} unit="runs/over" />
+        <Result label="Run Rate" value={runRate} unit="runs/over" />
+        <Result label="Required Rate" value={requiredRate} unit="runs/over" />
       </div>
     </div>
   )
@@ -134,22 +134,22 @@ function NetRunRateCalculator() {
   return (
     <div className="space-y-5">
       <div className="grid gap-4 sm:grid-cols-2">
-        <Field label="Runs scored" value={runs} onChange={setRuns} />
+        <Field label="Runs Scored" value={runs} onChange={setRuns} />
         <Field
-          label="Overs faced"
+          label="Overs Faced"
           value={overs}
           onChange={setOvers}
           hint="For an all-out innings, use the full quota"
         />
-        <Field label="Runs conceded" value={conceded} onChange={setConceded} />
+        <Field label="Runs Conceded" value={conceded} onChange={setConceded} />
         <Field
-          label="Overs bowled"
+          label="Overs Bowled"
           value={bowled}
           onChange={setBowled}
           hint="Use the full quota if all out"
         />
       </div>
-      <Result label="Net run rate" value={netRunRate} />
+      <Result label="Net Run Rate" value={netRunRate} />
       <p className="text-xs text-ink-400">
         Enter totals for the whole tournament, not a single match, unless that is how your
         competition calculates it. Rain-affected matches need the competition&apos;s own rules, or
@@ -184,19 +184,19 @@ function BattingCalculator() {
   return (
     <div className="space-y-5">
       <div className="grid gap-4 sm:grid-cols-2">
-        <Field label="Total runs" value={runs} onChange={setRuns} />
-        <Field label="Innings batted" value={innings} onChange={setInnings} />
-        <Field label="Not outs" value={notOuts} onChange={setNotOuts} />
+        <Field label="Total Runs" value={runs} onChange={setRuns} />
+        <Field label="Innings Batted" value={innings} onChange={setInnings} />
+        <Field label="Not Outs" value={notOuts} onChange={setNotOuts} />
         <Field
-          label="Balls faced"
+          label="Balls Faced"
           value={ballsFaced}
           onChange={setBallsFaced}
           hint="Total deliveries faced"
         />
       </div>
       <div className="grid gap-4 sm:grid-cols-2">
-        <Result label="Batting average" value={average} />
-        <Result label="Strike rate" value={strikeRate} />
+        <Result label="Batting Average" value={average} />
+        <Result label="Strike Rate" value={strikeRate} />
       </div>
     </div>
   )
@@ -223,17 +223,17 @@ function BowlingCalculator() {
   return (
     <div className="space-y-5">
       <div className="grid gap-4 sm:grid-cols-2">
-        <Field label="Runs conceded" value={conceded} onChange={setConceded} />
-        <Field label="Wickets taken" value={wickets} onChange={setWickets} />
+        <Field label="Runs Conceded" value={conceded} onChange={setConceded} />
+        <Field label="Wickets Taken" value={wickets} onChange={setWickets} />
         <Field
-          label="Overs bowled"
+          label="Overs Bowled"
           value={bowled}
           onChange={setBowled}
           hint="Cricket notation, e.g. 40.2"
         />
       </div>
       <div className="grid gap-4 sm:grid-cols-2">
-        <Result label="Bowling average" value={average} />
+        <Result label="Bowling Average" value={average} />
         <Result label="Economy" value={economy} unit="runs/over" />
       </div>
     </div>
@@ -276,7 +276,7 @@ function TournamentPanel() {
         href="/rooms"
         className="block rounded-xl border border-blue-500 p-4 font-semibold text-blue-400 hover:bg-navy-800"
       >
-        Host or view a shared tournament →
+        Host or View a Shared Tournament →
       </Link>
       <Tournament />
     </div>
@@ -438,7 +438,7 @@ export default function CricketCalculators() {
         <ToolGroup group={[active]} activeId={active.id} onSelect={select} />
         <ToolPanel tool={active} onClose={() => setActiveId(null)} />
         <div className="space-y-4">
-          <h2 className="text-lg font-bold">Other tools</h2>
+          <h2 className="text-lg font-bold">Other Tools</h2>
           <ToolGroup
             group={others.filter((tool) => tool.main)}
             activeId={active.id}
@@ -458,13 +458,13 @@ export default function CricketCalculators() {
     <div className="space-y-8">
       <section aria-labelledby="main-tools" className="space-y-4">
         <h2 id="main-tools" className="text-xl font-bold">
-          Main tools
+          Main Tools
         </h2>
         <ToolGroup group={tools.filter((tool) => tool.main)} activeId={null} onSelect={select} />
       </section>
       <section aria-labelledby="more-calculators" className="space-y-4">
         <h2 id="more-calculators" className="text-xl font-bold">
-          More calculators
+          More Calculators
         </h2>
         <ToolGroup group={tools.filter((tool) => !tool.main)} activeId={null} onSelect={select} />
       </section>

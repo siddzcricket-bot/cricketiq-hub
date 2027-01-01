@@ -31,16 +31,16 @@ export default async function Page({ params }: Props) {
       <section className="space-y-3 rounded-xl border border-navy-700 p-5">
         <h2 className="text-xl font-bold">Formula</h2>
         <p>{entry.formula}</p>
-        <h2 className="text-xl font-bold">Worked example</h2>
+        <h2 className="text-xl font-bold">Worked Example</h2>
         <p>{entry.example}</p>
       </section>
       <section className="space-y-2">
-        <h2 className="text-xl font-bold">Frequently asked questions</h2>
+        <h2 className="text-xl font-bold">Frequently Asked Questions</h2>
         <h3 className="font-semibold">{entry.question}</h3>
         <p className="text-ink-400">{entry.answer}</p>
       </section>
       <section>
-        <h2 className="mb-3 text-xl font-bold">More cricket tools</h2>
+        <h2 className="mb-3 text-xl font-bold">More Cricket Tools</h2>
         <div className="grid gap-2 sm:grid-cols-2">
           {calculatorPages
             .filter((item) => item.id !== tool)

@@ -91,7 +91,7 @@ export default async function ContentDashboard({
     return (
       <main className="mx-auto max-w-6xl p-5">
         <Link href="/admin" className={button}>
-          ← Admin dashboard
+          ← Admin Dashboard
         </Link>
         <p role="alert" className="mt-4 rounded-xl border border-red-500/40 p-4 text-status-error">
           Content management unavailable: {result.error.message}. Check migration
@@ -110,7 +110,7 @@ export default async function ContentDashboard({
           {String(e)}
         </p>
         <Link className={button} href={base(kind)}>
-          Reset filters
+          Reset Filters
         </Link>
       </main>
     )
@@ -125,18 +125,18 @@ export default async function ContentDashboard({
       <>
         <div className="grid gap-3 sm:grid-cols-3">
           <Link href={base(kind) + '?quality=missing_source'}>
-            <Metric label="Missing sources" value={summary.missingSource} />
+            <Metric label="Missing Sources" value={summary.missingSource} />
           </Link>
           {kind === 'guess' ? (
             <Link href={base(kind) + '?quality=few_hints'}>
               <Metric
-                label="Players with fewer than 3 published hints"
+                label="Players with Fewer Than 3 Published Hints"
                 value={summary.fewHints ?? 0}
               />
             </Link>
           ) : (
             <Link href={base(kind) + '?quality=missing_description'}>
-              <Metric label="Missing descriptions" value={summary.missingDescription} />
+              <Metric label="Missing Descriptions" value={summary.missingDescription} />
             </Link>
           )}
           <Link href={base(kind) + '?status=draft'}>
@@ -203,7 +203,7 @@ export default async function ContentDashboard({
     body = (
       <>
         <div className="grid grid-cols-2 md:grid-cols-5 gap-3">
-          {kind === 'guess' && <Metric label="Unique players" value={summary.players ?? 0} />}
+          {kind === 'guess' && <Metric label="Unique Players" value={summary.players ?? 0} />}
           {cards.map(([l, n, patch]) => (
             <Link key={l} href={href(kind, filters({}), patch)}>
               <Metric label={l + ' ' + noun(kind)} value={n} />
@@ -212,7 +212,7 @@ export default async function ContentDashboard({
         </div>
         {kind === 'history' && (
           <Link className={button} href="/admin/history/quality">
-            <CalendarDays size={16} /> Annual calendar coverage
+            <CalendarDays size={16} /> Annual Calendar Coverage
           </Link>
         )}
         <FilterForm kind={kind} f={f} summary={summary} />

@@ -6,10 +6,10 @@ export default function Page() {
       <h1 className="text-4xl font-black">Cricket Games</h1>
       <div className="grid gap-4 sm:grid-cols-3">
         {[
-          ['Daily challenge', 'daily'],
-          ['Guess the cricketer', 'guess'],
-          ['Friend challenges', 'friends'],
-          ['Auction simulator', 'auction'],
+          ['Daily Challenge', 'daily'],
+          ['Guess the Cricketer', 'guess'],
+          ['Friendly Challenge', 'friends'],
+          ['Auction Simulator', 'auction'],
         ].map(([n, p]) => (
           <Link
             key={p}

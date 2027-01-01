@@ -334,10 +334,10 @@ export default function Rooms({
             }}
           >
             <h2 className="flex items-center gap-2 text-xl font-bold">
-              <Gavel size={22} className="text-blue-400" /> Host a room
+              <Gavel size={22} className="text-blue-400" /> Host a Room
             </h2>
             <label className="block text-sm text-ink-400">
-              Room name
+              Room Name
               <input
                 required
                 maxLength={100}
@@ -348,7 +348,7 @@ export default function Rooms({
               />
             </label>
             <label className="block text-sm text-ink-400">
-              Room type
+              Room Type
               <select
                 className={field + ' mt-1 block w-full'}
                 value={kind}
@@ -367,13 +367,13 @@ export default function Rooms({
                     value={visibility}
                     onChange={(e) => setVisibility(e.target.value)}
                   >
-                    <option value="public">Public · spectators can watch</option>
-                    <option value="private">Private · approved participants only</option>
+                    <option value="public">Public · Spectators Can Watch</option>
+                    <option value="private">Private · Approved Participants Only</option>
                   </select>
                 </label>
                 <div className="grid gap-2 sm:grid-cols-2">
                   <label className="text-sm text-ink-400">
-                    Scheduled start (optional)
+                    Scheduled Start (Optional)
                     <input
                       type="datetime-local"
                       className={field + ' mt-1 block w-full'}
@@ -382,7 +382,7 @@ export default function Rooms({
                     />
                   </label>
                   <label className="text-sm text-ink-400">
-                    Invitation expiry (hours)
+                    Invitation Expiry (Hours)
                     <input
                       type="number"
                       min={1}
@@ -396,7 +396,7 @@ export default function Rooms({
               </>
             )}
             <button className={primary + ' w-full'} disabled={busy || !name.trim()} type="submit">
-              Create room <ArrowRight size={16} />
+              Create Room <ArrowRight size={16} />
             </button>
           </form>
           <form
@@ -407,14 +407,14 @@ export default function Rooms({
             }}
           >
             <h2 className="flex items-center gap-2 text-xl font-bold">
-              <Users size={22} className="text-blue-400" /> Join or watch an auction
+              <Users size={22} className="text-blue-400" /> Join or Watch an Auction
             </h2>
             <p className="text-sm text-ink-400">
               Enter the invitation code shared by the Auctioneer. Public room IDs can also be
               watched without bidding privileges.
             </p>
             <label className="block text-sm text-ink-400">
-              Invitation code or room ID
+              Invitation Code or Room ID
               <input
                 required
                 className={field + ' mt-1 block w-full'}
@@ -424,13 +424,13 @@ export default function Rooms({
               />
             </label>
             <button type="submit" className={primary + ' w-full'} disabled={busy || !join.trim()}>
-              <LogIn size={16} /> Join room
+              <LogIn size={16} /> Join Room
             </button>
           </form>
         </div>
         {recent.length > 0 && (
           <section className={panel + ' space-y-3'}>
-            <h2 className="font-bold">Your recent rooms</h2>
+            <h2 className="font-bold">Your Recent Rooms</h2>
             <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
               {recent.map((r) => (
                 <button
@@ -457,7 +457,7 @@ export default function Rooms({
       {!projector && (
         <div className="flex flex-wrap items-center justify-between gap-2">
           <button className={button} onClick={leave}>
-            ← All rooms
+            ← All Rooms
           </button>
           <div className="flex flex-wrap items-center gap-2">
             <span className="flex items-center gap-1 text-xs text-ink-400">
@@ -535,7 +535,7 @@ export default function Rooms({
                     disabled={busy}
                     onClick={() => void joinByCode(id)}
                   >
-                    Request participant access
+                    Request Participant Access
                   </button>
                 )}
               {snapshot.requestStatus === 'pending' && !snapshot.member && (

@@ -29,7 +29,7 @@ const sections = [
   ],
   [
     'CricketIQ Quiz mobile app',
-    'The app stores quiz history, downloaded practice questions, preferences and unfinished sessions on your device. Signed-in attempts and daily challenge scores may be stored on our servers. Friend challenge participants who complete the same challenge can see each other’s display names and scores. Submitted question reports and account deletion requests are available to authorized administrators. The app does not need location or contacts for these features.',
+    'The app stores quiz history, downloaded practice questions, preferences and unfinished sessions on your device. Signed-in attempts and daily challenge scores may be stored on our servers. Friendly Challenge participants who complete the same challenge can see each other’s display names and scores. Submitted question reports and account deletion requests are available to authorized administrators. The app does not need location or contacts for these features.',
   ],
   [
     'Children and changes',

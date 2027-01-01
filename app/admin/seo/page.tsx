@@ -109,7 +109,7 @@ async function Content({ searchParams }: Props) {
         Admin dashboard
       </Link>
       <header>
-        <h1 className="text-3xl font-extrabold">SEO & search visibility</h1>
+        <h1 className="text-3xl font-extrabold">SEO & Search Visibility</h1>
         <p className="text-ink-400">
           Review indexable URLs, editorial metadata and internal link health.
         </p>
@@ -138,13 +138,13 @@ async function Content({ searchParams }: Props) {
       {tab === 'Overview' && (
         <>
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            <Metric label="Public landing pages" value={publicPages.length} />
-            <Metric label="Published articles scanned" value={published.length} />
-            <Metric label="Published with suggestions" value={incomplete.length} />
-            <Metric label="Internal links to review" value={links.length} />
+            <Metric label="Public Landing Pages" value={publicPages.length} />
+            <Metric label="Published Articles Scanned" value={published.length} />
+            <Metric label="Published with Suggestions" value={incomplete.length} />
+            <Metric label="Internal Links to Review" value={links.length} />
           </div>
           <section className={panel}>
-            <h2 className="text-xl font-bold">Recommended next steps</h2>
+            <h2 className="text-xl font-bold">Recommended Next Steps</h2>
             <ul className="mt-3 list-disc space-y-2 pl-5">
               <li>Resolve metadata suggestions in Articles.</li>
               <li>Submit the XML sitemap through Google Search Console.</li>
@@ -160,7 +160,7 @@ async function Content({ searchParams }: Props) {
             <thead>
               <tr>
                 <th className="p-2">Page</th>
-                <th className="p-2">Canonical path</th>
+                <th className="p-2">Canonical Path</th>
               </tr>
             </thead>
             <tbody>
@@ -193,10 +193,10 @@ async function Content({ searchParams }: Props) {
               defaultValue={query.status ?? ''}
               className="rounded border border-navy-700 bg-navy-950 p-2"
             >
-              <option value="">All articles</option>
+              <option value="">All Articles</option>
               <option value="published">Published</option>
               <option value="draft">Draft</option>
-              <option value="issues">With suggestions</option><option value="low-score">SEO score below 50</option><option value="stale">Review freshness</option>
+              <option value="issues">With Suggestions</option><option value="low-score">SEO Score Below 50</option><option value="stale">Review Freshness</option>
             </select>
             <button className="rounded bg-blue-600 px-4 text-white">Filter</button>
           </form>
@@ -209,8 +209,8 @@ async function Content({ searchParams }: Props) {
                 <tr>
                   <th className="p-2">Article</th>
                   <th className="p-2">Status</th>
-                  <th className="p-2">Search title / description</th>
-                  <th className="p-2">SEO score / keyword</th><th className="p-2">Suggestions</th>
+                  <th className="p-2">Search Title / Description</th>
+                  <th className="p-2">SEO Score / Keyword</th><th className="p-2">Suggestions</th>
                   <th className="p-2">Action</th>
                 </tr>
               </thead>
@@ -267,7 +267,7 @@ async function Content({ searchParams }: Props) {
       )}
       {tab === 'Sitemap' && (
         <section className={panel + ' space-y-3'}>
-          <h2 className="text-xl font-bold">XML sitemap and crawler rules</h2>
+          <h2 className="text-xl font-bold">XML Sitemap and Crawler Rules</h2>
           <p>
             Published article, author and category URLs are generated from the public catalog at
             request time.
@@ -286,7 +286,7 @@ async function Content({ searchParams }: Props) {
       )}
       {tab === 'Redirects' && (
         <section className={panel + ' space-y-3'}>
-          <h2 className="text-xl font-bold">Configured permanent redirects</h2>
+          <h2 className="text-xl font-bold">Configured Permanent Redirects</h2>
           <p>
             <code>/tools</code> → <code>/calculators</code> (308)
           </p>
@@ -298,7 +298,7 @@ async function Content({ searchParams }: Props) {
       )}
       {tab === 'Links' && (
         <section className={panel + ' space-y-3'}>
-          <h2 className="text-xl font-bold">Internal links to review</h2>
+          <h2 className="text-xl font-bold">Internal Links to Review</h2>
           <p className="text-sm text-ink-400">
             Catalog-based audit only. External URLs are not fetched; entries may be valid dynamic
             routes outside the scan.
@@ -322,10 +322,10 @@ async function Content({ searchParams }: Props) {
       )}
       {tab === 'Search performance' && (
         <section className={panel + ' space-y-3'}>
-          <h2 className="text-xl font-bold">Search performance</h2>
+          <h2 className="text-xl font-bold">Search Performance</h2>
           {searchReport?.status==='ready' ? <>
             <p className="text-sm text-ink-400">{searchReport.from} to {searchReport.to} · Web search · Top 30 pages</p>
-            {searchReport.total && <div className="grid gap-3 sm:grid-cols-4"><Metric label="Clicks" value={searchReport.total.clicks}/><Metric label="Impressions" value={searchReport.total.impressions}/><Metric label="CTR (%)" value={(searchReport.total.ctr*100).toFixed(1)}/><Metric label="Average position" value={searchReport.total.position.toFixed(1)}/></div>}
+            {searchReport.total && <div className="grid gap-3 sm:grid-cols-4"><Metric label="Clicks" value={searchReport.total.clicks}/><Metric label="Impressions" value={searchReport.total.impressions}/><Metric label="CTR (%)" value={(searchReport.total.ctr*100).toFixed(1)}/><Metric label="Average Position" value={searchReport.total.position.toFixed(1)}/></div>}
             <div className="overflow-x-auto"><table className="w-full text-left text-sm"><thead><tr>{['Page','Clicks','Impressions','CTR','Position'].map(h=><th key={h} className="p-2">{h}</th>)}</tr></thead><tbody>{searchReport.rows.map((r,i)=><tr key={i} className="border-t border-navy-700"><td className="break-all p-2">{r.keys?.[0]}</td><td className="p-2">{r.clicks}</td><td className="p-2">{r.impressions}</td><td className="p-2">{(r.ctr*100).toFixed(1)}%</td><td className="p-2">{r.position.toFixed(1)}</td></tr>)}</tbody></table></div>
             {!searchReport.rows.length && <p>No search traffic was returned for this period.</p>}
           </> : <p>{searchReport?.status==='unavailable'?'Search Console data is unavailable. Check the property, API access and credentials.':'Connect a verified Search Console property using the server-side read-only service account settings. No search data is imported yet.'}</p>}

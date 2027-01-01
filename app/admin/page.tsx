@@ -99,7 +99,7 @@ async function Dashboard() {
   return (
     <div className="space-y-6">
       <header>
-        <h1 className="text-3xl font-extrabold">Admin dashboard</h1>
+        <h1 className="text-3xl font-extrabold">Admin Dashboard</h1>
         <p className="mt-2 text-ink-400">Manage CricketIQ content, users and activity.</p>
       </header>
       <div className="grid gap-3 grid-cols-2 lg:grid-cols-4">

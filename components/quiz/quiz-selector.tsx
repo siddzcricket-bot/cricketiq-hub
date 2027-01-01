@@ -43,12 +43,12 @@ export default function QuizSelector({ rows, subjects }: { rows: QuizAvailabilit
           <legend className="mb-2 text-sm font-semibold">Round length</legend>
           <div className="flex flex-wrap gap-2">
             {[5, 10, 15, 20].map((length) => (
-              <button key={length} type="button" aria-pressed={count === length} className="quiz-length rounded-lg border px-4 py-2 text-sm font-semibold" onClick={() => setCount(length)}>{length} questions</button>
+              <button key={length} type="button" aria-pressed={count === length} className="quiz-length rounded-lg border px-4 py-2 text-sm font-semibold" onClick={() => setCount(length)}>{length} Questions</button>
             ))}
           </div>
         </fieldset>
         <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
-          <button type="button" className="premium-secondary" onClick={() => { setFilters({}); setCount(10) }}>Reset filters</button>
+          <button type="button" className="premium-secondary" onClick={() => { setFilters({}); setCount(10) }}>Reset Filters</button>
           <Link href={quizHref({ ...filters, mode: 'practice' }, count)} className="premium-cta">Start quiz <ArrowRight size={17} aria-hidden="true" /></Link>
         </div>
       </div>

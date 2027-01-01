@@ -72,7 +72,7 @@ export default function ConfirmButton({
           </p>
           {confirmText && (
             <label className="block text-sm">
-              Type <strong>{confirmText}</strong> to continue
+              Type <strong>{confirmText}</strong> To Continue
               <input
                 autoComplete="off"
                 value={typed}

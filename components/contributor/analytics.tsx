@@ -65,7 +65,7 @@ export default function Analytics({
     <div className="space-y-5">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h2 className="text-2xl font-bold">Article analytics</h2>
+          <h2 className="text-2xl font-bold">Article Analytics</h2>
           <p className="text-sm text-ink-400">
             Tracked from {from} through {to} · IST
           </p>
@@ -79,22 +79,22 @@ export default function Analytics({
             To
             <input type="date" name="to" defaultValue={to} className={field + ' block'} />
           </label>
-          <button className={button}>Apply dates</button>
+          <button className={button}>Apply Dates</button>
         </form>
       </div>
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-5">
-        <Metric label="Lifetime views" value={Number(data.totalViews).toLocaleString('en-IN')} />
-        <Metric label="Period views" value={Number(data.periodViews).toLocaleString('en-IN')} />
+        <Metric label="Lifetime Views" value={Number(data.totalViews).toLocaleString('en-IN')} />
+        <Metric label="Period Views" value={Number(data.periodViews).toLocaleString('en-IN')} />
         <Metric
-          label="Approx. unique readers"
+          label="Approx. Unique Readers"
           value={Number(data.readers).toLocaleString('en-IN')}
         />
         <Metric
-          label="Average views / article"
+          label="Average Views / Article"
           value={data.articles.length ? Math.round(data.periodViews / data.articles.length) : 0}
         />
         <Metric
-          label="Period growth"
+          label="Period Growth"
           value={growth === null ? '—' : growth + '%'}
           color={growth !== null && growth < 0 ? 'text-status-error' : 'text-status-success'}
         />
@@ -102,12 +102,12 @@ export default function Analytics({
       <div className="grid gap-3 lg:grid-cols-[2fr_1fr]">
         <section className={panel}>
           <h3 className="flex items-center gap-2 font-bold">
-            <TrendingUp size={18} /> Daily views
+            <TrendingUp size={18} /> Daily Views
           </h3>
           <div
             className="mt-4 flex h-40 items-end gap-px overflow-hidden"
             role="img"
-            aria-label="Daily article view bar chart"
+            aria-label="Daily Article View Bar Chart"
           >
             {data.daily.map((d) => (
               <div
@@ -124,7 +124,7 @@ export default function Analytics({
           </div>
         </section>
         <section className={panel}>
-          <h3 className="font-bold">Views by category</h3>
+          <h3 className="font-bold">Views by Category</h3>
           <div className="mt-3 space-y-2">
             {categoryViews.slice(0, 8).map(([name, views]) => (
               <div key={name}>
@@ -146,11 +146,11 @@ export default function Analytics({
         </section>
       </div>
       <section className={panel + ' space-y-3'}>
-        <h3 className="font-bold">Article performance</h3>
+        <h3 className="font-bold">Article Performance</h3>
         <div className="flex flex-wrap gap-2">
           <input
             placeholder="Search title"
-            aria-label="Search title"
+            aria-label="Search Title"
             className={field}
             value={q}
             onChange={(e) => {
@@ -160,14 +160,14 @@ export default function Analytics({
           />
           <select
             className={field}
-            aria-label="Publication status"
+            aria-label="Publication Status"
             value={status}
             onChange={(e) => {
               setStatus(e.target.value)
               setPage(0)
             }}
           >
-            <option value="">All statuses</option>
+            <option value="">All Statuses</option>
             <option value="published">Published</option>
             <option value="draft">Draft</option>
           </select>
@@ -180,7 +180,7 @@ export default function Analytics({
               setPage(0)
             }}
           >
-            <option value="">All categories</option>
+            <option value="">All Categories</option>
             {[...new Set(data.articles.map((a) => a.category))].map((c) => (
               <option key={c}>{c}</option>
             ))}
@@ -194,7 +194,7 @@ export default function Analytics({
                 setPage(0)
               }}
             >
-              <option value="">All authors</option>
+              <option value="">All Authors</option>
               {[...new Set(data.articles.map((a) => a.author))].map((x) => (
                 <option key={x}>{x}</option>
               ))}
@@ -209,12 +209,12 @@ export default function Analytics({
               setPage(0)
             }}
           >
-            <option value="views">Most period views</option>
-            <option value="least">Least period views</option>
-            <option value="total">Lifetime views</option>
-            <option value="newest">Newest created</option>
-            <option value="oldest">Oldest created</option>
-            <option value="published">Recently published</option>
+            <option value="views">Most Period Views</option>
+            <option value="least">Least Period Views</option>
+            <option value="total">Lifetime Views</option>
+            <option value="newest">Newest Created</option>
+            <option value="oldest">Oldest Created</option>
+            <option value="published">Recently Published</option>
           </select>
           <button
             className={button}

@@ -8,7 +8,7 @@ async function Content({ searchParams }: { searchParams: Promise<{ next?: string
   const next = safeRoomReturn((await searchParams).next)
   return (
     <div className="px-4 py-16">
-      <h1 className="mb-8 text-center text-3xl font-bold">Create account</h1>
+      <h1 className="mb-8 text-center text-3xl font-bold">Create Account</h1>
       <AuthForm
         action={signUp}
         submitLabel="Create account"

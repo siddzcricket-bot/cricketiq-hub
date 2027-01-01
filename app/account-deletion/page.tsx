@@ -31,10 +31,10 @@ async function RequestForm({ searchParams }: { searchParams: Promise<{ status?: 
       {status === 'cancelled' && <p role="status">Your request was cancelled.</p>}
       {data ? <form action={changeRequest} className="space-y-4">
         <p role="status">Your deletion request is pending administrative review. You may cancel before it is processed.</p>
-        <button name="intent" value="cancel" className="rounded-lg border border-navy-700 px-4 py-3 font-semibold">Cancel deletion request</button>
+        <button name="intent" value="cancel" className="rounded-lg border border-navy-700 px-4 py-3 font-semibold">Cancel Deletion Request</button>
       </form> : <form action={changeRequest} className="space-y-4">
         <label className="flex items-start gap-3"><input type="checkbox" name="confirm" value="yes" required className="mt-1" /> I understand that this request affects my website and mobile account.</label>
-        <button name="intent" value="request" className="rounded-lg bg-red-700 px-4 py-3 font-bold text-white">Request permanent deletion</button>
+        <button name="intent" value="request" className="rounded-lg bg-red-700 px-4 py-3 font-bold text-white">Request Permanent Deletion</button>
       </form>}
     </section>
   )
@@ -42,8 +42,8 @@ async function RequestForm({ searchParams }: { searchParams: Promise<{ status?: 
 
 export default function Page({ searchParams }: { searchParams: Promise<{ status?: string }> }) {
   return <main className="mx-auto max-w-3xl space-y-6 px-4 py-12">
-    <h1 className="text-3xl font-black">Delete your CricketIQ account</h1>
-    <p className="text-ink-400">This service covers both CricketIQ Hub and CricketIQ Quiz. Deletion removes your sign-in, personal profile, quiz attempts, friend challenges you created and rooms you host. Public editorial material and necessary moderation or security records may be retained where appropriate; personal references should be removed where possible.</p>
+    <h1 className="text-3xl font-black">Delete Your CricketIQ Account</h1>
+    <p className="text-ink-400">This service covers both CricketIQ Hub and CricketIQ Quiz. Deletion removes your sign-in, personal profile, quiz attempts, Friendly Challenge rooms you created and rooms you host. Public editorial material and necessary moderation or security records may be retained where appropriate; personal references should be removed where possible.</p>
     <p className="text-ink-400">Requests are reviewed manually. You can cancel while pending. Clear the app storage or uninstall the app to remove locally saved practice data from your device.</p>
     <Suspense fallback={<p>Checking your account…</p>}><RequestForm searchParams={searchParams} /></Suspense>
     <Link href="/privacy-policy" className="text-blue-400">Privacy policy</Link>

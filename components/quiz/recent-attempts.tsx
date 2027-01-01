@@ -16,7 +16,7 @@ export default async function RecentAttempts() {
   const shell = (content: React.ReactNode) => (
     <section aria-labelledby="recent-heading">
       <h2 id="recent-heading" className="mb-4 text-2xl font-bold">
-        Your recent results
+        Your Recent Results
       </h2>
       {content}
     </section>

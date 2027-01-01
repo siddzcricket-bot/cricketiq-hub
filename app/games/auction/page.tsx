@@ -40,7 +40,7 @@ export default function Page() {
         <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-blue-400">
           <Gavel size={19} /> CricketIQ Auction Arena
         </div>
-        <h1 className="mt-3 text-4xl font-black sm:text-5xl">Build your winning squad</h1>
+        <h1 className="mt-3 text-4xl font-black sm:text-5xl">Build Your Winning Squad</h1>
         <p className="mt-2 max-w-2xl text-ink-400">
           Host an IPL 2027 mock auction or create a custom local tournament auction with live teams
           and delegated bidding permissions.
@@ -51,20 +51,20 @@ export default function Page() {
       </div>
       <div className="grid gap-3 md:grid-cols-2">
         <Link href="/games/auction/automatic?mode=solo" className={'interactive-card ' + panel}>
-          <h2 className="text-xl font-bold">Single player vs bots</h2>
+          <h2 className="text-xl font-bold">Single Player vs Bots</h2>
           <p className="mt-2 text-sm text-ink-400">
             Pick a franchise and compete with nine computer-controlled teams.
           </p>
         </Link>
         <Link href="/games/auction/automatic?mode=multi" className={'interactive-card ' + panel}>
-          <h2 className="text-xl font-bold">Multiplayer vs bots</h2>
+          <h2 className="text-xl font-bold">Multiplayer vs Bots</h2>
           <p className="mt-2 text-sm text-ink-400">
             Invite friends; the auctioneer and vacant franchises run automatically.
           </p>
         </Link>
         <Link href="/rooms" className={'interactive-card ' + panel}>
           <h2 className="flex gap-2 items-center text-xl font-bold">
-            <Users className="text-blue-400" size={20} /> IPL 2027 preset
+            <Users className="text-blue-400" size={20} /> IPL 2027 Preset
           </h2>
           <p className="mt-2 text-sm text-ink-400">
             Preloaded players, retained squads, franchise budgets and IPL restrictions.
@@ -72,7 +72,7 @@ export default function Page() {
         </Link>
         <Link href="/rooms" className={'interactive-card ' + panel}>
           <h2 className="flex gap-2 items-center text-xl font-bold">
-            <Gavel className="text-orange-400" size={20} /> Custom mock auction
+            <Gavel className="text-orange-400" size={20} /> Custom Mock Auction
           </h2>
           <p className="mt-2 text-sm text-ink-400">
             Configure teams, rupees/lakhs/points, optional overseas rules and your own player list.
@@ -82,7 +82,7 @@ export default function Page() {
       <section className={panel + ' space-y-4'}>
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 className="text-xl font-bold">Solo practice</h2>
+            <h2 className="text-xl font-bold">Solo Practice</h2>
             <p className="text-sm text-ink-400">
               Offline fictional exercise, not official IPL data.
             </p>
@@ -93,14 +93,14 @@ export default function Page() {
         </div>
         <div className="grid grid-cols-2 gap-3">
           <Metric
-            label="Purse remaining"
+            label="Purse Remaining"
             value={'₹' + purse.toFixed(1) + ' Cr'}
             color="text-status-success"
           />
-          <Metric label="Players purchased" value={squad.length} />
+          <Metric label="Players Purchased" value={squad.length} />
         </div>
         <select
-          aria-label="Practice team"
+          aria-label="Practice Team"
           className={field}
           value={team}
           disabled={i > 0}
@@ -129,7 +129,7 @@ export default function Page() {
             </p>
             <div className="flex flex-wrap gap-2">
               <input
-                aria-label="Bid amount in crores"
+                aria-label="Bid Amount in Crores"
                 type="number"
                 step=".5"
                 min={p[1]}
@@ -147,7 +147,7 @@ export default function Page() {
                   next()
                 }}
               >
-                Win bid
+                Win Bid
               </button>
               <button className={button} onClick={next}>
                 Pass
@@ -159,7 +159,7 @@ export default function Page() {
             Practice auction complete.
           </p>
         )}
-        <h3 className="font-bold">Your practice squad</h3>
+        <h3 className="font-bold">Your Practice Squad</h3>
         <div className="grid gap-2 sm:grid-cols-2">
           {squad.map((s, j) => (
             <p className="rounded-lg border border-navy-700 p-2 text-sm" key={j}>

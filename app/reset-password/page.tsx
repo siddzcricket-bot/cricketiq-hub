@@ -20,12 +20,12 @@ async function Content({ searchParams }: { searchParams: Promise<{ error?: strin
   return (
     <div className="mx-auto max-w-md rounded-xl border border-navy-700 bg-navy-900 p-6 sm:p-8">
       <ShieldAlert size={32} className="mb-4 text-status-error" aria-hidden="true" />
-      <h1 className="text-2xl font-bold">Reset link required</h1>
+      <h1 className="text-2xl font-bold">Reset Link Required</h1>
       <p role="alert" className="mt-3 text-sm text-status-error">
         {RECOVERY_INVALID}
       </p>
       <Link href="/forgot-password" className="auction-button auction-primary mt-6 w-full">
-        Request a new reset link
+        Request a New Reset Link
       </Link>
       <Link
         href="/login"

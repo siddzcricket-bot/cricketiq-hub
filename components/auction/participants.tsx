@@ -40,7 +40,7 @@ export function ReclaimControls({
   if (!receipts.length) return null
   return (
     <section className={panel + ' space-y-2'}>
-      <h3 className="font-bold">Your transferred powers</h3>
+      <h3 className="font-bold">Your Transferred Powers</h3>
       <p className="text-xs text-ink-400">
         Reclaim rights from the original recipient. If they transferred a right onward, ask the host
         for recovery.
@@ -59,7 +59,7 @@ export function ReclaimControls({
           </div>
           <ConfirmAction
             label="Reclaim"
-            title="Reclaim transferred power?"
+            title="Reclaim Transferred Power?"
             description="The selected right will return to you and be removed from the original recipient. The change is recorded in activity."
             disabled={busy}
             run={() =>
@@ -122,7 +122,7 @@ export function PermissionEditor({
           ))}
         </div>
         <select
-          aria-label="Permission operation"
+          aria-label="Permission Operation"
           className={field + ' w-full'}
           value={operation}
           onChange={(e) => {
@@ -130,9 +130,9 @@ export function PermissionEditor({
             setOperation(e.target.value)
           }}
         >
-          <option value="grant">Grant — both keep powers</option>
-          <option value="transfer">Transfer — recipient takes powers</option>
-          <option value="revoke">Revoke selected rights</option>
+          <option value="grant">Grant — Both Keep Powers</option>
+          <option value="transfer">Transfer — Recipient Takes Powers</option>
+          <option value="revoke">Revoke Selected Rights</option>
         </select>
         {operation === 'transfer' && (
           <p className="text-xs text-status-warning">
@@ -143,8 +143,8 @@ export function PermissionEditor({
         )}
         <ConfirmAction
           className={operation === 'revoke' ? danger : primary}
-          label="Apply permissions"
-          title="Change participant permissions?"
+          label="Apply Permissions"
+          title="Change Participant Permissions?"
           description={
             operation === 'transfer'
               ? 'The selected permissions will be transferred. Check the recipient carefully.'
@@ -211,7 +211,7 @@ export default function Participants({
           <div className="flex flex-wrap justify-between gap-2">
             <div>
               <h2 className="flex items-center gap-2 text-lg font-bold">
-                <Users size={20} /> Participant lobby
+                <Users size={20} /> Participant Lobby
               </h2>
               <p className="text-sm text-ink-400">
                 Approve participants and assign roles. A code alone never grants bidding privileges.
@@ -239,7 +239,7 @@ export default function Participants({
                 {copied ? 'Copied!' : 'Copy invite link'}
               </button>
               <label className="text-xs text-ink-400">
-                New invite expiry (hours)
+                New Invite Expiry (Hours)
                 <input
                   type="number"
                   min={1}
@@ -250,8 +250,8 @@ export default function Participants({
                 />
               </label>
               <ConfirmAction
-                label="Renew code"
-                title="Renew invitation?"
+                label="Renew Code"
+                title="Renew Invitation?"
                 description="The old invitation code will stop admitting new participants. Existing members are unaffected."
                 disabled={busy}
                 run={() => act('renew_invite', { hours: inviteHours })}
@@ -287,7 +287,7 @@ export default function Participants({
                 value={(snapshot.requests ?? []).some((r) => r.user_id === uid) ? uid : ''}
                 onChange={(e) => setUid(e.target.value)}
               >
-                <option value="">Select request</option>
+                <option value="">Select Request</option>
                 {(snapshot.requests ?? []).map((r) => (
                   <option key={r.user_id} value={r.user_id}>
                     {r.name}
@@ -331,10 +331,10 @@ export default function Participants({
                   setUid('')
               }}
             >
-              <UserPlus size={16} /> Assign / approve
+              <UserPlus size={16} /> Assign / Approve
             </button>
             <details className="md:col-span-4 text-xs text-ink-400">
-              <summary>Assign by user ID (advanced)</summary>
+              <summary>Assign by User ID (Advanced)</summary>
               <input
                 className={field + ' mt-2 w-full'}
                 value={uid}
@@ -347,7 +347,7 @@ export default function Participants({
       )}
       <section className={panel + ' space-y-3'}>
         <h2 className="flex items-center gap-2 text-lg font-bold">
-          <ShieldCheck size={20} /> Auction and team staff
+          <ShieldCheck size={20} /> Auction and Team Staff
         </h2>
         <p className="text-sm text-ink-400">
           Delegation changes permissions, not identity. The original host can always recover auction
@@ -382,7 +382,7 @@ export default function Participants({
                     <ConfirmAction
                       className={danger}
                       label="Remove"
-                      title="Remove participant?"
+                      title="Remove Participant?"
                       description="They will lose room membership and any delegated privileges. Public rooms remain viewable."
                       disabled={busy}
                       run={() => act('remove', { user_id: m.user_id })}
@@ -411,7 +411,7 @@ export default function Participants({
                       setTeam(m.team ?? '')
                     }}
                   >
-                    Edit assignment
+                    Edit Assignment
                   </button>
                 )}
             </div>

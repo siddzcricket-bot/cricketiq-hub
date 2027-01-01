@@ -33,7 +33,7 @@ async function Content() {
 export default function Page() {
   return (
     <main className="mx-auto max-w-6xl space-y-4 p-5">
-      <h1 className="text-3xl font-black">My bookmarks</h1>
+      <h1 className="text-3xl font-black">My Bookmarks</h1>
       <Suspense fallback="Loading bookmarks…">
         <Content />
       </Suspense>

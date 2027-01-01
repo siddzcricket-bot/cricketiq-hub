@@ -74,7 +74,7 @@ async function Content({ searchParams }: { searchParams: Promise<RawParams> }) {
         </p>
       )}
 
-      <CategoryTabs tabs={tabItems} label="Article categories" />
+      <CategoryTabs tabs={tabItems} label="Article Categories" />
       <ArticleFilterForm filters={filters} categories={tabs.categories} />
 
       <p className="text-sm text-ink-400" aria-live="polite">
@@ -224,7 +224,7 @@ export default function Page({ searchParams }: { searchParams: Promise<RawParams
           href="/admin/articles/new"
           className="flex items-center gap-1.5 rounded-md bg-orange-500 px-4 py-2 text-sm font-semibold text-white transition hover:bg-orange-400"
         >
-          <Plus size={16} aria-hidden="true" /> New article
+          <Plus size={16} aria-hidden="true" /> New Article
         </Link>
       </div>
       <Suspense fallback={<p className="text-ink-400">Loading articles…</p>}>

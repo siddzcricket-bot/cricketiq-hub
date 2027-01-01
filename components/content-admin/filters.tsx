@@ -64,7 +64,7 @@ export default async function FilterForm({
         <label className="text-xs font-medium text-ink-400">
           Status
           <select className={field + ' mt-1 block w-full'} name="status" defaultValue={f.status}>
-            <option value="all">All statuses</option>
+            <option value="all">All Statuses</option>
             <option value="published">Published</option>
             <option value="draft">Draft</option>
           </select>
@@ -72,7 +72,7 @@ export default async function FilterForm({
         {kind === 'guess' ? (
           <>
             <label className="text-xs font-medium text-ink-400">
-              Exact player name
+              Exact Player Name
               <input
                 name="player"
                 className={field + ' mt-1 block w-full'}
@@ -89,13 +89,13 @@ export default async function FilterForm({
             <Select name="era" title="Era" values={summary.eras ?? []} value={f.era} />
             <Select
               name="difficulty"
-              title="Hint difficulty"
+              title="Hint Difficulty"
               values={HINT_DIFFICULTIES}
               value={f.difficulty}
             />
             <Select
               name="role"
-              title="Playing role (internal)"
+              title="Playing Role (Internal)"
               values={summary.roles ?? []}
               value={f.role}
             />
@@ -109,9 +109,9 @@ export default async function FilterForm({
               value={f.category}
             />
             <label className="text-xs font-medium text-ink-400">
-              Event month
+              Event Month
               <select className={field + ' mt-1 block w-full'} name="month" defaultValue={f.month}>
-                <option value="">All months</option>
+                <option value="">All Months</option>
                 {Array.from({ length: 12 }, (_, i) => (
                   <option key={i} value={i + 1}>
                     {new Intl.DateTimeFormat('en', { month: 'long', timeZone: 'UTC' }).format(
@@ -122,7 +122,7 @@ export default async function FilterForm({
               </select>
             </label>
             <label className="text-xs font-medium text-ink-400">
-              Event day
+              Event Day
               <input
                 name="day"
                 type="number"
@@ -133,7 +133,7 @@ export default async function FilterForm({
               />
             </label>
             <label className="text-xs font-medium text-ink-400">
-              Event year
+              Event Year
               <input
                 name="year"
                 type="number"
@@ -146,7 +146,7 @@ export default async function FilterForm({
           </>
         )}
         <label className="text-xs font-medium text-ink-400">
-          Import batch ID
+          Import Batch ID
           <input
             name="batch"
             className={field + ' mt-1 block w-full'}
@@ -158,11 +158,11 @@ export default async function FilterForm({
           Quality
           <select name="quality" className={field + ' mt-1 block w-full'} defaultValue={f.quality}>
             <option value="">Any</option>
-            <option value="missing_source">Missing source</option>
+            <option value="missing_source">Missing Source</option>
             {kind === 'guess' ? (
-              <option value="few_hints">Fewer than 3 published hints</option>
+              <option value="few_hints">Fewer Than 3 Published Hints</option>
             ) : (
-              <option value="missing_description">Missing description</option>
+              <option value="missing_description">Missing Description</option>
             )}
           </select>
         </label>
@@ -209,7 +209,7 @@ export default async function FilterForm({
         </div>
       </div>
       <div className="flex gap-2">
-        <button className={primary}>Apply filters</button>
+        <button className={primary}>Apply Filters</button>
         <Link href={base(kind) + (f.view === 'trash' ? '?view=trash' : '')} className={button}>
           Clear
         </Link>

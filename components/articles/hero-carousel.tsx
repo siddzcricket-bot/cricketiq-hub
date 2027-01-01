@@ -30,7 +30,7 @@ export default function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
   return (
     <div
       aria-roledescription="carousel"
-      aria-label="Featured cricket highlights"
+      aria-label="Featured Cricket Highlights"
       className="home-featured-carousel group relative min-w-0 overflow-hidden rounded-2xl border border-navy-700 bg-gradient-to-br from-navy-800 to-navy-900 lg:col-span-3"
       onMouseEnter={() => setHover(true)}
       onMouseLeave={() => setHover(false)}
@@ -94,7 +94,7 @@ export default function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
       </div>
       <button
         type="button"
-        aria-label="Previous highlight"
+        aria-label="Previous Highlight"
         className={
           'absolute left-1 top-1/2 -translate-y-1/2 rounded-full p-1.5 opacity-60 hover:opacity-100 focus-visible:opacity-100 sm:opacity-0 sm:group-hover:opacity-100 ' +
           (hasImage ? 'bg-black/45 text-white' : 'bg-navy-900/90')
@@ -105,7 +105,7 @@ export default function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
       </button>
       <button
         type="button"
-        aria-label="Next highlight"
+        aria-label="Next Highlight"
         className={
           'absolute right-1 top-1/2 -translate-y-1/2 rounded-full p-1.5 opacity-60 hover:opacity-100 focus-visible:opacity-100 sm:opacity-0 sm:group-hover:opacity-100 ' +
           (hasImage ? 'bg-black/45 text-white' : 'bg-navy-900/90')

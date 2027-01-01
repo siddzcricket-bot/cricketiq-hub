@@ -105,26 +105,26 @@ async function Studio() {
       </header>
       <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
         <Metric
-          label="Published articles"
+          label="Published Articles"
           value={live.filter((a) => a.status === 'published').length}
         />
         <Metric
-          label="Awaiting review"
+          label="Awaiting Review"
           value={list.filter((a) => ['submitted', 'in_review'].includes(a.status)).length}
         />
         <Metric
-          label="Draft / returned"
+          label="Draft / Returned"
           value={
             list.filter((a) => ['draft', 'changes_requested', 'rejected'].includes(a.status)).length
           }
         />
         <Metric
-          label="Views (listed articles)"
+          label="Views (Listed Articles)"
           value={live.reduce((sum, a) => sum + Number(a.view_count ?? 0), 0)}
         />
       </div>
       <section className={panel + ' space-y-3'}>
-        <h2 className="text-lg font-bold">My writing</h2>
+        <h2 className="text-lg font-bold">My Writing</h2>
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm">
             <thead className="bg-navy-800 text-ink-400">
@@ -160,7 +160,7 @@ async function Studio() {
         </div>
       </section>
       <section className={panel + ' space-y-2'}>
-        <h2 className="font-bold">Published and existing articles</h2>
+        <h2 className="font-bold">Published and Existing Articles</h2>
         {live.map((a) => (
           <div
             key={a.id}
@@ -186,13 +186,13 @@ async function Studio() {
       </section>
       <div className="grid gap-4 lg:grid-cols-2">
         <section className={panel + ' space-y-3'}>
-          <h2 className="font-bold">Public author profile</h2>
+          <h2 className="font-bold">Public Author Profile</h2>
           <p className="text-sm text-ink-400">
             Choose a public display name. Your account email will not be displayed.
           </p>
           <form action={saveAuthor} className="space-y-2">
             <label className="block text-sm">
-              Public name
+              Public Name
               <input
                 name="name"
                 required
@@ -212,7 +212,7 @@ async function Studio() {
               />
             </label>
             <label className="block text-sm">
-              HTTPS photo URL
+              HTTPS Photo URL
               <input
                 name="photo_url"
                 type="url"
@@ -220,10 +220,10 @@ async function Studio() {
                 className={field + ' mt-1 block w-full'}
               />
             </label>
-            <button className={primary}>Save profile</button>
+            <button className={primary}>Save Profile</button>
             {profile.data && (
               <Link className={button + ' ml-2'} href={'/authors/' + user.id}>
-                View public profile
+                View Public Profile
               </Link>
             )}
           </form>
@@ -234,7 +234,7 @@ async function Studio() {
               <Bell size={17} /> Notifications
             </h2>
             <form action={markNotifications}>
-              <button className={button}>Mark all read</button>
+              <button className={button}>Mark All Read</button>
             </form>
           </div>
           {(notes.data ?? []).map((n) => (
@@ -255,7 +255,7 @@ async function Studio() {
         </section>
       </div>
       <section className={panel + ' space-y-2'}>
-        <h2 className="font-bold">Revision history</h2>
+        <h2 className="font-bold">Revision History</h2>
         {(activity.data ?? []).map((a) => (
           <details key={a.id} className="rounded border border-navy-700 p-2">
             <summary className="text-sm capitalize">

@@ -11,7 +11,7 @@ export default function SeoPreview({
 }) {
   return (
     <section className="space-y-2 rounded-xl border border-navy-700 bg-navy-950 p-3">
-      <h3 className="font-semibold text-sm">Search result preview</h3>
+      <h3 className="font-semibold text-sm">Search Result Preview</h3>
       <p className="break-all text-xs text-ink-400">
         {SITE_URL}/articles/{slug || 'article-slug'}
       </p>

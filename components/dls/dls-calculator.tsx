@@ -32,7 +32,7 @@ function Field({
 function Interruptions({ items, change }: { items: Break[]; change: (b: Break[]) => void }) {
   return (
     <div className="space-y-3">
-      <h3 className="font-semibold">Rain interruptions</h3>
+      <h3 className="font-semibold">Rain Interruptions</h3>
       {items.map((item, i) => (
         <div key={i} className="space-y-2 rounded-lg border border-navy-700 p-3">
           <div className="flex justify-between">
@@ -62,7 +62,7 @@ function Interruptions({ items, change }: { items: Break[]; change: (b: Break[])
         className="rounded-md border border-navy-700 px-3 py-2 text-blue-400"
         onClick={() => change([...items, { at: '0', wickets: '0', revised: '' }])}
       >
-        + Add interruption
+        + Add Interruption
       </button>
     </div>
   )
@@ -117,7 +117,7 @@ export default function DlsCalculator() {
     >
       <div className={panel}>
         <label className="block space-y-1 text-sm">
-          Match format
+          Match Format
           <select
             className={fieldClass}
             value={format}
@@ -153,7 +153,7 @@ export default function DlsCalculator() {
       </div>
       <div className="grid gap-5 lg:grid-cols-2">
         <section className={panel}>
-          <h2 className="text-xl font-bold">First innings</h2>
+          <h2 className="text-xl font-bold">First Innings</h2>
           {field('score', 'Final runs scored')}
           {field('start1', 'Starting overs allocation')}
           <Interruptions
@@ -165,7 +165,7 @@ export default function DlsCalculator() {
           />
         </section>
         <section className={panel}>
-          <h2 className="text-xl font-bold">Second innings</h2>
+          <h2 className="text-xl font-bold">Second Innings</h2>
           {field('start2', 'Starting overs allocation')}
           {field('chase', 'Current runs')}
           {field('played', 'Overs completed')}
@@ -180,7 +180,7 @@ export default function DlsCalculator() {
         </section>
       </div>
       <details className={panel}>
-        <summary className="cursor-pointer font-semibold">Advanced settings</summary>
+        <summary className="cursor-pointer font-semibold">Advanced Settings</summary>
         {field('g50', 'G50 reference score (Standard Edition)')}
         {field('minimum', 'Minimum chase overs for a result')}
         <p className="text-sm text-ink-400">
@@ -192,7 +192,7 @@ export default function DlsCalculator() {
         type="submit"
         className="rounded-md bg-orange-500 px-6 py-3 font-semibold text-white hover:bg-orange-400"
       >
-        Calculate revised target
+        Calculate Revised Target
       </button>
       {error && (
         <p role="alert" className="text-orange-400">
@@ -201,7 +201,7 @@ export default function DlsCalculator() {
       )}
       {result && (
         <section aria-live="polite" className={panel}>
-          <h2 className="text-xl font-bold">Match calculation</h2>
+          <h2 className="text-xl font-bold">Match Calculation</h2>
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {[
               ['Revised target', result.target],

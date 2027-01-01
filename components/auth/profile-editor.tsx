@@ -43,7 +43,7 @@ export function EmailChangeForm() {
   return (
     <details className="rounded-xl border border-navy-700 bg-navy-900 p-6">
       <summary className="cursor-pointer font-semibold text-blue-400">
-        Request an email change
+        Request an Email Change
       </summary>
       <form action={action} className="account-form mt-4 space-y-4">
         <p className="text-sm text-ink-400">
@@ -51,17 +51,17 @@ export function EmailChangeForm() {
           email stays the same until confirmation is complete.
         </p>
         <label className="block text-sm font-semibold">
-          New email address
+          New Email Address
           <RequiredMark />
           <input name="new_email" type="email" autoComplete="email" required maxLength={254} />
         </label>
         <label className="block text-sm font-semibold">
-          Confirm new email address
+          Confirm New Email Address
           <RequiredMark />
           <input name="confirm_email" type="email" autoComplete="off" required maxLength={254} />
         </label>
         <label className="block text-sm font-semibold">
-          Current password
+          Current Password
           <RequiredMark />
           <input name="current_password" type="password" autoComplete="current-password" required />
         </label>

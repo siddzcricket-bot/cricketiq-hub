@@ -56,7 +56,7 @@ export default function Page({ params, searchParams }: { params: Promise<{ id: s
       <Link href="/admin/articles" className="text-sm text-blue-400 hover:text-blue-300">
         ← All articles
       </Link>
-      <h1 className="text-2xl font-extrabold">Edit article</h1>
+      <h1 className="text-2xl font-extrabold">Edit Article</h1>
       <Suspense fallback={<p className="text-ink-400">Loading article editor…</p>}>
         <Content params={params} searchParams={searchParams} />
       </Suspense>

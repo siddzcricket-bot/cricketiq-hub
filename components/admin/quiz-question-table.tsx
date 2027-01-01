@@ -123,7 +123,7 @@ export default function QuizQuestionTable({
                 }}
                 className="text-blue-400 cricket-inline-action disabled:opacity-50"
               >
-                Select this page ({rows.length})
+                Select This Page ({rows.length})
               </button>
               <button
                 type="button"
@@ -134,7 +134,7 @@ export default function QuizQuestionTable({
                 }}
                 className="text-blue-400 cricket-inline-action disabled:opacity-50"
               >
-                Select all {total.toLocaleString('en-IN')} matching
+                Select All {total.toLocaleString('en-IN')} Matching
               </button>
               <button
                 type="button"
@@ -200,7 +200,7 @@ export default function QuizQuestionTable({
                   onClick={() => setShowEdit(!showEdit)}
                   className={actionButton + ' border-blue-500/50 text-blue-400'}
                 >
-                  <Pencil size={15} /> Bulk edit
+                  <Pencil size={15} /> Bulk Edit
                 </button>
                 <ConfirmButton
                   name="action"
@@ -219,7 +219,7 @@ export default function QuizQuestionTable({
               onClick={exportQuestions}
               className={actionButton + ' border-navy-700 text-blue-400'}
             >
-              <Download size={15} /> Export selected
+              <Download size={15} /> Export Selected
             </button>
           </div>
         </div>
@@ -264,7 +264,7 @@ export default function QuizQuestionTable({
                     disabled={pending}
                     className="mt-1 w-full rounded-lg border border-navy-700 bg-navy-900 p-2 text-sm text-ink-100"
                   >
-                    <option value="keep">Keep existing</option>
+                    <option value="keep">Keep Existing</option>
                     {values.map((option) => (
                       <option key={option.value} value={option.value}>
                         {option.label}
@@ -307,7 +307,7 @@ export default function QuizQuestionTable({
               <th scope="col" className="p-3">
                 <input
                   type="checkbox"
-                  aria-label="Select all questions on this page"
+                  aria-label="Select All Questions on This Page"
                   checked={allMatching || wholePage}
                   disabled={pending || allMatching}
                   onChange={(event) => {

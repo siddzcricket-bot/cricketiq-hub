@@ -52,7 +52,7 @@ export default function Page() {
   return (
     <div className="mx-auto max-w-6xl p-5">
       <a href="/admin">← Dashboard</a>
-      <h1 className="text-2xl font-bold">Categories and tags</h1>
+      <h1 className="text-2xl font-bold">Categories and Tags</h1>
       <Suspense fallback="Loading categories and tags…">
         <Categories />
       </Suspense>

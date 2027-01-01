@@ -32,7 +32,7 @@ export function TeamsOverview({
   return (
     <section className={panel + ' space-y-4'}>
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h2 className="text-xl font-extrabold">All team squads</h2>
+        <h2 className="text-xl font-extrabold">All Team Squads</h2>
         <button
           className={button}
           onClick={() =>
@@ -51,7 +51,7 @@ export function TeamsOverview({
             ])
           }
         >
-          <Download size={15} /> Export all squads
+          <Download size={15} /> Export All Squads
         </button>
       </div>
       <div className="flex flex-wrap gap-2">
@@ -73,14 +73,14 @@ export function TeamsOverview({
         <>
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
             <Metric
-              label="Remaining budget"
+              label="Remaining Budget"
               value={formatMoney(info.purse, unit)}
               color="text-status-success"
             />
-            <Metric label="Squad size" value={squad.length + '/' + (state.maxSquad ?? 25)} />
-            <Metric label="Eligible max bid" value={formatMoney(maxBid(state, team), unit)} />
+            <Metric label="Squad Size" value={squad.length + '/' + (state.maxSquad ?? 25)} />
+            <Metric label="Eligible Max Bid" value={formatMoney(maxBid(state, team), unit)} />
             <Metric
-              label="New purchase spend"
+              label="New Purchase Spend"
               value={formatMoney(
                 bought.reduce((sum, p) => sum + (p.price ?? 0), 0),
                 unit,
@@ -158,7 +158,7 @@ export function AuctionHistory({ state }: { state: AuctionState }) {
   return (
     <section className={panel + ' space-y-3'}>
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 className="text-xl font-bold">Auction history and audit</h2>
+        <h2 className="text-xl font-bold">Auction History and Audit</h2>
         <div className="flex flex-wrap gap-2">
           <button
             className={button}
@@ -169,7 +169,7 @@ export function AuctionHistory({ state }: { state: AuctionState }) {
               ])
             }
           >
-            <Download size={15} /> Bid history
+            <Download size={15} /> Bid History
           </button>
           <button
             className={button}
@@ -242,7 +242,7 @@ export function AuctionHistory({ state }: { state: AuctionState }) {
                     <td className="p-3 whitespace-nowrap">{clockText(a.at)}</td>
                     <td className="p-3">
                       <details>
-                        <summary className="text-blue-400">View details</summary>
+                        <summary className="text-blue-400">View Details</summary>
                         <pre className="max-w-sm whitespace-pre-wrap break-all text-xs text-ink-400">
                           {JSON.stringify(a.details, null, 2)}
                         </pre>

@@ -199,7 +199,7 @@ export default function AutomaticGame({
         {error && <Notice error>{error}</Notice>}
         <div className="grid gap-4 md:grid-cols-2">
           <section className={panel + ' space-y-3'}>
-            <h2 className="text-xl font-bold">New game</h2>
+            <h2 className="text-xl font-bold">New Game</h2>
             <label className="block text-sm">
               Mode
               <select
@@ -207,12 +207,12 @@ export default function AutomaticGame({
                 value={mode}
                 onChange={(e) => setMode(e.target.value as 'solo' | 'multi')}
               >
-                <option value="solo">Single player vs bots</option>
-                <option value="multi">Multiplayer vs bots</option>
+                <option value="solo">Single Player vs Bots</option>
+                <option value="multi">Multiplayer vs Bots</option>
               </select>
             </label>
             <label className="block text-sm">
-              Your franchise
+              Your Franchise
               <select
                 className={field + ' block w-full'}
                 value={team}
@@ -236,7 +236,7 @@ export default function AutomaticGame({
               </select>
             </label>
             <label className="block text-sm">
-              Timer per bid (seconds)
+              Timer per Bid (Seconds)
               <input
                 type="number"
                 min={8}
@@ -247,14 +247,14 @@ export default function AutomaticGame({
               />
             </label>
             <button className={button} onClick={() => setDuration(8)}>
-              Accelerated mode · 8s
+              Accelerated Mode · 8s
             </button>
             <button className={primary + ' w-full'} disabled={busy} onClick={() => void create()}>
-              Create game <ArrowRight size={16} />
+              Create Game <ArrowRight size={16} />
             </button>
           </section>
           <section className={panel + ' space-y-3'}>
-            <h2 className="text-xl font-bold">Join friends</h2>
+            <h2 className="text-xl font-bold">Join Friends</h2>
             <p className="text-sm text-ink-400">
               Choose an unoccupied franchise in a multiplayer lobby.
             </p>
@@ -279,12 +279,12 @@ export default function AutomaticGame({
               disabled={busy || !code.trim()}
               onClick={() => void create(true)}
             >
-              Join game
+              Join Game
             </button>
           </section>
         </div>
         <section className={panel + ' space-y-2'}>
-          <h2 className="font-bold">Saved games</h2>
+          <h2 className="font-bold">Saved Games</h2>
           {recent.map((r) => (
             <button
               className={button + ' w-full justify-between'}
@@ -305,7 +305,7 @@ export default function AutomaticGame({
     return (
       <div className="space-y-3">
         <button className={button} onClick={leave}>
-          ← All automatic games
+          ← All Automatic Games
         </button>
         {error ? <Notice error>{error}</Notice> : <p>Connecting to game…</p>}
       </div>
@@ -321,7 +321,7 @@ export default function AutomaticGame({
     <div className="space-y-4">
       <div className="flex flex-wrap justify-between gap-2">
         <button className={button} onClick={leave}>
-          ← Save & leave
+          ← Save & Leave
         </button>
         <div className="flex gap-2 items-center">
           <span className="text-xs text-ink-400">Saved automatically · {game.difficulty}</span>
@@ -351,13 +351,13 @@ export default function AutomaticGame({
         </span>
       </header>
       <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
-        <Metric label="Your budget" value={formatMoney(myTeam?.purse ?? 0)} />
-        <Metric label="Your squad" value={squadOf(s, game.team).length + '/25'} />
+        <Metric label="Your Budget" value={formatMoney(myTeam?.purse ?? 0)} />
+        <Metric label="Your Squad" value={squadOf(s, game.team).length + '/25'} />
         <Metric
           label="Overseas"
           value={squadOf(s, game.team).filter((p) => p.overseas).length + '/8'}
         />
-        <Metric label="Players remaining" value={s.players?.length ?? 0} />
+        <Metric label="Players Remaining" value={s.players?.length ?? 0} />
       </div>
       <nav className="flex flex-wrap gap-2">
         {[
@@ -374,7 +374,7 @@ export default function AutomaticGame({
       {tab === 'live' && game.stage === 'lobby' && (
         <section className={panel + ' space-y-4'}>
           <h2 className="flex items-center gap-2 text-xl font-bold">
-            <Users size={20} /> Franchise lobby
+            <Users size={20} /> Franchise Lobby
           </h2>
           <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-5">
             {allTeams.map((t) => (
@@ -388,7 +388,7 @@ export default function AutomaticGame({
           </div>
           {game.host ? (
             <button className={primary} disabled={busy} onClick={() => void action('start')}>
-              <Gavel size={16} /> Start automatic auction
+              <Gavel size={16} /> Start Automatic Auction
             </button>
           ) : (
             <p className="text-ink-400">Waiting for the lobby host to start.</p>
@@ -431,7 +431,7 @@ export default function AutomaticGame({
                     value={formatMoney(s.bid ?? 0)}
                   />
                   <Metric
-                    label="Your maximum legal bid"
+                    label="Your Maximum Legal Bid"
                     value={formatMoney(maxBid(s, game.team))}
                   />
                 </div>
@@ -482,7 +482,7 @@ export default function AutomaticGame({
             )}
           </section>
           <section className={panel + ' space-y-2'}>
-            <h3 className="font-bold">Live bids</h3>
+            <h3 className="font-bold">Live Bids</h3>
             {(s.lotBids ?? [])
               .slice()
               .reverse()
@@ -495,7 +495,7 @@ export default function AutomaticGame({
                   <b>{formatMoney(b.amount)}</b>
                 </div>
               ))}
-            <h3 className="mt-3 font-bold">Franchise purses</h3>
+            <h3 className="mt-3 font-bold">Franchise Purses</h3>
             {allTeams.map((t) => (
               <div className="flex justify-between text-sm" key={t}>
                 <span>
@@ -509,17 +509,17 @@ export default function AutomaticGame({
       )}
       {tab === 'live' && game.stage === 'completed' && (
         <section className={panel + ' text-center space-y-3'}>
-          <h2 className="text-3xl font-black">Auction completed</h2>
+          <h2 className="text-3xl font-black">Auction Completed</h2>
           <p className="text-ink-400">View your squad assessment and transaction history.</p>
           <button className={primary} onClick={() => setTab('results')}>
-            View results
+            View Results
           </button>
         </section>
       )}
       {tab === 'pool' && (
         <section className={panel + ' space-y-3'}>
           <div className="flex items-center justify-between">
-            <h2 className="font-bold">Available players · {game.watchlist.length} targets</h2>
+            <h2 className="font-bold">Available Players · {game.watchlist.length} Targets</h2>
             <input
               className={field}
               placeholder="Search name, role, set"
@@ -602,7 +602,7 @@ export default function AutomaticGame({
             ))}
           </select>
           <h2 className="font-bold">
-            {displayTeam} · {formatMoney(s.teams?.[displayTeam]?.purse ?? 0)} remaining
+            {displayTeam} · {formatMoney(s.teams?.[displayTeam]?.purse ?? 0)} Remaining
           </h2>
           <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
             {squadOf(s, displayTeam).map((p) => (
@@ -620,7 +620,7 @@ export default function AutomaticGame({
       {tab === 'results' && (
         <section className={panel + ' space-y-3'}>
           <h2 className="font-bold">
-            Squad assessment {game.stage !== 'completed' ? '(provisional)' : ''}
+            Squad Assessment {game.stage !== 'completed' ? '(provisional)' : ''}
           </h2>
           <p className="text-sm text-ink-400">
             Game score based on squad size, known role diversity and remaining budget. Retained
@@ -660,7 +660,7 @@ export default function AutomaticGame({
               ])
             }
           >
-            <Download size={16} /> Export results
+            <Download size={16} /> Export Results
           </button>
           <h3 className="font-bold">Transactions</h3>
           <div className="max-h-80 overflow-y-auto">

@@ -10,7 +10,7 @@ export default function ApplicationForm() {
   return (
     <form action={submit} className="account-form space-y-5">
       <label className="block font-semibold">
-        About you
+        About You
         <textarea
           name="intro"
           required
@@ -23,7 +23,7 @@ export default function ApplicationForm() {
         />
       </label>
       <label className="block font-semibold">
-        Topics of interest (optional)
+        Topics of Interest (Optional)
         <input
           name="interests"
           maxLength={500}
@@ -33,7 +33,7 @@ export default function ApplicationForm() {
         />
       </label>
       <label className="block font-semibold">
-        Writing sample (optional)
+        Writing Sample (Optional)
         <textarea
           name="sample"
           maxLength={10000}

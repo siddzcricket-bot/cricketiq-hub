@@ -345,18 +345,18 @@ export default function AuctionSetup({
     <section className={panel + ' space-y-5'}>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h2 className="text-2xl font-extrabold">Auction setup</h2>
+          <h2 className="text-2xl font-extrabold">Auction Setup</h2>
           <p className="mt-1 text-sm text-ink-400">
             Configure the auction before opening the bidding desk.
           </p>
         </div>
         {onCancel && (
           <button className={button} onClick={onCancel}>
-            Cancel edit
+            Cancel Edit
           </button>
         )}
       </div>
-      <nav aria-label="Setup progress" className="flex flex-wrap gap-2">
+      <nav aria-label="Setup Progress" className="flex flex-wrap gap-2">
         {steps.map((s, i) => (
           <button
             key={s}
@@ -412,13 +412,13 @@ export default function AuctionSetup({
           {templates.length > 0 && (
             <div className="flex flex-wrap items-end gap-2 border-t border-navy-700 pt-4">
               <label className={label + ' grow'}>
-                Saved auction template
+                Saved Auction Template
                 <select
                   className={field + ' mt-1 block w-full'}
                   value={templateId}
                   onChange={(e) => setTemplateId(e.target.value)}
                 >
-                  <option value="">Choose template</option>
+                  <option value="">Choose Template</option>
                   {templates.map((t) => (
                     <option key={t.id} value={t.id}>
                       {t.name}
@@ -434,11 +434,11 @@ export default function AuctionSetup({
                   if (t) loadTemplate(t)
                 }}
               >
-                Load template
+                Load Template
               </button>
               <ConfirmAction
-                label="Delete template"
-                title="Delete saved template?"
+                label="Delete Template"
+                title="Delete Saved Template?"
                 description="This does not affect existing auctions."
                 className={danger}
                 disabled={!templateId}
@@ -462,15 +462,15 @@ export default function AuctionSetup({
         <>
           {mode === 'ipl2027' ? (
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-              <Metric label="Max squad" value="25" />
-              <Metric label="Min squad" value="18" />
-              <Metric label="Max overseas" value="8" />
-              <Metric label="Budget unit" value="₹ lakh" />
+              <Metric label="Max Squad" value="25" />
+              <Metric label="Min Squad" value="18" />
+              <Metric label="Max Overseas" value="8" />
+              <Metric label="Budget Unit" value="₹ lakh" />
             </div>
           ) : (
             <div className={grid}>
               <label className={label}>
-                Budget unit
+                Budget Unit
                 <select
                   className={field + ' mt-1 block w-full'}
                   value={rules.unit}
@@ -482,7 +482,7 @@ export default function AuctionSetup({
                 </select>
               </label>
               <label className={label}>
-                Minimum squad (0 = none)
+                Minimum Squad (0 = None)
                 <input
                   className={field + ' mt-1 block w-full'}
                   type="number"
@@ -493,7 +493,7 @@ export default function AuctionSetup({
                 />
               </label>
               <label className={label}>
-                Maximum squad
+                Maximum Squad
                 <input
                   className={field + ' mt-1 block w-full'}
                   type="number"
@@ -504,21 +504,21 @@ export default function AuctionSetup({
                 />
               </label>
               <label className={label}>
-                Overseas eligibility
+                Overseas Eligibility
                 <select
                   className={field + ' mt-1 block w-full'}
                   value={rules.overseasMode}
                   onChange={(e) => setRule('overseasMode', e.target.value as OverseasMode)}
                 >
-                  <option value="disabled">Disabled — local auction</option>
-                  <option value="unlimited">Enabled — no limit</option>
-                  <option value="limited">Enabled — cap per team</option>
-                  <option value="local">Local players only</option>
+                  <option value="disabled">Disabled — Local Auction</option>
+                  <option value="unlimited">Enabled — No Limit</option>
+                  <option value="limited">Enabled — Cap per Team</option>
+                  <option value="local">Local Players Only</option>
                 </select>
               </label>
               {rules.overseasMode !== 'disabled' && (
                 <label className={label}>
-                  Home country
+                  Home Country
                   <input
                     className={field + ' mt-1 block w-full'}
                     value={rules.homeCountry}
@@ -528,7 +528,7 @@ export default function AuctionSetup({
               )}
               {rules.overseasMode === 'limited' && (
                 <label className={label}>
-                  Maximum overseas
+                  Maximum Overseas
                   <input
                     className={field + ' mt-1 block w-full'}
                     type="number"
@@ -540,7 +540,7 @@ export default function AuctionSetup({
                 </label>
               )}
               <label className={label}>
-                Budget reserve per required slot ({unitLabel(rules.unit)})
+                Budget Reserve per Required Slot ({unitLabel(rules.unit)})
                 <input
                   className={field + ' mt-1 block w-full'}
                   type="number"
@@ -550,13 +550,13 @@ export default function AuctionSetup({
                 />
               </label>
               <label className={label}>
-                Bid increment
+                Bid Increment
                 <select
                   className={field + ' mt-1 block w-full'}
                   value={rules.incrementMode}
                   onChange={(e) => setRule('incrementMode', e.target.value as 'fixed' | 'slabs')}
                 >
-                  <option value="fixed">Fixed increment</option>
+                  <option value="fixed">Fixed Increment</option>
                   <option value="slabs">Tiered (5 / 10 / 20 / 25 / 50)</option>
                 </select>
               </label>
@@ -576,7 +576,7 @@ export default function AuctionSetup({
           )}
           <div className={grid}>
             <label className={label}>
-              Bid timer (10–600 seconds)
+              Bid Timer (10–600 Seconds)
               <input
                 type="number"
                 min={10}
@@ -592,7 +592,7 @@ export default function AuctionSetup({
                 checked={rules.resetTimer}
                 onChange={(e) => setRule('resetTimer', e.target.checked)}
               />{' '}
-              Reset timer after every bid
+              Reset Timer After Every Bid
             </label>
             <label className="flex items-center gap-2 self-end rounded-lg border border-navy-700 p-3 text-sm">
               <input
@@ -600,7 +600,7 @@ export default function AuctionSetup({
                 checked={rules.recallEnabled}
                 onChange={(e) => setRule('recallEnabled', e.target.checked)}
               />{' '}
-              Final recall round
+              Final Recall Round
             </label>
           </div>
           {mode === 'custom' && rules.overseasMode === 'disabled' && (
@@ -613,7 +613,7 @@ export default function AuctionSetup({
       {current === 'Teams' && (
         <div className="space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h3 className="font-bold">Teams and auction purses</h3>
+            <h3 className="font-bold">Teams and Auction Purses</h3>
             <button
               className={button}
               disabled={teams.length >= 32}
@@ -629,7 +629,7 @@ export default function AuctionSetup({
                 ])
               }
             >
-              <Plus size={16} /> Add team
+              <Plus size={16} /> Add Team
             </button>
           </div>
           <p className="text-sm text-ink-400">
@@ -666,7 +666,7 @@ export default function AuctionSetup({
                 <button
                   className={danger}
                   disabled={teams.length <= 2}
-                  title="Remove team"
+                  title="Remove Team"
                   onClick={() => setTeams((old) => old.filter((_, j) => i !== j))}
                 >
                   <Trash2 size={15} />
@@ -731,7 +731,7 @@ export default function AuctionSetup({
                 <FileSpreadsheet size={16} /> Choose CSV
               </button>
               <button className={button} onClick={downloadTemplate}>
-                <Download size={16} /> Download template
+                <Download size={16} /> Download Template
               </button>
             </div>
           </div>
@@ -750,13 +750,13 @@ export default function AuctionSetup({
               </ul>
               {preview.length > 0 && (
                 <button className={button + ' mt-2'} onClick={() => setErrors([])}>
-                  Keep valid rows only
+                  Keep Valid Rows Only
                 </button>
               )}
             </Notice>
           )}
           <details className="rounded-xl border border-navy-700 bg-navy-950 p-3">
-            <summary className="font-bold">Add a player manually / retained player</summary>
+            <summary className="font-bold">Add a Player Manually / Retained Player</summary>
             {manualError && <Notice error>{manualError}</Notice>}
             <div className={grid + ' mt-3'}>
               <input
@@ -778,7 +778,7 @@ export default function AuctionSetup({
                 className={field}
                 type="number"
                 min={1}
-                aria-label="Base price"
+                aria-label="Base Price"
                 value={manual.base}
                 onChange={(e) => setManual({ ...manual, base: +e.target.value })}
               />
@@ -811,7 +811,7 @@ export default function AuctionSetup({
                 value={manual.retainedTeam}
                 onChange={(e) => setManual({ ...manual, retainedTeam: e.target.value })}
               >
-                <option value="">Auction player</option>
+                <option value="">Auction Player</option>
                 {teams.map((t, i) => (
                   <option key={i} value={t.name.trim()}>
                     Retained: {t.name}
@@ -823,33 +823,33 @@ export default function AuctionSetup({
                   className={field}
                   type="number"
                   min={0}
-                  aria-label="Retained price"
+                  aria-label="Retained Price"
                   value={manual.price}
                   onChange={(e) => setManual({ ...manual, price: +e.target.value })}
                 />
               )}
               <button className={primary} onClick={addManual}>
-                <Plus size={16} /> Add player
+                <Plus size={16} /> Add Player
               </button>
             </div>
           </details>
           {players.length > 0 && (
             <div className="flex flex-wrap items-end gap-2 rounded-xl border border-navy-700 p-3">
               <label className={label}>
-                Bulk edit set
+                Bulk Edit Set
                 <select
                   className={field + ' block'}
                   value={bulkFrom}
                   onChange={(e) => setBulkFrom(e.target.value)}
                 >
-                  <option value="">All available players</option>
+                  <option value="">All Available Players</option>
                   {sets.map((s) => (
                     <option key={s}>{s}</option>
                   ))}
                 </select>
               </label>
               <label className={label}>
-                New set
+                New Set
                 <input
                   className={field + ' block'}
                   value={bulkSet}
@@ -858,7 +858,7 @@ export default function AuctionSetup({
                 />
               </label>
               <label className={label}>
-                New base price
+                New Base Price
                 <input
                   className={field + ' block'}
                   type="number"
@@ -890,7 +890,7 @@ export default function AuctionSetup({
                   setBulkPrice('')
                 }}
               >
-                Apply to matching
+                Apply to Matching
               </button>
             </div>
           )}
@@ -917,7 +917,7 @@ export default function AuctionSetup({
                       <td className="p-2">
                         <button
                           className={danger}
-                          title="Remove player"
+                          title="Remove Player"
                           onClick={() => {
                             setPlayers((old) => old.filter((x) => x.name !== p.name))
                             setRetained((old) =>
@@ -968,12 +968,12 @@ export default function AuctionSetup({
       )}
       {current === 'Review' && (
         <div className="space-y-3">
-          <h3 className="font-bold">Review auction rules</h3>
+          <h3 className="font-bold">Review Auction Rules</h3>
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
             <Metric label="Mode" value={mode === 'ipl2027' ? 'IPL 2027' : 'Custom'} />
             <Metric label="Teams" value={mode === 'ipl2027' ? 10 : teams.length} />
             <Metric
-              label="Auction players"
+              label="Auction Players"
               value={mode === 'ipl2027' ? 'Preset' : players.length}
             />
             <Metric label="Timer" value={rules.duration + 's'} />
@@ -983,8 +983,8 @@ export default function AuctionSetup({
           </p>
           <ConfirmAction
             className={primary}
-            label="Save setup and open lobby"
-            title="Save auction configuration?"
+            label="Save Setup and Open Lobby"
+            title="Save Auction Configuration?"
             description="Review teams and players once more. No bidding starts until an authorised auctioneer starts the auction."
             disabled={busy}
             run={async () => {

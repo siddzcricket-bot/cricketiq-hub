@@ -19,7 +19,7 @@ export default function ArticlePagination({ filters, total, pageSize }: Props) {
 
   return (
     <nav
-      aria-label="Article pages"
+      aria-label="Article Pages"
       className="mt-10 flex items-center justify-center gap-4 text-sm"
     >
       {hasPrevious ? (

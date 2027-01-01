@@ -104,7 +104,7 @@ export default function ArticleForm({ article, categories, tags, selectedTagIds 
 
         <div>
           <label htmlFor="slug" className={label}>
-            URL slug {slugEdited ? '' : '(suggested from the title; you can edit it)'}
+            URL Slug {slugEdited ? '' : '(suggested from the title; you can edit it)'}
           </label>
           <input
             id="slug"
@@ -158,7 +158,7 @@ export default function ArticleForm({ article, categories, tags, selectedTagIds 
 
         <div>
           <label htmlFor="body_markdown" className={label}>
-            Article text (Markdown)
+            Article Text (Markdown)
           </label>
           <MarkdownEditor id="body_markdown" name="body_markdown" value={body} onChange={setBody} />
         </div>
@@ -185,11 +185,11 @@ export default function ArticleForm({ article, categories, tags, selectedTagIds 
             disabled={pending}
             className="w-full rounded-md border border-navy-700 px-4 py-2 font-semibold transition hover:bg-navy-800 disabled:opacity-60"
           >
-            Save as draft
+            Save as Draft
           </button>
           {article?.status !== 'published' && <div className="space-y-2 border-t border-navy-700 pt-3">
-            <label className={label}>Schedule publication (India time)<input name="scheduled_at" type="datetime-local" defaultValue={article?.scheduled_at ? new Date(Date.parse(article.scheduled_at)+19800000).toISOString().slice(0,16) : ''} className={field}/></label>
-            <button type="submit" name="status" value="scheduled" disabled={pending} className="w-full rounded border border-navy-700 px-3 py-2 font-semibold hover:border-blue-500">Schedule publication</button>
+            <label className={label}>Schedule Publication (India Time)<input name="scheduled_at" type="datetime-local" defaultValue={article?.scheduled_at ? new Date(Date.parse(article.scheduled_at)+19800000).toISOString().slice(0,16) : ''} className={field}/></label>
+            <button type="submit" name="status" value="scheduled" disabled={pending} className="w-full rounded border border-navy-700 px-3 py-2 font-semibold hover:border-blue-500">Schedule Publication</button>
             <p className="text-xs text-ink-400">Saving as draft cancels the schedule.</p>
           </div>}
           {article && <div className="flex flex-wrap gap-3 text-sm text-blue-400"><Link href={'/admin/articles/'+article.id+'/history'}>Revision history</Link><Link href={'/admin/articles/'+article.id+'/preview'}>Private preview</Link></div>}
@@ -279,7 +279,7 @@ export default function ArticleForm({ article, categories, tags, selectedTagIds 
         <div className="space-y-4 rounded-xl border border-navy-700 bg-navy-900 p-4">
           <div>
             <label htmlFor="cover_image_url" className={label}>
-              Cover image address (optional)
+              Cover Image Address (Optional)
             </label>
             <input
               id="cover_image_url"
@@ -291,7 +291,7 @@ export default function ArticleForm({ article, categories, tags, selectedTagIds 
           </div>
           <div>
             <label htmlFor="seo_title" className={label}>
-              SEO title (optional)
+              SEO Title (Optional)
             </label>
             <input
               id="seo_title"
@@ -303,7 +303,7 @@ export default function ArticleForm({ article, categories, tags, selectedTagIds 
           </div>
           <div>
             <label htmlFor="seo_description" className={label}>
-              SEO description (optional)
+              SEO Description (Optional)
             </label>
             <textarea
               id="seo_description"

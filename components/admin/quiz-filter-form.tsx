@@ -36,7 +36,7 @@ export default function QuizFilterForm({
       <input type="hidden" name="view" value={filters.view} />
       <div className="sm:col-span-2">
         <label htmlFor="q" className={label}>
-          Search questions
+          Search Questions
         </label>
         <input
           id="q"
@@ -54,7 +54,7 @@ export default function QuizFilterForm({
         </label>
         <select id="status" name="status" defaultValue={filters.status} className={field}>
           <option value="all">All</option>
-          <option value="draft">Draft / unpublished</option>
+          <option value="draft">Draft / Unpublished</option>
           <option value="published">Published</option>
         </select>
       </div>
@@ -63,7 +63,7 @@ export default function QuizFilterForm({
           Category
         </label>
         <select id="category" name="category" defaultValue={filters.category} className={field}>
-          <option value="">All categories</option>
+          <option value="">All Categories</option>
           <option value="none">Uncategorised</option>
           {categories.map((category) => (
             <option key={category.id} value={category.id}>
@@ -77,7 +77,7 @@ export default function QuizFilterForm({
           Era
         </label>
         <select id="era" name="era" defaultValue={filters.era} className={field}>
-          <option value="">All eras</option>
+          <option value="">All Eras</option>
           {ERAS.map((era) => (
             <option key={era} value={era}>
               {era}
@@ -90,7 +90,7 @@ export default function QuizFilterForm({
           Format
         </label>
         <select id="format" name="format" defaultValue={filters.format} className={field}>
-          <option value="">All formats</option>
+          <option value="">All Formats</option>
           {QUIZ_FORMATS.map((format) => (
             <option key={format.value} value={format.value}>
               {format.label}
@@ -108,7 +108,7 @@ export default function QuizFilterForm({
           defaultValue={filters.difficulty}
           className={field}
         >
-          <option value="">All difficulties</option>
+          <option value="">All Difficulties</option>
           {DIFFICULTIES.map((difficulty) => (
             <option key={difficulty.value} value={difficulty.value}>
               {difficulty.label}
@@ -136,7 +136,7 @@ export default function QuizFilterForm({
       </div>
       <div>
         <label htmlFor="batch" className={label}>
-          Import batch ID
+          Import Batch ID
         </label>
         <input
           id="batch"
@@ -158,7 +158,7 @@ export default function QuizFilterForm({
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           <div>
             <label htmlFor="fromDate" className={label}>
-              From date
+              From Date
             </label>
             <input
               id="fromDate"
@@ -170,7 +170,7 @@ export default function QuizFilterForm({
           </div>
           <div>
             <label htmlFor="fromTime" className={label}>
-              From time
+              From Time
             </label>
             <input
               id="fromTime"
@@ -183,7 +183,7 @@ export default function QuizFilterForm({
           </div>
           <div>
             <label htmlFor="toDate" className={label}>
-              To date
+              To Date
             </label>
             <input
               id="toDate"
@@ -195,7 +195,7 @@ export default function QuizFilterForm({
           </div>
           <div>
             <label htmlFor="toTime" className={label}>
-              To time (inclusive)
+              To Time (Inclusive)
             </label>
             <input
               id="toTime"
@@ -232,7 +232,7 @@ export default function QuizFilterForm({
           type="submit"
           className="rounded-md bg-blue-500 px-5 py-2 text-sm font-semibold text-white transition hover:bg-blue-400"
         >
-          Apply filters
+          Apply Filters
         </button>
         <Link
           href={filters.view === 'trash' ? '/admin/quiz?view=trash' : '/admin/quiz'}

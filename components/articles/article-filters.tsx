@@ -43,7 +43,7 @@ export default function ArticleFilters({ filters, categories, authors }: Props) 
           defaultValue={filters.category ?? ''}
           className={fieldClass}
         >
-          <option value="">All categories</option>
+          <option value="">All Categories</option>
           {categories.map((category) => (
             <option key={category.slug} value={category.slug}>
               {category.name}
@@ -62,7 +62,7 @@ export default function ArticleFilters({ filters, categories, authors }: Props) 
           defaultValue={filters.format ?? ''}
           className={fieldClass}
         >
-          <option value="">All formats</option>
+          <option value="">All Formats</option>
           {FORMAT_OPTIONS.map((option) => (
             <option key={option.value} value={option.value}>
               {option.label}
@@ -76,16 +76,16 @@ export default function ArticleFilters({ filters, categories, authors }: Props) 
           Sort
         </label>
         <select id="sort" name="sort" defaultValue={filters.sort} className={fieldClass}>
-          <option value="newest">Newest first</option>
-          <option value="oldest">Oldest first</option>
-          <option value="views">Most viewed</option>
+          <option value="newest">Newest First</option>
+          <option value="oldest">Oldest First</option>
+          <option value="views">Most Viewed</option>
         </select>
       </div>
 
       <label className="block text-sm text-ink-400">
         Author
         <select name="author" defaultValue={filters.author ?? ''} className={fieldClass}>
-          <option value="">All authors</option>
+          <option value="">All Authors</option>
           {authors.map((a) => (
             <option key={a.user_id} value={a.user_id}>
               {a.name}
@@ -106,7 +106,7 @@ export default function ArticleFilters({ filters, categories, authors }: Props) 
           type="submit"
           className="rounded-md bg-orange-500 px-5 py-2 text-sm font-semibold text-white transition hover:bg-orange-400"
         >
-          Apply filters
+          Apply Filters
         </button>
         <Link href="/articles" className="text-sm text-blue-400 hover:text-blue-300">
           Reset

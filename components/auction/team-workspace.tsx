@@ -93,18 +93,18 @@ export default function TeamWorkspace({
         </div>
         <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
           <Metric
-            label="Remaining purse"
+            label="Remaining Purse"
             value={formatMoney(purse, unit)}
             color="text-status-success"
           />
           <Metric
-            label="Squad slots left"
+            label="Squad Slots Left"
             value={slots}
             detail={squad.length + '/' + (state.maxSquad ?? 25) + ' filled'}
           />
-          <Metric label="Maximum eligible bid" value={formatMoney(maxBid(state, team), unit)} />
+          <Metric label="Maximum Eligible Bid" value={formatMoney(maxBid(state, team), unit)} />
           <Metric
-            label="Average per slot"
+            label="Average per Slot"
             value={formatMoney(slots ? Math.floor(purse / slots) : 0, unit)}
           />
         </div>
@@ -143,7 +143,7 @@ export default function TeamWorkspace({
           )}
       </section>
       <nav
-        aria-label="Team workspace tabs"
+        aria-label="Team Workspace Tabs"
         className="flex flex-wrap gap-1 rounded-xl border border-navy-700 bg-navy-900 p-2"
       >
         {['Squad', 'Watchlist', 'Playing XI', 'Budget plan', 'Discussion', 'Staff'].map((t) => (
@@ -160,7 +160,7 @@ export default function TeamWorkspace({
       {tab === 'Squad' && (
         <section className={panel + ' space-y-3'}>
           <div className="flex flex-wrap justify-between gap-2">
-            <h3 className="text-lg font-bold">My squad</h3>
+            <h3 className="text-lg font-bold">My Squad</h3>
             <button
               className={button}
               onClick={() =>
@@ -170,7 +170,7 @@ export default function TeamWorkspace({
                 ])
               }
             >
-              <Download size={15} /> Export squad
+              <Download size={15} /> Export Squad
             </button>
           </div>
           <div className="grid gap-3 md:grid-cols-2">
@@ -208,7 +208,7 @@ export default function TeamWorkspace({
       {tab === 'Watchlist' && (
         <section className={panel + ' space-y-3'}>
           <h3 className="flex gap-2 items-center text-lg font-bold">
-            <Star size={20} /> Private player watchlist
+            <Star size={20} /> Private Player Watchlist
           </h3>
           <p className="text-sm text-ink-400">
             Target prices are private guidance, not public bids.
@@ -229,15 +229,15 @@ export default function TeamWorkspace({
                 value={priority}
                 onChange={(e) => setPriority(e.target.value as Watch['priority'])}
               >
-                <option value="high">High priority</option>
-                <option value="medium">Medium priority</option>
-                <option value="low">Low priority</option>
+                <option value="high">High Priority</option>
+                <option value="medium">Medium Priority</option>
+                <option value="low">Low Priority</option>
               </select>
               <input
                 className={field}
                 type="number"
                 min={0}
-                aria-label="Private target price"
+                aria-label="Private Target Price"
                 value={target}
                 onChange={(e) => setTarget(+e.target.value)}
               />
@@ -246,7 +246,7 @@ export default function TeamWorkspace({
                 disabled={busy || !selected}
                 onClick={() => void teamAct('watch', { player: selected, priority, target })}
               >
-                Save target
+                Save Target
               </button>
             </div>
           )}
@@ -312,17 +312,17 @@ export default function TeamWorkspace({
               disabled={busy}
               onClick={() => void teamAct('lineup', { players: validLineup })}
             >
-              Save playing XI
+              Save Playing XI
             </button>
           )}
           <button className={button} onClick={() => setLineup(data.lineup ?? [])}>
-            Refresh saved XI
+            Refresh Saved XI
           </button>
         </section>
       )}
       {tab === 'Budget plan' && (
         <section className={panel + ' space-y-3'}>
-          <h3 className="text-lg font-bold">Role-based budget allocation</h3>
+          <h3 className="text-lg font-bold">Role-based Budget Allocation</h3>
           <p className="text-sm text-ink-400">
             Remaining: {formatMoney(purse, unit)} · Allocated: {formatMoney(allocated, unit)} ·
             Unallocated: {formatMoney(Math.max(0, purse - allocated), unit)}
@@ -351,18 +351,18 @@ export default function TeamWorkspace({
               disabled={busy || allocated > purse}
               onClick={() => void teamAct('allocations', { allocations })}
             >
-              Save budget plan
+              Save Budget Plan
             </button>
           )}
           <button className={button} onClick={() => setAllocations(data.allocations ?? {})}>
-            Load saved plan
+            Load Saved Plan
           </button>
         </section>
       )}
       {tab === 'Discussion' && (
         <div className="grid gap-3 lg:grid-cols-2">
           <section className={panel + ' space-y-3'}>
-            <h3 className="text-lg font-bold">Team discussion</h3>
+            <h3 className="text-lg font-bold">Team Discussion</h3>
             <div className="max-h-80 space-y-2 overflow-auto">
               {(data.messages ?? []).map((m, i) => (
                 <div key={i} className="rounded-lg bg-navy-950 p-3">
@@ -387,11 +387,11 @@ export default function TeamWorkspace({
               disabled={busy || !message.trim()}
               onClick={() => void postMessage()}
             >
-              <Send size={15} /> Send message
+              <Send size={15} /> Send Message
             </button>
           </section>
           <section className={panel + ' space-y-3'}>
-            <h3 className="text-lg font-bold">Bid recommendations</h3>
+            <h3 className="text-lg font-bold">Bid Recommendations</h3>
             <p className="text-sm text-ink-400">Suggestions do not place a public bid.</p>
             {state.lot && (
               <div className="grid gap-2 rounded-xl border border-navy-700 p-3">
@@ -421,7 +421,7 @@ export default function TeamWorkspace({
                     }
                   }}
                 >
-                  Suggest bid
+                  Suggest Bid
                 </button>
               </div>
             )}
@@ -440,9 +440,9 @@ export default function TeamWorkspace({
                     <p className="mt-1 break-words text-sm">{s.message}</p>
                     {canBid && state.lot?.name === s.player && (
                       <ConfirmAction
-                        label="Place suggested bid"
+                        label="Place Suggested Bid"
                         className={primary + ' mt-2'}
-                        title="Place official bid?"
+                        title="Place Official Bid?"
                         description={
                           'Bid ' +
                           formatMoney(s.amount, unit) +
@@ -470,7 +470,7 @@ export default function TeamWorkspace({
           <ReclaimControls snapshot={snapshot} act={act} busy={busy} />
           <section className={panel + ' space-y-3'}>
             <h3 className="flex gap-2 items-center text-lg font-bold">
-              <Users size={20} /> Team staff and privileges
+              <Users size={20} /> Team Staff and Privileges
             </h3>
             <p className="text-sm text-ink-400">
               Owners and coaches can delegate eligible roles and transfer bidding power to
@@ -495,13 +495,13 @@ export default function TeamWorkspace({
             {hasPermission(snapshot, 'team_staff') && (
               <div className="flex flex-wrap items-end gap-2">
                 <label className="text-xs text-ink-400">
-                  Change staff role
+                  Change Staff Role
                   <select
                     className={field + ' block'}
                     value={staffId}
                     onChange={(e) => setStaffId(e.target.value)}
                   >
-                    <option value="">Choose staff</option>
+                    <option value="">Choose Staff</option>
                     {(snapshot.roster ?? [])
                       .filter(
                         (m) =>
@@ -530,7 +530,7 @@ export default function TeamWorkspace({
                   disabled={busy || !staffId}
                   onClick={() => void act('team_role', { user_id: staffId, role: staffRole })}
                 >
-                  Update role
+                  Update Role
                 </button>
               </div>
             )}

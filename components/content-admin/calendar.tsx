@@ -11,7 +11,7 @@ export default function CalendarCoverage({ summary }: { summary: CmsSummary }) {
     <section className={panel + ' space-y-4'}>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h2 className="text-xl font-bold flex items-center gap-2">
-          <CalendarDays size={20} /> Annual event coverage
+          <CalendarDays size={20} /> Annual Event Coverage
         </h2>
         <Link
           prefetch={false}
@@ -19,12 +19,12 @@ export default function CalendarCoverage({ summary }: { summary: CmsSummary }) {
           className={button}
           href="/admin/history/export?coverage=missing"
         >
-          Export missing dates
+          Export Missing Dates
         </Link>
       </div>
       <div className="grid grid-cols-3 gap-2">
-        <Metric label="Days covered" value={covered + '/366'} color="text-status-success" />
-        <Metric label="Missing days" value={366 - covered} color="text-status-error" />
+        <Metric label="Days Covered" value={covered + '/366'} color="text-status-success" />
+        <Metric label="Missing Days" value={366 - covered} color="text-status-error" />
         <Metric label="Coverage" value={((covered / 366) * 100).toFixed(1) + '%'} />
       </div>
       <p className="text-xs text-ink-400">

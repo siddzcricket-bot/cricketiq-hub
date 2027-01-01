@@ -25,12 +25,12 @@ async function Content({
   const href = (n: number) => '/admin/tags?' + new URLSearchParams({ q, sort, page: String(n) })
   return (
     <div className="space-y-4">
-      <h1 className="text-3xl font-black">Article tags</h1>
-      <Metric label="Matching tags" value={count ?? 0} />
+      <h1 className="text-3xl font-black">Article Tags</h1>
+      <Metric label="Matching Tags" value={count ?? 0} />
       <form action={manageTag} className={panel + ' flex flex-wrap gap-2'}>
         <input name="name" placeholder="Tag name" className={field} required />
         <input name="slug" placeholder="tag-slug" className={field} required />
-        <button className={primary}>Add tag</button>
+        <button className={primary}>Add Tag</button>
       </form>
       <form className={panel + ' flex flex-wrap gap-2'}>
         <input name="q" defaultValue={q} placeholder="Search tags" className={field} />

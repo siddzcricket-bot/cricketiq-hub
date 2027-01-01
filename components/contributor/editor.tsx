@@ -194,7 +194,7 @@ export default function Editor({
     <div className="space-y-4">
       <div className="flex flex-wrap justify-between gap-2">
         <div>
-          <h1 className="text-3xl font-black">Article editor</h1>
+          <h1 className="text-3xl font-black">Article Editor</h1>
           <p className="text-ink-400 capitalize">
             {status === 'approved' ? 'Published' : status.replaceAll('_', ' ')} ·{' '}
             {autosaving ? 'Saving draft…' : message || (isAdmin ? 'Direct publishing' : 'Editorial approval required')}
@@ -250,7 +250,7 @@ export default function Editor({
             />
           </label>
           <label className="block text-sm">
-            URL slug
+            URL Slug
             <input
               className={field + ' mt-1 block w-full'}
               readOnly={!!submission?.article_id}
@@ -299,7 +299,7 @@ export default function Editor({
           </div>
           <div>
             <label htmlFor="contributor-body" className="block mb-1 text-sm">
-              Article body
+              Article Body
             </label>
             <MarkdownEditor
               id="contributor-body"
@@ -308,7 +308,7 @@ export default function Editor({
             />
           </div>
           <label className="block text-sm">
-            Cover image URL
+            Cover Image URL
             <input
               className={field + ' mt-1 block w-full'}
               value={c.cover_image_url ?? ''}
@@ -316,7 +316,7 @@ export default function Editor({
             />
           </label>
           <label className="block text-sm">
-            Or upload a cover image
+            Or Upload a Cover Image
             <input
               type="file"
               accept="image/jpeg,image/png,image/webp"
@@ -350,7 +350,7 @@ export default function Editor({
             </div>
           </div>
           <label className="block text-sm">
-            SEO title
+            SEO Title
             <input
               className={field + ' mt-1 block w-full'}
               maxLength={200}
@@ -359,7 +359,7 @@ export default function Editor({
             />
           </label>
           <label className="block text-sm">
-            SEO description
+            SEO Description
             <textarea
               className={field + ' mt-1 block w-full'}
               maxLength={500}
@@ -386,7 +386,7 @@ export default function Editor({
         <div className="flex flex-wrap gap-2">
           {!locked && (
             <button className={button} disabled={busy || autosaving} onClick={() => void save('draft')}>
-              Save draft
+              Save Draft
             </button>
           )}
           <button

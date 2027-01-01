@@ -90,7 +90,7 @@ export default function Page() {
       <Link href="/admin" className="text-blue-400 cricket-inline-action">
         ← Admin dashboard
       </Link>
-      <h1 className="text-3xl font-black">Content quality</h1>
+      <h1 className="text-3xl font-black">Content Quality</h1>
       <p className="text-ink-400">Find gaps, drafts and import issues without modifying content.</p>
       <Suspense fallback={<p>Checking content quality…</p>}>
         <Content />

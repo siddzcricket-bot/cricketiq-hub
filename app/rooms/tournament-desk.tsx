@@ -45,7 +45,7 @@ export default function TournamentDesk({
     <div className="space-y-4">
       {host && (
         <section className={panel + ' space-y-2'}>
-          <h2 className="font-bold">Tournament fixtures</h2>
+          <h2 className="font-bold">Tournament Fixtures</h2>
           <textarea
             className={field + ' block w-full'}
             placeholder="Team names, one per line"
@@ -66,16 +66,16 @@ export default function TournamentDesk({
           </label>
           {matches.length ? (
             <ConfirmAction
-              label="Replace fixtures"
+              label="Replace Fixtures"
               className={button}
-              title="Replace fixtures?"
+              title="Replace Fixtures?"
               description="Existing results will be replaced."
               disabled={busy}
               run={generate}
             />
           ) : (
             <button className={primary} disabled={busy} onClick={() => void generate()}>
-              Generate fixtures
+              Generate Fixtures
             </button>
           )}
         </section>
@@ -107,7 +107,7 @@ export default function TournamentDesk({
       {matches.map((m) => (
         <section key={m.id} className={panel}>
           <h3 className="font-bold">
-            {m.home} vs {m.away}
+            {m.home} Vs {m.away}
           </h3>
           <p className="text-sm text-ink-400">
             {m.date} {m.venue} · {m.status}
@@ -163,12 +163,12 @@ export default function TournamentDesk({
                   />
                   <input required name={k + 'o'} placeholder="Overs" className={field} />
                   <label>
-                    <input type="checkbox" name={k + 'a'} /> All out
+                    <input type="checkbox" name={k + 'a'} /> All Out
                   </label>
                 </div>
               ))}
               <button className={primary} disabled={busy}>
-                Save result
+                Save Result
               </button>
             </form>
           )}

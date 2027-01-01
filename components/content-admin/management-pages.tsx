@@ -62,7 +62,7 @@ export async function ImportHistory({ kind, db, p }: { kind: Kind; db: Db; p: Ra
     <div className="space-y-3">
       {batch && (
         <Link href={base(kind) + '/imports'} className={button}>
-          All imports
+          All Imports
         </Link>
       )}
       {batches.map(({ b, rows, active }) => (
@@ -79,7 +79,7 @@ export async function ImportHistory({ kind, db, p }: { kind: Kind; db: Db; p: Ra
               </p>
             </div>
             <Link className={button} href={base(kind) + '?batch=' + b.id}>
-              Manage batch
+              Manage Batch
             </Link>
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
@@ -90,7 +90,7 @@ export async function ImportHistory({ kind, db, p }: { kind: Kind; db: Db; p: Ra
               value={rows.filter((r) => r.outcome === 'duplicate').length}
             />
             <Metric
-              label="Invalid / failed"
+              label="Invalid / Failed"
               value={rows.filter((r) => ['invalid', 'failed'].includes(r.outcome)).length}
             />
           </div>
@@ -108,7 +108,7 @@ export async function ImportHistory({ kind, db, p }: { kind: Kind; db: Db; p: Ra
           </div>
           <details>
             <summary className="cursor-pointer text-sm font-semibold">
-              View row receipts ({rows.length})
+              View Row Receipts ({rows.length})
             </summary>
             <div className="mt-2 max-h-80 overflow-auto">
               <table className="w-full text-left text-sm">
@@ -172,7 +172,7 @@ export async function Activity({ kind, db, p }: { kind: Kind; db: Db; p: RawPara
   if (error) throw Error(error.message)
   return (
     <section className={panel + ' space-y-3'}>
-      <h2 className="font-bold">Admin activity log</h2>
+      <h2 className="font-bold">Admin Activity Log</h2>
       {((data ?? []) as ActivityRow[]).map((r) => (
         <div className="border-b border-navy-700 pb-3" key={r.id}>
           <p className="font-semibold">
@@ -182,7 +182,7 @@ export async function Activity({ kind, db, p }: { kind: Kind; db: Db; p: RawPara
             {r.actor_name ?? 'Admin'} · {istDate(r.created_at)} · {istTime(r.created_at)}
           </p>
           <details>
-            <summary className="cursor-pointer text-xs">Action details</summary>
+            <summary className="cursor-pointer text-xs">Action Details</summary>
             <pre className="whitespace-pre-wrap text-xs overflow-auto">
               {JSON.stringify(r.details, null, 2)}
             </pre>
@@ -212,7 +212,7 @@ export async function Duplicates({ kind, db }: { kind: Kind; db: Db }) {
   if (error) throw Error(error.message)
   return (
     <section className={panel + ' space-y-3'}>
-      <h2 className="font-bold">Possible duplicates</h2>
+      <h2 className="font-bold">Possible Duplicates</h2>
       <p className="text-sm text-ink-400">
         {kind === 'guess'
           ? 'Identical player + hint pairs are blocked on import. Distinct hints for the same player are allowed. This review compares punctuation-normalized hints only within each player identity.'
@@ -247,7 +247,7 @@ export async function Duplicates({ kind, db }: { kind: Kind; db: Db }) {
         <p className="text-status-success">No normalized duplicate groups found.</p>
       )}
       <Link className={button} href={base(kind) + '/imports'}>
-        Review import duplicate receipts
+        Review Import Duplicate Receipts
       </Link>
     </section>
   )

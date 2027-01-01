@@ -27,7 +27,7 @@ export default function Page() {
         >
           <ArrowLeft size={15} /> All questions
         </Link>
-        <h1 className="text-3xl font-extrabold tracking-tight">Bulk quiz import</h1>
+        <h1 className="text-3xl font-extrabold tracking-tight">Bulk Quiz Import</h1>
         <p className="mt-2 text-sm text-ink-400">
           Upload your question bank, review validation results and choose when to publish.
         </p>

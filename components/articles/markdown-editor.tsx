@@ -32,7 +32,7 @@ export default function MarkdownEditor({ id, name, value: storedValue, onChange:
     const timer=setTimeout(()=>{fetch('/api/articles/link-suggestions?q='+encodeURIComponent(linkText.trim()),{signal:controller.signal}).then(r=>r.ok?r.json():[]).then(setSuggestions).catch(()=>{})},400)
     return ()=>{clearTimeout(timer);controller.abort()}
   },[link,linkText])
-  const [block, setBlock] = useState<string | null>(null)
+  const [block, setBlock] = useState(false)
   const [fullscreen, setFullscreen] = useState(false)
   const [find, setFind] = useState(false)
   const [search, setSearch] = useState('')
@@ -110,7 +110,7 @@ export default function MarkdownEditor({ id, name, value: storedValue, onChange:
   return (
     <div className={(fullscreen ? "fixed inset-2 z-50 overflow-auto " : "overflow-hidden ") + "rounded-xl border border-navy-700 bg-navy-950"}>
       <div className="flex flex-wrap gap-1.5 border-b border-navy-700 bg-navy-900 p-2">
-        <button type="button" className={button} onClick={()=>setVisual(true)}>Visual editor</button>
+        <button type="button" className={button} onClick={()=>setVisual(true)}>Visual Editor</button>
         <fieldset disabled={preview} className="contents disabled:opacity-50">
           <button
             type="button"
@@ -124,7 +124,7 @@ export default function MarkdownEditor({ id, name, value: storedValue, onChange:
             className={button}
             onClick={() => format('### ', '', 'Mini title', true)}
           >
-            <Heading3 size={15} /> Mini title
+            <Heading3 size={15} /> Mini Title
           </button>
           <button type="button" className={button} onClick={() => format('**', '**', 'Bold text')}>
             <Bold size={15} /> Bold
@@ -149,18 +149,17 @@ export default function MarkdownEditor({ id, name, value: storedValue, onChange:
           <button
             type="button"
             className={button}
-            onClick={() => { remember(); setLinkText(value.slice(selection.current.start, selection.current.end)); setLinkUrl(''); setSuggestions([]); setLink(true); setSocial(null); setBlock(null); setError('') }}
+            onClick={() => { remember(); setLinkText(value.slice(selection.current.start, selection.current.end)); setLinkUrl(''); setSuggestions([]); setLink(true); setSocial(null); setBlock(false); setError('') }}
           >
             <Link2 size={15} /> Link
           </button>
-          <button type="button" className={button} onClick={()=>format('1. ', '', 'List item', true)}>Numbered list</button>
+          <button type="button" className={button} onClick={()=>format('1. ', '', 'List item', true)}>Numbered List</button>
           <button type="button" className={button} onClick={()=>{remember();replace('\n\n---\n\n',selection.current.start,selection.current.end)}}>Separator</button>
           <button type="button" className={button} onClick={()=>{remember();replace('\n\n[[toc]]\n\n',selection.current.start,selection.current.end)}}>Contents</button>
-          <button type="button" className={button} onClick={()=>{remember();setBlock('Game');setLink(false);setSocial(null)}}>+ Content block</button>
-          <button type="button" className={button} onClick={()=>{remember();setBlock('Table');setLink(false);setSocial(null);setError('')}}>+ Table</button>
+          <button type="button" className={button} onClick={()=>{remember();setBlock(true);setLink(false);setSocial(null)}}>+ Content Block</button>
           <button type="button" className={button} disabled={!undo.length} onClick={()=>{setRedo(r=>[value,...r]);onChange(undo[undo.length-1]);setUndo(u=>u.slice(0,-1))}}>Undo</button>
           <button type="button" className={button} disabled={!redo.length} onClick={()=>{setUndo(u=>[...u,value]);onChange(redo[0]);setRedo(r=>r.slice(1))}}>Redo</button>
-          <button type="button" className={button} onClick={()=>setFind(!find)}>Find / replace</button>
+          <button type="button" className={button} onClick={()=>setFind(!find)}>Find / Replace</button>
           {(['X', 'Facebook', 'Instagram', 'Embed'] as const).map((platform) => (
             <button
               key={platform}
@@ -168,7 +167,7 @@ export default function MarkdownEditor({ id, name, value: storedValue, onChange:
               className={button}
               onClick={() => {
                 remember()
-                setLink(false); setBlock(null)
+                setLink(false); setBlock(false)
                 setSocial(platform)
                 setSnippet('')
                 setError('')
@@ -194,14 +193,14 @@ export default function MarkdownEditor({ id, name, value: storedValue, onChange:
       </div>
       <div className="flex justify-end border-b border-navy-700 p-1"><button type="button" className={button} onClick={()=>setFullscreen(!fullscreen)}>{fullscreen?'Exit fullscreen':'Fullscreen'}</button></div>
       {link && <div className="space-y-2 border-b border-navy-700 p-3">
-        <label className="block text-sm">Linked words<input className="w-full rounded border border-navy-700 bg-navy-950 p-2" value={linkText} onChange={e=>setLinkText(e.target.value)}/></label>
+        <label className="block text-sm">Linked Words<input className="w-full rounded border border-navy-700 bg-navy-950 p-2" value={linkText} onChange={e=>setLinkText(e.target.value)}/></label>
         <label className="block text-sm">Destination URL<input className="w-full rounded border border-navy-700 bg-navy-950 p-2" placeholder="/articles/article-slug or https://..." value={linkUrl} onChange={e=>setLinkUrl(e.target.value)}/></label>
         <div className="flex flex-wrap gap-2">{['/articles','/quiz','/games','/calculators','/history'].map(path=><button type="button" key={path} className={button} onClick={()=>setLinkUrl(path)}>{path}</button>)}</div>
         {linkText.trim().length>=3 && suggestions.length>0 && <div className="space-y-1"><p className="text-xs text-ink-400">Matching published articles</p>{suggestions.map(a=><button key={a.slug} type="button" className={button+" block w-full text-left"} onClick={()=>setLinkUrl("/articles/"+a.slug)}>{a.title}</button>)}</div>}
-        <button type="button" className={button} onClick={()=>{const url=safeArticleUrl(linkUrl);if(!url||!linkText.trim()){setError('Enter linked words and a valid HTTP(S) or internal URL.');return}const label=linkText.replace(/[\\\[\]]/g,'\\$&');if(replace('['+label+'](<'+url+'>)',selection.current.start,selection.current.end))setLink(false)}}>Insert link</button> <button type="button" className={button} onClick={()=>{setLink(false);setError('')}}>Cancel</button>
+        <button type="button" className={button} onClick={()=>{const url=safeArticleUrl(linkUrl);if(!url||!linkText.trim()){setError('Enter linked words and a valid HTTP(S) or internal URL.');return}const label=linkText.replace(/[\\\[\]]/g,'\\$&');if(replace('['+label+'](<'+url+'>)',selection.current.start,selection.current.end))setLink(false)}}>Insert Link</button> <button type="button" className={button} onClick={()=>{setLink(false);setError('')}}>Cancel</button>
       </div>}
-      {block && <BlockInsert initialKind={block ?? 'Game'} close={()=>setBlock(null)} insert={marker=>{if(replace('\n\n'+marker+'\n\n',selection.current.start,selection.current.end))setBlock(null)}}/>}
-      {find && <div className="flex flex-wrap gap-2 p-3"><input className="rounded border border-navy-700 bg-navy-950 p-2" placeholder="Find text" value={search} onChange={e=>setSearch(e.target.value)}/><input className="rounded border border-navy-700 bg-navy-950 p-2" placeholder="Replace with" value={replacement} onChange={e=>setReplacement(e.target.value)}/><button type="button" className={button} disabled={!search} onClick={()=>{const next=value.split(search).join(replacement);if(next.length<=maxLength)change(next);else setError('Replacement exceeds article length.')}}>Replace all</button></div>}
+      {block && <BlockInsert close={()=>setBlock(false)} insert={marker=>{if(replace('\n\n'+marker+'\n\n',selection.current.start,selection.current.end))setBlock(false)}}/>}
+      {find && <div className="flex flex-wrap gap-2 p-3"><input className="rounded border border-navy-700 bg-navy-950 p-2" placeholder="Find text" value={search} onChange={e=>setSearch(e.target.value)}/><input className="rounded border border-navy-700 bg-navy-950 p-2" placeholder="Replace with" value={replacement} onChange={e=>setReplacement(e.target.value)}/><button type="button" className={button} disabled={!search} onClick={()=>{const next=value.split(search).join(replacement);if(next.length<=maxLength)change(next);else setError('Replacement exceeds article length.')}}>Replace All</button></div>}
       {social && (
         <div className="space-y-2 border-b border-navy-700 bg-navy-900 p-3">
           <label htmlFor={id + '-embed'} className="block font-semibold text-sm">

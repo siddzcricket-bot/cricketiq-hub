@@ -75,7 +75,7 @@ async function Content({
   return (
     <div className="space-y-4">
       <header>
-        <h1 className="text-3xl font-black">Editorial moderation</h1>
+        <h1 className="text-3xl font-black">Editorial Moderation</h1>
         <p className="text-ink-400">
           {pending.count ?? 0} access requests · {waiting.count ?? 0} articles awaiting review
         </p>
@@ -126,7 +126,7 @@ async function Content({
             <p className="text-sm text-ink-400">Interests: {x.interests || '—'}</p>
             {x.sample && (
               <details>
-                <summary>Sample writing</summary>
+                <summary>Sample Writing</summary>
                 <p className="whitespace-pre-wrap text-sm">{x.sample}</p>
               </details>
             )}
@@ -182,7 +182,7 @@ async function Content({
             </div>
             <p>{x.content.summary}</p>
             <details className="rounded border border-navy-700 p-3">
-              <summary className="font-semibold">Read revision</summary>
+              <summary className="font-semibold">Read Revision</summary>
               <div className="mt-3">
                 <ArticleBody markdown={x.content.body_markdown ?? ''} />
               </div>
@@ -196,7 +196,7 @@ async function Content({
                 <input type="hidden" name="id" value={x.id} />
                 <input type="hidden" name="version" value={x.version} />
                 <label className="block text-sm">
-                  Review feedback
+                  Review Feedback
                   <textarea name="feedback" className={field + ' block w-full'} />
                 </label>
                 <div className="flex flex-wrap gap-2">

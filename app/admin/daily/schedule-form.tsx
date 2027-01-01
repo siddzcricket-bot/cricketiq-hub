@@ -14,10 +14,10 @@ export default function ScheduleForm({
   const [manual, setManual] = useState(false)
   return (
     <form action={action} className={panel + ' space-y-4'}>
-      <h2 className="text-xl font-bold">Schedule or override an upcoming challenge</h2>
+      <h2 className="text-xl font-bold">Schedule or Override an Upcoming Challenge</h2>
       <div className="grid sm:grid-cols-3 gap-3">
         <label>
-          Challenge date (IST)
+          Challenge Date (IST)
           <input
             name="date"
             required
@@ -28,9 +28,9 @@ export default function ScheduleForm({
           />
         </label>
         <label>
-          Question category
+          Question Category
           <select name="category" className={field + ' block w-full'} disabled={manual}>
-            <option value="">All categories</option>
+            <option value="">All Categories</option>
             {categories.map((c) => (
               <option key={c.id} value={c.id}>
                 {c.name} (#{c.id})
@@ -52,11 +52,11 @@ export default function ScheduleForm({
       </div>
       <label className="flex gap-2">
         <input type="checkbox" checked={manual} onChange={(e) => setManual(e.target.checked)} />{' '}
-        Manually select ten quiz question IDs
+        Manually Select Ten Quiz Question IDs
       </label>
       {manual && (
         <label className="block">
-          Question IDs (comma or space separated)
+          Question IDs (Comma or Space Separated)
           <textarea
             name="question_ids"
             required

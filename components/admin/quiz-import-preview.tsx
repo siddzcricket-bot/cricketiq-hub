@@ -72,7 +72,7 @@ export default function QuizImportPreview({
     <section className="overflow-hidden rounded-xl border border-navy-700 bg-navy-900">
       <div className="flex flex-wrap items-start justify-between gap-3 p-5">
         <div>
-          <h2 className="text-lg font-bold">Question preview</h2>
+          <h2 className="text-lg font-bold">Question Preview</h2>
           <p className="mt-1 text-sm text-ink-400">
             Expand a question to inspect its answer, options and explanation.
           </p>
@@ -81,7 +81,7 @@ export default function QuizImportPreview({
           <Search size={17} className="pointer-events-none absolute left-3 top-3 text-ink-400" />
           <input
             type="search"
-            aria-label="Search imported question rows"
+            aria-label="Search Imported Question Rows"
             value={search}
             onChange={(event) => {
               setSearch(event.target.value)
@@ -119,7 +119,7 @@ export default function QuizImportPreview({
             <thead className="bg-navy-800/65 text-xs text-ink-400">
               <tr>
                 <th scope="col" className="w-20 px-5 py-3 font-semibold">
-                  CSV line
+                  CSV Line
                 </th>
                 <th scope="col" className="px-4 py-3 font-semibold">
                   Question
@@ -128,7 +128,7 @@ export default function QuizImportPreview({
                   Classification
                 </th>
                 <th scope="col" className="w-64 px-4 py-3 font-semibold">
-                  Validation / import status
+                  Validation / Import Status
                 </th>
               </tr>
             </thead>

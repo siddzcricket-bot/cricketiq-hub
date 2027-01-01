@@ -95,15 +95,15 @@ async function Content({
           <input type="date" name="to" className={field + ' block'} defaultValue={to} />
         </label>
         <label>
-          Question search
+          Question Search
           <input name="search" className={field + ' block'} defaultValue={p.search ?? ''} />
         </label>
         <label>
-          Question sort
+          Question Sort
           <select className={field + ' block'} name="sort" defaultValue={p.sort ?? 'low'}>
-            <option value="low">Lowest accuracy</option>
-            <option value="high">Highest accuracy</option>
-            <option value="most">Most attempts</option>
+            <option value="low">Lowest Accuracy</option>
+            <option value="high">Highest Accuracy</option>
+            <option value="most">Most Attempts</option>
           </select>
         </label>
         <button className={primary}>Apply</button>
@@ -125,7 +125,7 @@ async function Content({
       ))}
       <div className="grid gap-4 lg:grid-cols-2">
         <section className={panel + ' space-y-3'}>
-          <h2 className="font-bold">Quiz category reach</h2>
+          <h2 className="font-bold">Quiz Category Reach</h2>
           {d.categories.map((r, i) => (
             <div key={i} className="space-y-1">
               <div className="flex justify-between text-sm">
@@ -142,7 +142,7 @@ async function Content({
           {!d.categories.length && <p className="text-ink-400">No data in this period.</p>}
         </section>
         <section className={panel + ' space-y-3'}>
-          <h2 className="font-bold">Popular Guess modes</h2>
+          <h2 className="font-bold">Popular Guess Modes</h2>
           {d.guessCategories.map((r, i) => (
             <div key={i} className="flex justify-between border-b border-navy-700 p-2">
               <span>
@@ -155,7 +155,7 @@ async function Content({
         </section>
       </div>
       <section className={panel + ' space-y-3'}>
-        <h2 className="font-bold">Question accuracy review</h2>
+        <h2 className="font-bold">Question Accuracy Review</h2>
         <p className="text-xs text-ink-400">
           Up to 30 lowest-accuracy questions in this period; search and sort within the results.
           Low-attempt questions may be noisy.
@@ -190,7 +190,7 @@ async function Content({
         {!questions.length && <p className="text-ink-400">No matching results.</p>}
       </section>
       <section className={panel + ' space-y-3'}>
-        <h2 className="font-bold">Player hint usage</h2>
+        <h2 className="font-bold">Player Hint Usage</h2>
         <div className="overflow-auto">
           <table className="w-full text-left text-sm">
             <thead>
@@ -198,7 +198,7 @@ async function Content({
                 <th>Player</th>
                 <th>Country</th>
                 <th>Responses</th>
-                <th>Mean hints</th>
+                <th>Mean Hints</th>
               </tr>
             </thead>
             <tbody>

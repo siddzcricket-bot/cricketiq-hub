@@ -42,14 +42,14 @@ async function Content({
         <input
           type="date"
           name="date"
-          aria-label="Choose date"
+          aria-label="Choose Date"
           defaultValue={date}
           className={field}
         />
         {all && <input type="hidden" name="all" value="1" />}
         <input name="q" placeholder="Search events" defaultValue={q} className={field} />
         <select name="category" defaultValue={category} className={field}>
-          <option value="">All categories</option>
+          <option value="">All Categories</option>
           {HISTORY_CATEGORIES.map((c) => (
             <option key={c}>{c}</option>
           ))}
@@ -59,7 +59,7 @@ async function Content({
           Today
         </Link>
         <Link href="/history?all=1" className={button}>
-          All events
+          All Events
         </Link>
       </form>
       <h2 className="text-xl font-bold">

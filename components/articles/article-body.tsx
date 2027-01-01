@@ -16,7 +16,7 @@ export default function ArticleBody({ markdown, promoteGames = false }: { markdo
   return (
     <div className="space-y-5 text-lg leading-relaxed text-ink-100">
       {blocks.map((block, index) =>
-        'toc' in block ? (<nav key={index} aria-label="Article contents" className="rounded-xl border border-navy-700 p-4"><h2 className="font-bold">Contents</h2><ul className="list-disc pl-6 text-sm">{headings.map((h,i)=><li key={ids[i]}><a href={'#'+ids[i]} className="text-blue-400">{h}</a></li>)}</ul></nav>) : 'content' in block ? <EditorialBlockView key={index} block={block.content} /> : 'post' in block ? (
+        'toc' in block ? (<nav key={index} aria-label="Article Contents" className="rounded-xl border border-navy-700 p-4"><h2 className="font-bold">Contents</h2><ul className="list-disc pl-6 text-sm">{headings.map((h,i)=><li key={ids[i]}><a href={'#'+ids[i]} className="text-blue-400">{h}</a></li>)}</ul></nav>) : 'content' in block ? <EditorialBlockView key={index} block={block.content} /> : 'post' in block ? (
           <SocialPostEmbed key={index + block.post.url} post={block.post} />
         ) : (
           <div key={index} className="space-y-5">

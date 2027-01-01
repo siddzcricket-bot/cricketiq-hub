@@ -112,7 +112,7 @@ export default function GuessGame({ players }: { players: GuessPlayer[] }) {
 
       {!questions.length ? (
         <section className={panel + ' space-y-4'}>
-          <h2 className="text-xl font-bold">Choose your challenge</h2>
+          <h2 className="text-xl font-bold">Choose Your Challenge</h2>
           <div className="grid gap-3 sm:grid-cols-2">
             <label className="space-y-1">
               <span>Challenge mode</span>
@@ -121,9 +121,9 @@ export default function GuessGame({ players }: { players: GuessPlayer[] }) {
                 value={mode}
                 onChange={(event) => setMode(event.target.value as 'random' | Category)}
               >
-                <option value="random">Random — all players</option>
-                <option value="country">Random by country</option>
-                <option value="era">Random by era</option>
+                <option value="random">Random — All Players</option>
+                <option value="country">Random by Country</option>
+                <option value="era">Random by Era</option>
               </select>
             </label>
             {categories
@@ -138,7 +138,7 @@ export default function GuessGame({ players }: { players: GuessPlayer[] }) {
                       setFilters((previous) => ({ ...previous, [key]: event.target.value }))
                     }
                   >
-                    <option value="">All {label.toLowerCase()} categories</option>
+                    <option value="">All {label.toLowerCase()} Categories</option>
                     {[...new Set(players.map((player) => player[key]))].sort().map((value) => (
                       <option key={value}>{value}</option>
                     ))}
@@ -147,7 +147,7 @@ export default function GuessGame({ players }: { players: GuessPlayer[] }) {
               ))}
           </div>
           <label className="block">
-            Hint level
+            Hint Level
             <select
               className={button + ' ml-2 bg-navy-800'}
               value={difficulty}
@@ -165,7 +165,7 @@ export default function GuessGame({ players }: { players: GuessPlayer[] }) {
             </p>
           )}
           <label className="block">
-            Round length
+            Round Length
             <select
               className={button + ' ml-2 bg-navy-800'}
               value={length}
@@ -187,7 +187,7 @@ export default function GuessGame({ players }: { players: GuessPlayer[] }) {
             }
             onClick={startGame}
           >
-            Start challenge
+            Start Challenge
           </button>
         </section>
       ) : finished ? (
@@ -200,10 +200,10 @@ export default function GuessGame({ players }: { players: GuessPlayer[] }) {
           </p>
           <div className="flex justify-center gap-2">
             <button className={button} onClick={startGame}>
-              Play again
+              Play Again
             </button>
             <button className={button} onClick={() => setQuestions([])}>
-              Change categories
+              Change Categories
             </button>
           </div>
         </section>
@@ -219,7 +219,7 @@ export default function GuessGame({ players }: { players: GuessPlayer[] }) {
               </strong>
             </div>
             <progress className="w-full" value={index + 1} max={questions.length} />
-            <h2 className="text-xl font-bold">Who am I?</h2>
+            <h2 className="text-xl font-bold">Who Am I?</h2>
             {question.hints.slice(0, hintCount).map((hint, i) => (
               <div key={i} className="rounded-lg border border-navy-700 p-3">
                 <span className="text-orange-400 font-bold">Hint {i + 1}: </span>
@@ -231,7 +231,7 @@ export default function GuessGame({ players }: { players: GuessPlayer[] }) {
               disabled={answer !== null || hintCount === 3}
               onClick={() => setHintCount((value) => value + 1)}
             >
-              Reveal next hint ({hintCount}/3)
+              Reveal Next Hint ({hintCount}/3)
             </button>
             <p className="text-sm">Available points: {(4 - hintCount) * 100}</p>
             <div className="grid gap-3 sm:grid-cols-2">
@@ -285,7 +285,7 @@ export default function GuessGame({ players }: { players: GuessPlayer[] }) {
                   setQuestions([])
               }}
             >
-              Exit challenge
+              Exit Challenge
             </button>
           </section>
         )

@@ -74,7 +74,7 @@ export default function PlayerPool({
   return (
     <section className={panel + ' space-y-4'}>
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h2 className="text-xl font-extrabold">Player pool and sets</h2>
+        <h2 className="text-xl font-extrabold">Player Pool and Sets</h2>
         <button
           className={button}
           onClick={() =>
@@ -100,7 +100,7 @@ export default function PlayerPool({
             ])
           }
         >
-          <Download size={15} /> Export filtered
+          <Download size={15} /> Export Filtered
         </button>
       </div>
       <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
@@ -136,7 +136,7 @@ export default function PlayerPool({
           />
         </label>
         <select
-          aria-label="Player set"
+          aria-label="Player Set"
           className={field}
           value={set}
           onChange={(e) => {
@@ -144,13 +144,13 @@ export default function PlayerPool({
             setPage(1)
           }}
         >
-          <option value="">All sets</option>
+          <option value="">All Sets</option>
           {sets.map((s) => (
             <option key={s}>{s}</option>
           ))}
         </select>
         <select
-          aria-label="Playing role"
+          aria-label="Playing Role"
           className={field}
           value={role}
           onChange={(e) => {
@@ -158,14 +158,14 @@ export default function PlayerPool({
             setPage(1)
           }}
         >
-          <option value="">All roles</option>
+          <option value="">All Roles</option>
           {PLAYER_ROLES.map((s) => (
             <option key={s}>{s}</option>
           ))}
         </select>
         {manage && stage === 'ready' && state.mode === 'custom' && (
           <button className={primary} onClick={() => setAdd(!add)}>
-            <Plus size={15} /> Add player
+            <Plus size={15} /> Add Player
           </button>
         )}
       </div>
@@ -228,7 +228,7 @@ export default function PlayerPool({
               }
             }}
           >
-            Save player
+            Save Player
           </button>
         </div>
       )}
@@ -241,7 +241,7 @@ export default function PlayerPool({
             </p>
           </div>
           <label className="text-xs text-ink-400">
-            Base price
+            Base Price
             <input
               type="number"
               min={1}
@@ -262,7 +262,7 @@ export default function PlayerPool({
           <ConfirmAction
             className={primary}
             label="Save"
-            title="Update upcoming player?"
+            title="Update Upcoming Player?"
             description="The updated set and base price will be visible to everyone."
             disabled={busy}
             run={async () => {
@@ -368,7 +368,7 @@ export default function PlayerPool({
                         <ConfirmAction
                           className={danger}
                           label="Remove"
-                          title="Remove available player?"
+                          title="Remove Available Player?"
                           description="This player will be removed from the not-started auction."
                           disabled={busy}
                           run={() => act('remove_player', { name: p.name })}

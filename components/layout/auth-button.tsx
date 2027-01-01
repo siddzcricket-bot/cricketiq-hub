@@ -55,7 +55,7 @@ export default async function AuthButton() {
         {user ? (
           <form action={signOut}>
             <button type="submit" className="cricket-nav-link cricket-nav-sign-out">
-              Sign out
+              Sign Out
             </button>
           </form>
         ) : (

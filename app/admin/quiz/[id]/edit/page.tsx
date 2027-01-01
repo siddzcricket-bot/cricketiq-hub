@@ -64,7 +64,7 @@ export default function Page({ params }: { params: Promise<{ id: string }> }) {
       <Link href="/admin/quiz" className="text-sm text-blue-400 hover:text-blue-300">
         ← All questions
       </Link>
-      <h1 className="text-2xl font-extrabold">Edit question</h1>
+      <h1 className="text-2xl font-extrabold">Edit Question</h1>
       <Suspense fallback={<p className="text-ink-400">Loading question editor…</p>}>
         <Content params={params} />
       </Suspense>

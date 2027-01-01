@@ -88,7 +88,7 @@ export default function Daily() {
       <section className={panel + ' space-y-4'}>
         {!game ? (
           <>
-            <h2 className="text-xl font-bold">Today’s challenge</h2>
+            <h2 className="text-xl font-bold">Today’s Challenge</h2>
             <p className="text-ink-400">
               Everyone gets the same daily set of published CricketIQ questions. New challenge at
               midnight IST.
@@ -117,7 +117,7 @@ export default function Daily() {
               Come back tomorrow.
             </p>
             <button className={button} onClick={() => setShowReview((v) => !v)}>
-              {showReview ? 'Hide' : 'Review'} answers
+              {showReview ? 'Hide' : 'Review'} Answers
             </button>
             {showReview &&
               result.answers.map((a, i) => (
@@ -154,7 +154,7 @@ export default function Daily() {
           </>
         ) : (
           <>
-            <h2 className="font-bold">All questions answered</h2>
+            <h2 className="font-bold">All Questions Answered</h2>
             <p>Submit to calculate your score and save your result.</p>
             <button className={primary} onClick={() => void finish()} disabled={busy}>
               {busy ? 'Submitting…' : 'Submit answers'}
@@ -165,7 +165,7 @@ export default function Daily() {
       {boards && (
         <section className={panel + ' space-y-3'}>
           {boards.signedIn ? (
-            <Metric label="Current daily streak" value={boards.streak + ' days'} />
+            <Metric label="Current Daily Streak" value={boards.streak + ' days'} />
           ) : (
             <p className="text-sm text-ink-400">
               <Link className="cricket-inline-action text-blue-400" href="/login?next=/games/daily">
@@ -182,7 +182,7 @@ export default function Daily() {
               onChange={(e) => setWeek(e.target.value === 'week')}
             >
               <option value="today">Today</option>
-              <option value="week">This week</option>
+              <option value="week">This Week</option>
             </select>
           </div>
           {(week ? boards.week : boards.today).map((r, i) => (
@@ -198,7 +198,7 @@ export default function Daily() {
             <p className="text-ink-400">No completed signed-in attempts yet.</p>
           )}
           <button className={button} onClick={() => void ranks()}>
-            Refresh rankings
+            Refresh Rankings
           </button>
         </section>
       )}

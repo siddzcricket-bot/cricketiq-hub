@@ -42,7 +42,7 @@ export default function ProfileFields({ initial = {} }: { initial?: ProfileDetai
   return (
     <div className="grid gap-4 sm:grid-cols-2">
       <label className="text-sm font-semibold">
-        First name
+        First Name
         <RequiredMark />
         <input
           name="first_name"
@@ -54,7 +54,7 @@ export default function ProfileFields({ initial = {} }: { initial?: ProfileDetai
         />
       </label>
       <label className="text-sm font-semibold">
-        Last name
+        Last Name
         <RequiredMark />
         <input
           name="last_name"
@@ -75,7 +75,7 @@ export default function ProfileFields({ initial = {} }: { initial?: ProfileDetai
           value={countryCode}
           onChange={(e) => changeCountry(e.target.value)}
         >
-          <option value="">Select country</option>
+          <option value="">Select Country</option>
           {countries.map((c) => (
             <option key={c.code} value={c.code}>
               {c.name} ({c.dialCode})
@@ -84,7 +84,7 @@ export default function ProfileFields({ initial = {} }: { initial?: ProfileDetai
         </select>
       </label>
       <label className="min-w-0 text-sm font-semibold">
-        Phone number <span className="font-normal text-ink-400">(optional)</span>
+        Phone Number <span className="font-normal text-ink-400">(optional)</span>
         <span className="flex items-baseline gap-2">
           <span className="shrink-0 rounded-md border border-navy-700 px-3 py-3 text-sm tabular-nums">
             {selected?.dialCode ?? '—'}

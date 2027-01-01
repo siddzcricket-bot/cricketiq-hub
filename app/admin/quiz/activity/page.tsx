@@ -54,7 +54,7 @@ async function Content({ searchParams }: { searchParams: Promise<RawParams> }) {
             defaultValue={filter}
             className="mt-1 block rounded-lg border border-navy-700 bg-navy-950 p-2 text-ink-100"
           >
-            <option value="">All actions</option>
+            <option value="">All Actions</option>
             {Object.entries(labels).map(([key, label]) => (
               <option key={key} value={key}>
                 {label}
@@ -97,7 +97,7 @@ async function Content({ searchParams }: { searchParams: Promise<RawParams> }) {
                   </td>
                   <td className="px-3 py-3">
                     <details>
-                      <summary className="cursor-pointer text-blue-400">View details</summary>
+                      <summary className="cursor-pointer text-blue-400">View Details</summary>
                       <pre className="mt-2 max-w-md whitespace-pre-wrap break-all text-xs text-ink-400">
                         {JSON.stringify(row.details, null, 2)}
                       </pre>
@@ -133,7 +133,7 @@ export default function Page({ searchParams }: { searchParams: Promise<RawParams
       <Link href="/admin/quiz" className="text-sm text-blue-400">
         ← Question bank
       </Link>
-      <h1 className="text-2xl font-extrabold">Quiz activity log</h1>
+      <h1 className="text-2xl font-extrabold">Quiz Activity Log</h1>
       <QuizManagementNav active="activity" />
       <Suspense fallback={<p>Loading activity…</p>}>
         <Content searchParams={searchParams} />

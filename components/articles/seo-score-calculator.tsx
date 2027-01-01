@@ -50,14 +50,14 @@ export default function SeoScoreCalculator({
     <section className="space-y-4 rounded-xl border border-navy-700 bg-navy-900 p-4">
       <div className="flex items-center gap-2">
         <Calculator size={19} className="text-orange-500" />
-        <h3 className="text-lg font-bold">SEO score calculator</h3>
+        <h3 className="text-lg font-bold">SEO Score Calculator</h3>
       </div>
       <p className="text-xs text-ink-400">
         Review this draft against CricketIQ editorial SEO checks. Keywords are saved with the article for editorial assessment; they are not emitted as meta keywords.
       </p>
       <div className="space-y-1">
         <label htmlFor={id + '-focus'} className="block text-sm font-medium">
-          Focus keyword <span className="text-red-400">*</span>
+          Focus Keyword <span className="text-red-400">*</span>
         </label>
         <input
           id={id + '-focus'}
@@ -70,7 +70,7 @@ export default function SeoScoreCalculator({
       </div>
       <div className="space-y-1">
         <label htmlFor={id + '-exact'} className="block text-sm font-medium">
-          Exact keyword (optional)
+          Exact Keyword (Optional)
         </label>
         <input
           id={id + '-exact'}
@@ -85,12 +85,12 @@ export default function SeoScoreCalculator({
         </p>
       </div>
       <details className="space-y-3 rounded-lg border border-navy-700 p-3">
-        <summary className="cursor-pointer font-semibold text-sm">Editorial details</summary>
-        <label className="block text-sm">Cover image description<input className={field} maxLength={300} value={settings.coverAlt??''} onChange={e=>update({coverAlt:e.target.value})}/></label>
-        <label className="block text-sm">Cover image credit<input className={field} maxLength={300} value={settings.coverCredit??''} onChange={e=>update({coverCredit:e.target.value})}/></label>
-        <label className="block text-sm">Additional author credits<input className={field} maxLength={300} value={settings.coauthors??''} onChange={e=>update({coauthors:e.target.value})}/></label>
-        <label className="block text-sm">Related article slugs (comma-separated)<input className={field} defaultValue={settings.related?.join(', ')??''} onBlur={e=>update({related:e.target.value.split(',').map(v=>v.trim()).filter(v=>/^[a-z0-9-]{1,120}$/.test(v)).slice(0,6)})}/></label>
-        {admin && <><label className="flex gap-2 text-sm"><input type="checkbox" checked={settings.featured??false} onChange={e=>update({featured:e.target.checked})}/> Feature on homepage</label><label className="flex gap-2 text-sm"><input type="checkbox" checked={settings.breaking??false} onChange={e=>update({breaking:e.target.checked})}/> Breaking news</label></>}
+        <summary className="cursor-pointer font-semibold text-sm">Editorial Details</summary>
+        <label className="block text-sm">Cover Image Description<input className={field} maxLength={300} value={settings.coverAlt??''} onChange={e=>update({coverAlt:e.target.value})}/></label>
+        <label className="block text-sm">Cover Image Credit<input className={field} maxLength={300} value={settings.coverCredit??''} onChange={e=>update({coverCredit:e.target.value})}/></label>
+        <label className="block text-sm">Additional Author Credits<input className={field} maxLength={300} value={settings.coauthors??''} onChange={e=>update({coauthors:e.target.value})}/></label>
+        <label className="block text-sm">Related Article Slugs (Comma-separated)<input className={field} defaultValue={settings.related?.join(', ')??''} onBlur={e=>update({related:e.target.value.split(',').map(v=>v.trim()).filter(v=>/^[a-z0-9-]{1,120}$/.test(v)).slice(0,6)})}/></label>
+        {admin && <><label className="flex gap-2 text-sm"><input type="checkbox" checked={settings.featured??false} onChange={e=>update({featured:e.target.checked})}/> Feature on Homepage</label><label className="flex gap-2 text-sm"><input type="checkbox" checked={settings.breaking??false} onChange={e=>update({breaking:e.target.checked})}/> Breaking News</label></>}
       </details>
       <button
         type="button"
@@ -98,7 +98,7 @@ export default function SeoScoreCalculator({
         onClick={() => setStarted(true)}
         className="w-full rounded-lg bg-orange-500 px-4 py-2 font-semibold text-white hover:bg-orange-400 disabled:cursor-not-allowed disabled:opacity-50"
       >
-        Calculate score
+        Calculate Score
       </button>
       {result && (
         <div className="space-y-3">
@@ -118,7 +118,7 @@ export default function SeoScoreCalculator({
             </div>
             <div
               role="progressbar"
-              aria-label="Editorial SEO score"
+              aria-label="Editorial SEO Score"
               aria-valuenow={result.score}
               aria-valuemax={100}
               aria-valuemin={0}

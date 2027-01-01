@@ -80,10 +80,10 @@ export default function QuizQuestionForm({
           ))}
           <div>
             <label htmlFor="correct" className={label}>
-              Correct answer
+              Correct Answer
             </label>
             <select id="correct" name="correct" required defaultValue={v.correct} className={field}>
-              <option value="">Select the correct option</option>
+              <option value="">Select the Correct Option</option>
               {[1, 2, 3, 4].map((option) => (
                 <option key={option} value={option}>
                   Option {String.fromCharCode(64 + option)}
@@ -94,7 +94,7 @@ export default function QuizQuestionForm({
         </fieldset>
         <div>
           <label htmlFor="explanation" className={label}>
-            Answer explanation
+            Answer Explanation
           </label>
           <textarea
             id="explanation"
@@ -130,7 +130,7 @@ export default function QuizQuestionForm({
             disabled={pending}
             className="w-full rounded-md border border-navy-700 px-4 py-2 font-semibold transition hover:bg-navy-800 disabled:opacity-60"
           >
-            Save as draft
+            Save as Draft
           </button>
           <Link
             href="/admin/quiz"
@@ -147,8 +147,8 @@ export default function QuizQuestionForm({
         <div className="space-y-4 rounded-xl border border-navy-700 bg-navy-900 p-4">
           <fieldset className="space-y-2">
             <legend className="text-sm font-semibold">Country quiz tags</legend>
-            <label className="block text-sm"><input type="radio" name="country_mode" value="auto" defaultChecked={v.country_mode !== 'manual'} /> Automatic from question and explanation</label>
-            <label className="block text-sm"><input type="radio" name="country_mode" value="manual" defaultChecked={v.country_mode === 'manual'} /> Use selected countries instead</label>
+            <label className="block text-sm"><input type="radio" name="country_mode" value="auto" defaultChecked={v.country_mode !== 'manual'} /> Automatic from Question and Explanation</label>
+            <label className="block text-sm"><input type="radio" name="country_mode" value="manual" defaultChecked={v.country_mode === 'manual'} /> Use Selected Countries Instead</label>
             <div className="grid max-h-56 grid-cols-2 gap-2 overflow-y-auto rounded-lg border border-navy-700 p-2">
               {QUIZ_COUNTRIES.map((team) => (
                 <label key={team.code} className="flex items-center gap-2 text-xs">

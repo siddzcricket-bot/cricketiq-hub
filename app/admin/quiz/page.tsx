@@ -175,7 +175,7 @@ async function Content({ searchParams }: { searchParams: Promise<RawParams> }) {
           </Link>
         ))}
       </div>
-      <CategoryTabs tabs={tabItems} label="Quiz categories" />
+      <CategoryTabs tabs={tabItems} label="Quiz Categories" />
       <QuizFilterForm filters={filters} categories={tabs.categories} now={now} />
       <div className="flex flex-wrap items-center justify-between gap-3">
         <p className="text-sm text-ink-400" aria-live="polite">
@@ -232,19 +232,19 @@ export default function Page({ searchParams }: { searchParams: Promise<RawParams
         ← Dashboard
       </Link>
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-2xl font-extrabold">Quiz question bank</h1>
+        <h1 className="text-2xl font-extrabold">Quiz Question Bank</h1>
         <div className="flex flex-wrap gap-2">
           <Link
             href="/admin/quiz/import"
             className="flex items-center gap-1.5 rounded-md border border-blue-500 px-4 py-2 text-sm font-semibold text-blue-400 hover:bg-blue-500/10"
           >
-            <Upload size={16} /> Bulk import CSV
+            <Upload size={16} /> Bulk Import CSV
           </Link>
           <Link
             href="/admin/quiz/new"
             className="flex items-center gap-1.5 rounded-md bg-orange-500 px-4 py-2 text-sm font-semibold text-white hover:opacity-90"
           >
-            <Plus size={16} /> New question
+            <Plus size={16} /> New Question
           </Link>
         </div>
       </div>

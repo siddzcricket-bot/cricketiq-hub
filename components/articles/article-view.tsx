@@ -99,7 +99,7 @@ export default async function ArticleView({ params }: { params: Promise<{ slug: 
       {related.length > 0 && (
         <section aria-labelledby="related-heading" className="mt-14">
           <h2 id="related-heading" className="mb-5 text-2xl font-bold">
-            Related articles
+            Related Articles
           </h2>
           <div className="grid gap-5 sm:grid-cols-2">
             {related.map((item) => (

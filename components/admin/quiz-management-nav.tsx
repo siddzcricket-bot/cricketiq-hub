@@ -13,7 +13,7 @@ const items = [
 export default function QuizManagementNav({ active }: { active: (typeof items)[number]['id'] }) {
   return (
     <nav
-      aria-label="Quiz management"
+      aria-label="Quiz Management"
       className="flex flex-wrap gap-2 rounded-xl border border-navy-700 bg-navy-900 p-2"
     >
       {items.map(({ id, label, href, icon: Icon }) => (

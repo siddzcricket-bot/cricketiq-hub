@@ -91,7 +91,7 @@ function Timer({ state, remaining }: { state: AuctionState; remaining: number | 
         </span>
       </div>
       <progress
-        aria-label="Remaining bid time"
+        aria-label="Remaining Bid Time"
         className={'mt-2 h-2 w-full ' + (urgent ? 'accent-red-500' : 'accent-blue-500')}
         max={Math.max(state.duration ?? 120, seconds, 1)}
         value={seconds}
@@ -305,7 +305,7 @@ export default function AuctionDesk({
             className={button}
             onClick={() => void document.documentElement.requestFullscreen?.().catch(() => {})}
           >
-            <Maximize size={16} /> Full screen
+            <Maximize size={16} /> Full Screen
           </button>
         </div>
         {s.announcement && (
@@ -377,7 +377,7 @@ export default function AuctionDesk({
     ) : (
       <div className={panel + ' p-10 text-center'}>
         <Gavel className="mx-auto mb-3 text-blue-400" size={40} />
-        <h2 className="text-xl font-bold">Waiting for auction setup</h2>
+        <h2 className="text-xl font-bold">Waiting for Auction Setup</h2>
         <p className="mt-2 text-sm text-ink-400">The auctioneer is configuring the room.</p>
         {canParticipants && (
           <Participants snapshot={snapshot} state={s} act={act} busy={busy} fail={fail} />
@@ -462,7 +462,7 @@ export default function AuctionDesk({
         </div>
       )}
       <nav
-        aria-label="Auction navigation"
+        aria-label="Auction Navigation"
         className="sticky top-16 z-20 flex flex-wrap gap-1 rounded-xl border border-navy-700 bg-navy-900/95 p-2 backdrop-blur"
       >
         {tabs.map((t) => (
@@ -480,7 +480,7 @@ export default function AuctionDesk({
         <div className="space-y-4">
           <section className={panel + ' space-y-4'}>
             <div>
-              <h2 className="text-xl font-bold">Auction lobby</h2>
+              <h2 className="text-xl font-bold">Auction Lobby</h2>
               <p className="text-sm text-ink-400">
                 {snapshot.room?.scheduled_at
                   ? 'Scheduled: ' + clockText(snapshot.room.scheduled_at)
@@ -490,13 +490,13 @@ export default function AuctionDesk({
             <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
               <Metric label="Teams" value={Object.keys(teams).length} />
               <Metric
-                label="Player pool"
+                label="Player Pool"
                 value={
                   players.length + sold.length + unsold.length + skipped.length + (s.lot ? 1 : 0)
                 }
               />
               <Metric
-                label="Ready teams"
+                label="Ready Teams"
                 value={(s.readyTeams ?? []).length + '/' + Object.keys(teams).length}
               />
               <Metric label="Timer" value={(s.duration ?? 120) + ' sec'} />
@@ -547,7 +547,7 @@ export default function AuctionDesk({
                     <Play size={16} /> Start auction
                   </>
                 }
-                title="Start live auction?"
+                title="Start Live Auction?"
                 description="Rules and team budgets will be locked. You can start even if a team has not marked itself ready."
                 disabled={busy}
                 run={async () => {
@@ -560,10 +560,10 @@ export default function AuctionDesk({
             {stage === 'ready' && canSetup && (
               <div className="flex flex-wrap items-end gap-2 border-t border-navy-700 pt-3">
                 <button className={button} disabled={busy} onClick={() => setEditingSetup(true)}>
-                  Edit setup
+                  Edit Setup
                 </button>
                 <label className="text-xs text-ink-400">
-                  Reusable setup template
+                  Reusable Setup Template
                   <input
                     className={field + ' block'}
                     placeholder="Template name"
@@ -602,7 +602,7 @@ export default function AuctionDesk({
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
             <Metric label="Sold" value={sold.length} color="text-status-success" />
             <Metric label="Unsold" value={unsold.length} color="text-status-warning" />
-            <Metric label="Available / deferred" value={remainingCount} />
+            <Metric label="Available / Deferred" value={remainingCount} />
             <Metric label="Teams" value={Object.keys(teams).length} />
           </div>
           {myTeam && (
@@ -619,7 +619,7 @@ export default function AuctionDesk({
                 {formatMoney(teams[myTeam]?.purse ?? 0, unit)}
               </strong>
               <button className={button} onClick={() => setTab('My team')}>
-                My team workspace
+                My Team Workspace
               </button>
             </section>
           )}
@@ -627,7 +627,7 @@ export default function AuctionDesk({
             <section className={panel + ' space-y-4'}>
               <div className="flex items-center justify-between">
                 <h2 className="text-sm font-bold uppercase tracking-wider text-ink-400">
-                  Current nomination
+                  Current Nomination
                 </h2>
                 {s.lot && (
                   <span className="rounded-lg bg-blue-500/10 px-3 py-1 text-xs font-semibold text-blue-400">
@@ -692,7 +692,7 @@ export default function AuctionDesk({
                             <ConfirmAction
                               className={primary + ' w-full'}
                               label={'Bid ' + formatMoney(minimum, unit)}
-                              title="Above your target price"
+                              title="Above Your Target Price"
                               description={
                                 'Your private target is ' +
                                 formatMoney(watched.target, unit) +
@@ -717,14 +717,14 @@ export default function AuctionDesk({
                               min={minimum}
                               max={max}
                               placeholder="Custom bid"
-                              aria-label="Custom bid"
+                              aria-label="Custom Bid"
                               value={customBid}
                               onChange={(e) => setCustomBid(e.target.value)}
                             />
                             <ConfirmAction
                               className={button}
-                              label="Place bid"
-                              title="Confirm custom bid"
+                              label="Place Bid"
+                              title="Confirm Custom Bid"
                               description={
                                 formatMoney(Number(customBid) || 0, unit) +
                                 (watched?.target && Number(customBid) > watched.target
@@ -772,16 +772,16 @@ export default function AuctionDesk({
                     <div className="flex flex-wrap gap-2">
                       <ConfirmAction
                         className={success}
-                        label="Declare sold"
-                        title="Close this lot as sold?"
+                        label="Declare Sold"
+                        title="Close This Lot as Sold?"
                         description="The current leading team will purchase the player and its purse will be debited."
                         disabled={busy || !s.leader}
                         run={() => act('sold', {})}
                       />
                       <ConfirmAction
                         className={button}
-                        label="Declare unsold"
-                        title="Close this lot as unsold?"
+                        label="Declare Unsold"
+                        title="Close This Lot as Unsold?"
                         description="The player will enter the unsold list and may be recalled at the end."
                         disabled={busy || !!s.leader}
                         run={() => act('unsold', {})}
@@ -800,8 +800,8 @@ export default function AuctionDesk({
                     <div className="flex flex-wrap gap-2">
                       <ConfirmAction
                         className={danger}
-                        label="Undo latest bid"
-                        title="Undo latest bid?"
+                        label="Undo Latest Bid"
+                        title="Undo Latest Bid?"
                         description="Pause first. The previous accepted bid will become current and the correction will be logged."
                         reason
                         disabled={busy || !s.paused || !s.lotBids?.length}
@@ -809,8 +809,8 @@ export default function AuctionDesk({
                       />
                       <ConfirmAction
                         className={danger}
-                        label="Cancel lot"
-                        title="Return player to queue?"
+                        label="Cancel Lot"
+                        title="Return Player to Queue?"
                         description="Pause first. All bids on this lot are cancelled, and the player returns to the front of the queue."
                         reason
                         disabled={busy || !s.paused}
@@ -869,8 +869,8 @@ export default function AuctionDesk({
                   {canCorrect && (
                     <ConfirmAction
                       className={danger}
-                      label="Reverse last sale"
-                      title="Reverse latest sale?"
+                      label="Reverse Last Sale"
+                      title="Reverse Latest Sale?"
                       description="Only the latest sale before the next nomination can be reversed. The buyer is refunded and the player returns to the queue."
                       reason
                       disabled={busy || !s.paused || !s.lastSale}
@@ -882,18 +882,18 @@ export default function AuctionDesk({
             </section>
             <section className={panel + ' space-y-3'}>
               <div className="flex justify-between items-center">
-                <h2 className="font-bold">Auction queue</h2>
+                <h2 className="font-bold">Auction Queue</h2>
                 <button className={button} onClick={() => setTab('Player sets')}>
-                  Full list
+                  Full List
                 </button>
               </div>
               <select
                 className={field + ' w-full'}
-                aria-label="Current player set"
+                aria-label="Current Player Set"
                 value={activeSet}
                 onChange={(e) => setSetFilter(e.target.value)}
               >
-                <option value="">No active sets</option>
+                <option value="">No Active Sets</option>
                 {sets.map((k) => (
                   <option key={k}>{k}</option>
                 ))}
@@ -916,7 +916,7 @@ export default function AuctionDesk({
                     disabled={busy || stage !== 'live' || !!s.lot || !!s.paused || !next}
                     onClick={() => void act('nominate', { name: next?.name })}
                   >
-                    <Gavel size={16} /> Nominate next player
+                    <Gavel size={16} /> Nominate Next Player
                   </button>
                   <div className="grid grid-cols-2 gap-2">
                     <button
@@ -931,11 +931,11 @@ export default function AuctionDesk({
                       }
                       onClick={() => void act('skip_player', { name: next?.name })}
                     >
-                      Defer player
+                      Defer Player
                     </button>
                     <ConfirmAction
-                      label="Defer set"
-                      title="Defer this whole set?"
+                      label="Defer Set"
+                      title="Defer This Whole Set?"
                       description="These players can be recalled only at the end of round one."
                       disabled={
                         busy ||
@@ -967,8 +967,8 @@ export default function AuctionDesk({
                 <>
                   <ConfirmAction
                     className={button + ' w-full'}
-                    label="Start final recall round"
-                    title="Recall deferred and unsold players?"
+                    label="Start Final Recall Round"
+                    title="Recall Deferred and Unsold Players?"
                     description="This is available only after the first-round queue is empty."
                     disabled={
                       busy ||
@@ -985,7 +985,7 @@ export default function AuctionDesk({
                     <div className="flex gap-2">
                       <input
                         className={field + ' w-24'}
-                        aria-label="Extra seconds"
+                        aria-label="Extra Seconds"
                         type="number"
                         min={1}
                         max={120}
@@ -997,7 +997,7 @@ export default function AuctionDesk({
                         disabled={busy || extra < 1 || extra > 120}
                         onClick={() => void act('extend', { seconds: extra })}
                       >
-                        Extend timer
+                        Extend Timer
                       </button>
                     </div>
                   )}
@@ -1010,7 +1010,7 @@ export default function AuctionDesk({
               {canAnnounce && (
                 <div className="border-t border-navy-700 pt-3">
                   <label className="text-xs text-ink-400">
-                    Room announcement
+                    Room Announcement
                     <textarea
                       className={field + ' mt-1 w-full'}
                       value={announcement}
@@ -1099,11 +1099,11 @@ export default function AuctionDesk({
       {active === 'Controls' && (
         <section className={panel + ' space-y-4'}>
           <h2 className="flex gap-2 items-center text-lg font-bold">
-            <Activity size={20} /> Auction controls
+            <Activity size={20} /> Auction Controls
           </h2>
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-            <Metric label="Min squad" value={s.minSquad ?? 0} />
-            <Metric label="Max squad" value={s.maxSquad ?? 25} />
+            <Metric label="Min Squad" value={s.minSquad ?? 0} />
+            <Metric label="Max Squad" value={s.maxSquad ?? 25} />
             <Metric
               label="Overseas"
               value={
@@ -1119,7 +1119,7 @@ export default function AuctionDesk({
           {canSetup && (
             <div className="flex flex-wrap items-end gap-2">
               <label className="text-sm text-ink-400">
-                Timer for future lots
+                Timer for Future Lots
                 <input
                   className={field + ' block'}
                   type="number"
@@ -1135,7 +1135,7 @@ export default function AuctionDesk({
                   checked={reset}
                   onChange={(e) => setReset(e.target.checked)}
                 />{' '}
-                Reset after bid
+                Reset After Bid
               </label>
               <button
                 className={primary}
@@ -1144,7 +1144,7 @@ export default function AuctionDesk({
                   void act('timer_settings', { duration: timerSetting, resetTimer: reset })
                 }
               >
-                Save timer
+                Save Timer
               </button>
             </div>
           )}
@@ -1175,8 +1175,8 @@ export default function AuctionDesk({
                 queues require explicit confirmation.
               </p>
               <ConfirmAction
-                label="Finalise auction"
-                title="Finalise and lock auction?"
+                label="Finalise Auction"
+                title="Finalise and Lock Auction?"
                 description="This will end bidding permanently, including any remaining queue or incomplete squads. Export the final results from the main toolbar."
                 className={danger + ' mt-2'}
                 disabled={busy || !!s.lot}

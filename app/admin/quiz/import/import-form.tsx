@@ -294,7 +294,7 @@ export default function ImportForm({ categories }: { categories: QuizCategory[] 
         <section className="space-y-4 rounded-xl border border-navy-700 bg-navy-900 p-5 sm:p-6">
           <div className="flex items-center justify-between gap-3">
             <div>
-              <h2 className="text-lg font-bold">Upload question bank</h2>
+              <h2 className="text-lg font-bold">Upload Question Bank</h2>
               <p className="mt-1 text-sm text-ink-400">
                 Choose one CSV file to validate before saving.
               </p>
@@ -308,7 +308,7 @@ export default function ImportForm({ categories }: { categories: QuizCategory[] 
             ref={inputRef}
             type="file"
             accept=".csv,text/csv"
-            aria-label="Upload CSV question bank"
+            aria-label="Upload CSV Question Bank"
             disabled={locked}
             className="sr-only"
             onChange={(event) => {
@@ -369,13 +369,13 @@ export default function ImportForm({ categories }: { categories: QuizCategory[] 
                 <CheckCircle2
                   className="text-status-success"
                   size={19}
-                  aria-label="CSV read successfully"
+                  aria-label="CSV Read Successfully"
                 />
               )}
               <button
                 type="button"
-                title="Remove file"
-                aria-label="Remove selected file"
+                title="Remove File"
+                aria-label="Remove Selected File"
                 disabled={locked}
                 onClick={clearFile}
                 className="rounded-md border border-navy-700 p-2 text-ink-400 hover:bg-navy-950 disabled:opacity-40"
@@ -385,7 +385,7 @@ export default function ImportForm({ categories }: { categories: QuizCategory[] 
             </div>
           )}
 
-          {fileError && <ErrorNotice title="Unable to read CSV" message={fileError} />}
+          {fileError && <ErrorNotice title="Unable to Read CSV" message={fileError} />}
 
           <div className="flex items-start gap-2 rounded-lg border border-navy-700 bg-navy-950/50 p-3 text-xs leading-relaxed text-ink-400">
             <ShieldCheck size={17} className="shrink-0 text-blue-400" />
@@ -453,7 +453,7 @@ export default function ImportForm({ categories }: { categories: QuizCategory[] 
 
           <section className="space-y-4 rounded-xl border border-navy-700 bg-navy-900 p-5 sm:p-6">
             <div>
-              <h2 className="text-lg font-bold">Import settings</h2>
+              <h2 className="text-lg font-bold">Import Settings</h2>
               <p className="mt-1 text-sm text-ink-400">
                 Only validated questions are submitted. Existing database questions are not
                 overwritten.
@@ -524,7 +524,7 @@ export default function ImportForm({ categories }: { categories: QuizCategory[] 
                   <p className="font-semibold tabular-nums">{progress}%</p>
                 </div>
                 <progress
-                  aria-label="Question import progress"
+                  aria-label="Question Import Progress"
                   value={results.length}
                   max={ready.length || 1}
                   className="block h-2.5 w-full overflow-hidden rounded-full accent-blue-500"
@@ -541,7 +541,7 @@ export default function ImportForm({ categories }: { categories: QuizCategory[] 
               </div>
             )}
 
-            {runError && <ErrorNotice title="Import interrupted" message={runError} />}
+            {runError && <ErrorNotice title="Import Interrupted" message={runError} />}
             {phase === 'complete' && (
               <div
                 role="status"
@@ -586,7 +586,7 @@ export default function ImportForm({ categories }: { categories: QuizCategory[] 
                   onClick={() => void runImport()}
                   className="inline-flex items-center gap-2 rounded-lg bg-blue-500 px-5 py-3 text-sm font-bold text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
                 >
-                  <Database size={18} /> Import {formatCount(ready.length)} valid questions
+                  <Database size={18} /> Import {formatCount(ready.length)} Valid Questions
                 </button>
               )}
               {isImporting && (
@@ -608,7 +608,7 @@ export default function ImportForm({ categories }: { categories: QuizCategory[] 
                   onClick={() => void runImport()}
                   className="inline-flex items-center gap-2 rounded-lg bg-blue-500 px-5 py-3 text-sm font-bold text-white hover:opacity-90"
                 >
-                  <Play size={17} /> Resume import
+                  <Play size={17} /> Resume Import
                 </button>
               )}
               {!isImporting && (invalid > 0 || failed > 0 || phase === 'paused') && (
@@ -617,7 +617,7 @@ export default function ImportForm({ categories }: { categories: QuizCategory[] 
                   onClick={downloadIssues}
                   className="inline-flex items-center gap-2 rounded-lg border border-navy-700 px-4 py-2.5 text-sm font-semibold hover:bg-navy-800"
                 >
-                  <Download size={17} /> Download issue report
+                  <Download size={17} /> Download Issue Report
                 </button>
               )}
               {phase === 'complete' && (

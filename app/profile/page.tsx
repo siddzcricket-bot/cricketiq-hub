@@ -35,7 +35,7 @@ async function Account({ searchParams }: ProfilePageProps) {
 
   return (
     <div className="mx-auto max-w-3xl space-y-5 px-4 py-10">
-      <h1 className="text-3xl font-bold">My profile</h1>
+      <h1 className="text-3xl font-bold">My Profile</h1>
       {status === 'invalid' && (
         <p role="alert" className="text-status-error">
           This confirmation link could not be processed. Check your current email below or request a
@@ -49,11 +49,11 @@ async function Account({ searchParams }: ProfilePageProps) {
         </p>
       )}
       <section className="rounded-xl border border-navy-700 bg-navy-900 p-6">
-        <h2 className="mb-5 text-xl font-bold">Personal details</h2>
+        <h2 className="mb-5 text-xl font-bold">Personal Details</h2>
         <ProfileEditor initial={details} />
       </section>
       <section className="rounded-xl border border-navy-700 bg-navy-900 p-6">
-        <h2 className="mb-5 text-xl font-bold">Account information</h2>
+        <h2 className="mb-5 text-xl font-bold">Account Information</h2>
         <dl className="grid gap-5 sm:grid-cols-2">
           {account.map(([label, value]) => (
             <div key={label} className="min-w-0">

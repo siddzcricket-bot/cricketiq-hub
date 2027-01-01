@@ -29,7 +29,7 @@ async function Content({ searchParams }: { searchParams: Promise<RawParams> }) {
     >
       <input type="hidden" name="scan" value="1" />
       <label className="grow text-sm text-ink-400">
-        Optional question search
+        Optional Question Search
         <input
           name="q"
           defaultValue={q}
@@ -38,7 +38,7 @@ async function Content({ searchParams }: { searchParams: Promise<RawParams> }) {
         />
       </label>
       <button className="rounded-lg bg-blue-500 px-4 py-2 text-sm font-semibold text-white">
-        Scan for duplicates
+        Scan for Duplicates
       </button>
       <Link href="/admin/quiz/duplicates" className="px-2 py-2 text-sm text-blue-400">
         Reset
@@ -160,7 +160,7 @@ async function Content({ searchParams }: { searchParams: Promise<RawParams> }) {
                     href={'/admin/quiz/' + row.id + '/edit'}
                     className="rounded-lg border border-blue-500/50 px-3 py-2 text-xs font-semibold text-blue-400"
                   >
-                    Review question and answers
+                    Review Question and Answers
                   </Link>
                   <QuizDuplicateDelete id={row.id} />
                 </div>
@@ -178,7 +178,7 @@ export default function Page({ searchParams }: { searchParams: Promise<RawParams
       <Link href="/admin/quiz" className="text-sm text-blue-400">
         ← Question bank
       </Link>
-      <h1 className="text-2xl font-extrabold">Duplicate review</h1>
+      <h1 className="text-2xl font-extrabold">Duplicate Review</h1>
       <QuizManagementNav active="duplicates" />
       <Suspense fallback={<p>Scanning questions…</p>}>
         <Content searchParams={searchParams} />

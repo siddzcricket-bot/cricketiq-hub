@@ -23,7 +23,7 @@ export default function ArticleFilterForm({
     >
       <div className="sm:col-span-2">
         <label htmlFor="q" className="mb-1 block text-xs text-ink-400">
-          Search title or slug
+          Search Title or Slug
         </label>
         <input
           id="q"
@@ -83,7 +83,7 @@ export default function ArticleFilterForm({
           {!isPreset && (
             <option value={currentSort}>
               {COLUMN_LABELS[filters.sort]} {filters.dir === 'asc' ? '↑ ascending' : '↓ descending'}{' '}
-              (from column)
+              (From Column)
             </option>
           )}
           {SORT_PRESETS.map((preset) => (
@@ -99,7 +99,7 @@ export default function ArticleFilterForm({
           type="submit"
           className="rounded-md bg-blue-500 px-5 py-2 text-sm font-semibold text-white transition hover:bg-blue-400"
         >
-          Apply filters
+          Apply Filters
         </button>
         <Link href="/admin/articles" className="text-sm text-blue-400 hover:text-blue-300">
           Reset

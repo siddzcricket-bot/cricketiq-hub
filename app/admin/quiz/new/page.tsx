@@ -21,7 +21,7 @@ export default function Page() {
       <Link href="/admin/quiz" className="text-sm text-blue-400 hover:text-blue-300">
         ← All questions
       </Link>
-      <h1 className="text-2xl font-extrabold">New question</h1>
+      <h1 className="text-2xl font-extrabold">New Question</h1>
       <Suspense fallback={<p className="text-ink-400">Loading question editor…</p>}>
         <Content />
       </Suspense>

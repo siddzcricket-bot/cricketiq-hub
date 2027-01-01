@@ -25,7 +25,7 @@ export default async function QuizOverview() {
   return (
     <div className="space-y-7">
       <section aria-labelledby="start-heading" className="grid gap-3 sm:grid-cols-2">
-        <h2 id="start-heading" className="sr-only">Start playing</h2>
+        <h2 id="start-heading" className="sr-only">Start Playing</h2>
         {hasQuestions ? (
           <Link href={quizHref({}, 10)} className="premium-quiz-card game-launch group flex items-center gap-4 p-4 sm:p-5">
             <span className="premium-module-icon"><Zap size={24} aria-hidden="true" /></span>
@@ -49,7 +49,7 @@ export default async function QuizOverview() {
       </section>
       {featured.length > 0 && (
         <section aria-labelledby="featured-heading">
-          <div className="premium-section-heading"><h2 id="featured-heading">Popular categories</h2></div>
+          <div className="premium-section-heading"><h2 id="featured-heading">Popular Categories</h2></div>
           <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
             {featured.map(({ title, blurb, filters, icon: Icon }, index) => (
               <Link key={title} href={quizHref(filters, 10)} className="premium-module game-launch group">
@@ -66,10 +66,10 @@ export default async function QuizOverview() {
       )}
       {hasQuestions && <>
         <CountryQuizSelector rows={availability} />
-        <section className="grid gap-3 sm:grid-cols-2" aria-label="More game modes">
+        <section className="grid gap-3 sm:grid-cols-2" aria-label="More Game Modes">
           <Link href={quizHref({ mode: 'speed' }, 10)} className="premium-module game-launch flex-row items-center gap-3">
             <span className="premium-module-icon"><Timer size={22} /></span>
-            <div><h3 className="font-bold">Speed challenge</h3><p className="text-xs text-ink-400">10 seconds per question.</p></div>
+            <div><h3 className="font-bold">Speed Challenge</h3><p className="text-xs text-ink-400">10 seconds per question.</p></div>
           </Link>
           <Link href={quizHref({ mode: 'survival' }, 20)} className="premium-module game-launch flex-row items-center gap-3">
             <span className="premium-module-icon premium-module-blue"><Heart size={22} /></span>

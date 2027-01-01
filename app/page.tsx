@@ -60,7 +60,7 @@ export default function HomePage() {
               href="/articles"
               className="rounded-md border border-navy-700 px-5 py-2.5 font-semibold transition hover:bg-navy-800"
             >
-              Read articles
+              Read Articles
             </Link>
           </div>
         </div>
@@ -87,30 +87,30 @@ export default function HomePage() {
           {[
             { name: 'Quiz Arena', href: '/quiz', desc: 'Test your knowledge', icon: Trophy },
             {
-              name: 'Daily challenge',
+              name: 'Daily Challenge',
               href: '/games/daily',
               desc: 'A fresh daily quiz',
               icon: CalendarDays,
             },
             {
-              name: 'Guess the cricketer',
+              name: 'Guess the Cricketer',
               href: '/games/guess',
               desc: 'Progressive clues',
               icon: Target,
             },
             {
-              name: 'Auction simulator',
+              name: 'Auction Simulator',
               href: '/games/auction',
               desc: 'Build a squad',
               icon: Gavel,
             },
             {
-              name: 'Cricket calculators',
+              name: 'Cricket Calculators',
               href: '/calculators',
               desc: 'NRR, DLS and more',
               icon: Calculator,
             },
-            { name: 'On this day', href: '/history', desc: 'Cricket history', icon: History },
+            { name: 'On This Day', href: '/history', desc: 'Cricket history', icon: History },
           ].map(({ name, href, desc, icon: Icon }, index) => (
             <Link key={href} href={href} className="premium-module group">
               <span className={'premium-module-icon ' + (index % 2 ? 'premium-module-blue' : '')}>
@@ -143,7 +143,7 @@ export default function HomePage() {
 
       <section aria-labelledby="play-heading" className="premium-home-hero rounded-2xl p-4 sm:p-5">
         <div className="premium-section-heading">
-          <h2 id="play-heading">Run your own tournament</h2>
+          <h2 id="play-heading">Run Your Own Tournament</h2>
         </div>
         <div className="grid gap-4 md:grid-cols-2">
           <Link href="/tournaments" className="premium-module flex-row items-center gap-4">
@@ -151,7 +151,7 @@ export default function HomePage() {
               <Trophy size={25} aria-hidden="true" />
             </span>
             <div>
-              <h3 className="font-bold">Tournament manager</h3>
+              <h3 className="font-bold">Tournament Manager</h3>
               <p className="mt-1 text-sm text-ink-400">Fixtures, results and points tables.</p>
             </div>
             <ArrowRight className="ml-auto" size={20} aria-hidden="true" />

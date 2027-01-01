@@ -139,7 +139,7 @@ export default function QuizGame({ questions, mode = 'standard', country }: { qu
 
     return (
       <div className="mx-auto max-w-xl rounded-2xl border border-navy-700 bg-navy-900 p-8 text-center">
-        <h2 className="text-2xl font-extrabold">Quiz complete</h2>
+        <h2 className="text-2xl font-extrabold">Quiz Complete</h2>
         <p className="mt-6 text-5xl font-extrabold text-orange-500">
           {score} <span className="text-ink-400">/ {review.length}</span>
         </p>
@@ -176,7 +176,7 @@ export default function QuizGame({ questions, mode = 'standard', country }: { qu
                 onClick={() => void save()}
                 className="mt-2 rounded-md border border-navy-700 px-4 py-2 font-semibold text-white transition hover:bg-navy-800"
               >
-                Try saving again
+                Try Saving Again
               </button>
             </div>
           )}
@@ -188,7 +188,7 @@ export default function QuizGame({ questions, mode = 'standard', country }: { qu
             onClick={() => window.location.reload()}
             className="rounded-md bg-orange-500 px-5 py-2.5 font-semibold text-white transition hover:bg-orange-400"
           >
-            Play again
+            Play Again
           </button>
           <Link
             href="/quiz"
@@ -198,11 +198,11 @@ export default function QuizGame({ questions, mode = 'standard', country }: { qu
           </Link>
         </div>
         <button type="button" className="premium-secondary mt-4" onClick={() => void share()}>
-          Challenge a friend
+          Challenge a Friend
         </button>
         {shareMessage && <p role="status" className="mt-2 text-sm text-ink-400">{shareMessage}</p>}
         <details className="mt-6 text-left">
-          <summary className="font-semibold">Review answers</summary>
+          <summary className="font-semibold">Review Answers</summary>
           <div className="mt-3 space-y-3">
             {review.map(({ question, response, selected }) => (
               <div key={question.id} className="rounded-lg border border-navy-700 p-3 text-sm">
@@ -234,7 +234,7 @@ export default function QuizGame({ questions, mode = 'standard', country }: { qu
       <div
         className="mt-2 h-2 overflow-hidden rounded-full bg-navy-800"
         role="progressbar"
-        aria-label="Quiz progress"
+        aria-label="Quiz Progress"
         aria-valuemin={0}
         aria-valuemax={total}
         aria-valuenow={index + (result ? 1 : 0)}
@@ -298,14 +298,14 @@ export default function QuizGame({ questions, mode = 'standard', country }: { qu
                     <CheckCircle2
                       size={20}
                       className="text-green-500"
-                      aria-label="Correct answer"
+                      aria-label="Correct Answer"
                     />
                   )}
                   {isWrongPick && (
                     <XCircle
                       size={20}
                       className="text-red-500"
-                      aria-label="Your answer was incorrect"
+                      aria-label="Your Answer Was Incorrect"
                     />
                   )}
                 </button>
@@ -315,7 +315,7 @@ export default function QuizGame({ questions, mode = 'standard', country }: { qu
         </ul>
 
         {!result && !checking && !error && (
-          <button type="button" className="mt-4 text-sm font-semibold text-blue-400" onClick={() => void handleAnswer(null)}>Skip question</button>
+          <button type="button" className="mt-4 text-sm font-semibold text-blue-400" onClick={() => void handleAnswer(null)}>Skip Question</button>
         )}
         {error && (
           <div
@@ -328,7 +328,7 @@ export default function QuizGame({ questions, mode = 'standard', country }: { qu
               onClick={() => void handleAnswer(selectedId)}
               className="mt-3 rounded-md bg-orange-500 px-4 py-2 font-semibold text-white hover:bg-orange-400"
             >
-              Try again
+              Try Again
             </button>
           </div>
         )}

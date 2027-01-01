@@ -85,7 +85,7 @@ export default function RecordForm({
             </datalist>
           </label>
           <label>
-            Internal playing role
+            Internal Playing Role
             <select
               className={field + ' mt-1 block w-full'}
               name="role"
@@ -98,7 +98,7 @@ export default function RecordForm({
             </select>
           </label>
           <label>
-            Hint difficulty
+            Hint Difficulty
             <select
               className={field + ' mt-1 block w-full'}
               name="difficulty"
@@ -113,7 +113,7 @@ export default function RecordForm({
       ) : (
         <>
           <label>
-            Historical event date
+            Historical Event Date
             <input
               className={field + ' mt-1 block w-full'}
               type="date"
@@ -150,7 +150,7 @@ export default function RecordForm({
       </label>
       {kind === 'guess' ? (
         <label className="md:col-span-2">
-          Optional answer explanation
+          Optional Answer Explanation
           <textarea
             className={field + ' mt-1 block w-full'}
             name="explanation"

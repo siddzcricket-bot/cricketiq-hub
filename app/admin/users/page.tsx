@@ -43,7 +43,7 @@ async function Users({
   return (
     <div className="space-y-4">
       <header>
-        <h1 className="text-3xl font-black">Users and roles</h1>
+        <h1 className="text-3xl font-black">Users and Roles</h1>
         <p className="text-ink-400">
           Manage account availability and editorial access. Contributor access requires an
           application; room roles are managed inside individual rooms.
@@ -52,19 +52,19 @@ async function Users({
       <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
         <Metric label="Accounts" value={total.count ?? 0} />
         <Metric label="Admins" value={admins.count ?? 0} />
-        <Metric label="Approved contributors" value={contributors.count ?? 0} />
+        <Metric label="Approved Contributors" value={contributors.count ?? 0} />
         <Metric label="Inactive" value={inactive.count ?? 0} />
       </div>
       <form className={panel + ' flex flex-wrap gap-2'}>
         <input name="q" placeholder="Search display name" defaultValue={q} className={field} />
         <select name="role" defaultValue={role} className={field}>
-          <option value="">All roles</option>
+          <option value="">All Roles</option>
           <option value="user">User</option>
           <option value="contributor">Contributor</option>
           <option value="admin">Admin</option>
         </select>
         <select name="active" className={field} defaultValue={active}>
-          <option value="">All accounts</option>
+          <option value="">All Accounts</option>
           <option value="true">Active</option>
           <option value="false">Inactive</option>
         </select>
@@ -121,7 +121,7 @@ async function Users({
                         </select>
                         <select
                           name="active"
-                          aria-label="Account status"
+                          aria-label="Account Status"
                           defaultValue={String(u.is_active)}
                           className={field}
                         >

@@ -77,16 +77,16 @@ export default function Tournament() {
             }
           }}
         >
-          Load saved tournament
+          Load Saved Tournament
         </button>
         <button className={field} onClick={exportData}>
-          Export backup
+          Export Backup
         </button>
       </div>
       <section className="space-y-3 rounded-xl border border-navy-700 bg-navy-900 p-5">
-        <h2 className="text-xl font-bold">Tournament setup</h2>
+        <h2 className="text-xl font-bold">Tournament Setup</h2>
         <input
-          aria-label="Tournament name"
+          aria-label="Tournament Name"
           className={field}
           value={data.name}
           onChange={(e) => save({ ...data, name: e.target.value })}
@@ -98,7 +98,7 @@ export default function Tournament() {
           onChange={(e) => setNames(e.target.value)}
         />
         <label>
-          Overs per innings{' '}
+          Overs per Innings{' '}
           <input
             type="number"
             min="1"
@@ -139,12 +139,12 @@ export default function Tournament() {
             setNotice('Fixtures generated')
           }}
         >
-          Generate round robin
+          Generate Round Robin
         </button>
         <div className="flex flex-wrap gap-3">
           {(['win', 'tie', 'nr'] as const).map((k) => (
             <label key={k}>
-              {k === 'nr' ? 'No result' : k} points{' '}
+              {k === 'nr' ? 'No result' : k} Points{' '}
               <input
                 type="number"
                 min="0"
@@ -158,7 +158,7 @@ export default function Tournament() {
       </section>
       {notice && <p role="status">{notice}</p>}
       <section className="overflow-x-auto rounded-xl border border-navy-700 bg-navy-900 p-4">
-        <h2 className="text-xl font-bold">{data.name} · Points table</h2>
+        <h2 className="text-xl font-bold">{data.name} · Points Table</h2>
         <table className="w-full text-left text-sm">
           <thead>
             <tr>
@@ -192,18 +192,18 @@ export default function Tournament() {
         </table>
       </section>
       <section className="space-y-3">
-        <h2 className="text-xl font-bold">Fixtures & innings scorecards</h2>
+        <h2 className="text-xl font-bold">Fixtures & Innings Scorecards</h2>
         {data.matches.map((m) => (
           <article key={m.id} className="rounded-xl border border-navy-700 bg-navy-900 p-4">
             <p className="text-sm text-orange-400">
               {m.id} · {m.overs} overs · {m.status}
             </p>
             <h3 className="text-lg font-bold">
-              {m.home} vs {m.away}
+              {m.home} Vs {m.away}
             </h3>
             <div className="flex flex-wrap gap-2">
               <input
-                aria-label="Match date and time"
+                aria-label="Match Date and Time"
                 type="datetime-local"
                 className={field}
                 value={m.date}
@@ -272,26 +272,26 @@ export default function Tournament() {
                     />
                     <label>
                       <input type="checkbox" name={k + 'out'} defaultChecked={score?.allOut} /> All
-                      out
+                      Out
                     </label>
                   </div>
                 )
               })}
               <div className="flex flex-wrap gap-2">
-                <button className="rounded bg-blue-500 p-2 text-white">Save result</button>
+                <button className="rounded bg-blue-500 p-2 text-white">Save Result</button>
                 <button
                   type="button"
                   className={field}
                   onClick={() => patch(m.id, { status: 'no-result' })}
                 >
-                  No result
+                  No Result
                 </button>
                 <button
                   type="button"
                   className={field}
                   onClick={() => patch(m.id, { status: 'scheduled' })}
                 >
-                  Reset status
+                  Reset Status
                 </button>
               </div>
             </form>

@@ -18,7 +18,7 @@ export default function CalculatorsPage() {
 
       <CricketCalculators />
       <section className="space-y-3">
-        <h2 className="text-xl font-bold">Calculator guides and examples</h2>
+        <h2 className="text-xl font-bold">Calculator Guides and Examples</h2>
         <div className="grid gap-3 sm:grid-cols-2">
           {calculatorPages.map((tool) => (
             <Link

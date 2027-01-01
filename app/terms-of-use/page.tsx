@@ -4,7 +4,7 @@ export const metadata = pageMetadata('/terms-of-use')
 export default function Page() {
   return (
     <article className="mx-auto max-w-3xl space-y-6 px-4 py-12">
-      <h1 className="text-4xl font-bold">Terms of use</h1>
+      <h1 className="text-4xl font-bold">Terms of Use</h1>
       <section className="space-y-2">
         <h2 className="text-xl font-semibold">Using CricketIQ</h2>
         <p>
@@ -14,7 +14,7 @@ export default function Page() {
         </p>
       </section>
       <section className="space-y-2">
-        <h2 className="text-xl font-semibold">Accounts and contributions</h2>
+        <h2 className="text-xl font-semibold">Accounts and Contributions</h2>
         <p>
           Keep your account secure. Submit original or authorised content, respect privacy and
           intellectual property, and avoid abusive, misleading or harmful material. Contributions
@@ -22,14 +22,14 @@ export default function Page() {
         </p>
       </section>
       <section className="space-y-2">
-        <h2 className="text-xl font-semibold">External services</h2>
+        <h2 className="text-xl font-semibold">External Services</h2>
         <p>
           External links, social posts and embedded content may be operated by third parties. Their own
           terms and privacy notices apply. CricketIQ does not control their availability or content.
         </p>
       </section>
       <section className="space-y-2">
-        <h2 className="text-xl font-semibold">Questions or corrections</h2>
+        <h2 className="text-xl font-semibold">Questions or Corrections</h2>
         <p>
           See our{' '}
           <Link href="/contact-us" className="text-blue-400">

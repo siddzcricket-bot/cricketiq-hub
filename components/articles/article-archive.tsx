@@ -36,7 +36,7 @@ export default async function ArticleArchive({ searchParams }: Props) {
         !filters.author &&
         filters.page === 1 && (
           <section className="mt-6 rounded-xl border border-navy-700 bg-navy-900 p-4">
-            <h2 className="mb-3 text-lg font-bold">Trending · last 7 days</h2>
+            <h2 className="mb-3 text-lg font-bold">Trending · Last 7 Days</h2>
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
               {trending.map((a) => (
                 <Link

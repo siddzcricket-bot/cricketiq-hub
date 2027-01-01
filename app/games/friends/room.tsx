@@ -2,6 +2,8 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { createClient } from '@supabase/supabase-js'
+import { guestOptionLabel } from '@/lib/ui-label'
+import { guestAuthMessage } from '@/lib/guest-auth'
 import { createBrowserSupabase } from '@/lib/supabase/browser'
 
 type Question = { id: number; text: string; options: { id: number; text: string }[] }
@@ -10,7 +12,7 @@ type Room = { id: string; host: boolean; started: boolean; startsAt?: string; fi
 type Message = { id: number; name: string; body: string; me: boolean; kind: string }
 const reactions = ['👏','🔥','🏏','😂','😮','💪','Good luck!','Great shot!','Well played!']
 const names = ['Aarav','Vivaan','Ananya','Diya','Kabir','Riya','Arjun','Meera','Aditya','Kavya','Ishaan','Saanvi']
-const panel = 'space-y-3 rounded-2xl border border-navy-700 bg-navy-900 p-4'
+const panel = 'space-y-5 rounded-2xl border border-navy-700 bg-navy-900 p-4 sm:p-6'
 const primary = 'rounded-xl bg-orange-500 px-4 py-3 font-bold text-white disabled:opacity-50'
 const secondary = 'rounded-xl border border-navy-700 px-3 py-2 font-semibold hover:border-blue-400 disabled:opacity-50'
 const field = 'w-full rounded-xl border border-navy-700 bg-navy-950 p-3 text-ink-100'
@@ -68,13 +70,16 @@ export default function FriendRoom() {
     try{await task()}catch(e){setError(e instanceof Error?e.message:'Unable to connect. Try again.')}finally{lock.current=false;setBusy(false)}
   }
   async function ensureGuest(){
-    const {data}=await client.auth.getSession()
-    if(!data.session){
+    const {data,error}=await client.auth.getSession()
+    if(error) throw Error(guestAuthMessage(error))
+    let session=data.session
+    if(!session){
       const result=await client.auth.signInAnonymously({options:{data:{display_name:nickname.trim()}}})
-      if(result.error) throw Error('Guest access is unavailable. Sign in or ask CricketIQ to enable guest access.')
+      if(result.error) throw Error(guestAuthMessage(result.error))
+      session=result.data.session
     }
-    const current=await client.auth.getSession()
-    if(current.data.session?.user.is_anonymous){await rpc('friend_set_guest_name',{p_name:nickname.trim()});localStorage.setItem('cricketiq-guest-name',nickname.trim())}
+    if(!session) throw Error('Unable to start a guest session. Please try again.')
+    if(session.user.is_anonymous){await rpc('friend_set_guest_name',{p_name:nickname.trim()});localStorage.setItem('cricketiq-guest-name',nickname.trim())}
   }
   function join(value?:string){
     void run(async()=>{
@@ -109,32 +114,32 @@ export default function FriendRoom() {
   const result=room?.round?.result
   const me=room?.members.find(m=>m.me)
   const unread=messages.filter(m=>!m.me&&m.id>lastRead).length
-  const select=(label:string,value:string,onChange:(v:string)=>void,options:{id:string;name:string}[])=><label className="block space-y-1"><span className="text-sm font-medium">{label}</span><select className={field} value={value} onChange={e=>onChange(e.target.value)}><option value="">Any / random</option>{options.map(o=><option key={o.id} value={o.id}>{o.name}</option>)}</select></label>
-  const choices=(list:string[])=>list.map(id=>({id,name:id}))
+  const select=(label:string,value:string,onChange:(v:string)=>void,options:{id:string;name:string}[])=><label className="block space-y-1"><span className="text-sm font-medium">{label}</span><select className={field} value={value} onChange={e=>onChange(e.target.value)}><option value="">Any / Random</option>{options.map(o=><option key={o.id} value={o.id}>{o.name}</option>)}</select></label>
+  const choices=(list:string[])=>list.map(id=>({id,name: guestOptionLabel(id)}))
   return <div className="space-y-4">
     {error&&<p role="alert" className="rounded-xl border border-red-400 p-3 text-red-400">{error}</p>}
     {!room?<><section className={panel}>
-      {guest&&<label className="block space-y-1"><span className="font-bold">Guest nickname</span><input className={field} value={nickname} maxLength={30} onChange={e=>setNickname(e.target.value)}/><span className="text-sm text-ink-400">No account registration required for private matches.</span></label>}
-      <h2 className="text-xl font-bold">Create a room</h2>
-      <label className="block">Game<select className={field} value={game} onChange={e=>{setGame(e.target.value);setCountry('');setEra('');setDifficulty('');setPack('');setSubject('')}}><option value="quiz">Cricket quiz</option><option value="guess">Guess the Player</option></select></label>
+      {guest&&<label className="block space-y-1"><span className="font-bold">Guest Nickname</span><input className={field} value={nickname} maxLength={30} onChange={e=>setNickname(e.target.value)}/><span className="text-sm text-ink-400">No account registration required for private matches.</span></label>}
+      <h2 className="text-xl font-bold">Create a Challenge</h2>
+      <label className="block">Game<select className={field} value={game} onChange={e=>{setGame(e.target.value);setCountry('');setEra('');setDifficulty('');setPack('');setSubject('')}}><option value="quiz">Cricket Quiz</option><option value="guess">Guess the Player</option></select></label>
       {game==='quiz'&&<>{select('Collection',pack,setPack,choices(['ipl','world-cup','women','eras','matches','records','laws','grounds']))}{select('Category',subject,setSubject,subjects.map(s=>({id:String(s.id),name:s.name})))}</>}
       {select('Country',country,setCountry,game==='guess'?choices(guessFilters.countries):[{id:'IN',name:'India'},{id:'AU',name:'Australia'},{id:'EN',name:'England'},{id:'PK',name:'Pakistan'},{id:'NZ',name:'New Zealand'},{id:'ZA',name:'South Africa'},{id:'WI',name:'West Indies'},{id:'LK',name:'Sri Lanka'},{id:'BD',name:'Bangladesh'},{id:'AF',name:'Afghanistan'}])}
       {select('Era',era,setEra,choices(game==='guess'?guessFilters.eras:['1970s','1980s','1990s','2000s','2010s','2020s']))}
       {select('Difficulty',difficulty,setDifficulty,choices(game==='guess'?['Easy','Medium','Hard']:['beginner','intermediate','advanced','expert','legend']))}
       <label className="block">Questions<select className={field} value={count} onChange={e=>setCount(Number(e.target.value))}>{[5,10,15,20].map(n=><option key={n}>{n}</option>)}</select></label>
-      <button className={primary} disabled={busy||!ready} onClick={()=>join()}>Create lobby</button>
-      </section><section className={panel}><h2 className="text-xl font-bold">Join friends</h2><input aria-label="Room code" className={field} value={code} maxLength={6} placeholder="6-character code" onChange={e=>setCode(e.target.value.toUpperCase())}/><button className={primary} disabled={busy||!ready||code.length!==6} onClick={()=>join(code)}>Join lobby</button></section></>:<>
+      <button className={primary} disabled={busy||!ready} onClick={()=>join()}>Create Lobby</button>
+      </section><section className={panel}><h2 className="text-xl font-bold">Join a Challenge</h2><input aria-label="Room Code" className={field} value={code} maxLength={6} placeholder="6-character code" onChange={e=>setCode(e.target.value.toUpperCase())}/><button className={primary} disabled={busy||!ready||code.length!==6} onClick={()=>join(code)}>Join Lobby</button></section></>:<>
       <section className={panel}>
-        <div className="flex flex-wrap items-center justify-between gap-3"><div><p className="text-sm text-ink-400">Room code</p><p className="select-all text-4xl font-black tracking-widest text-orange-400">{room.id}</p></div><button className={secondary} onClick={()=>void run(async()=>{await navigator.clipboard.writeText(location.origin+'/games/friends?code='+room.id)})}>Copy invite link</button></div>
+        <div className="flex flex-wrap items-center justify-between gap-3"><div><p className="text-sm text-ink-400">Room Code</p><p className="select-all text-4xl font-black tracking-widest text-orange-400">{room.id}</p></div><button className={secondary} onClick={()=>void run(async()=>{await navigator.clipboard.writeText(location.origin+'/games/friends?code='+room.id)})}>Copy Invite Link</button></div>
         <p>{room.members.length}/12 players · {room.started?(room.round?'In progress':'Starting shortly…'):'Waiting for the host'}</p>
         {room.members.map(m=><div key={m.id} className="flex flex-wrap items-center gap-2"><span className="flex-1">{m.name}{m.host?' · Host':''}{m.me?' · You':''}{m.finished?' · Finished':''}</span>{room.host&&!m.me&&<><button className={secondary} onClick={()=>void run(()=>rpc('friend_lobby_moderate',{p_code:room.id,p_user:m.id,p_action:m.muted?'unmute':'mute'}))}>{m.muted?'Unmute':'Mute'}</button><button className={secondary} onClick={()=>void run(()=>rpc('friend_lobby_moderate',{p_code:room.id,p_user:m.id,p_action:'remove'}))}>Remove</button></>}</div>)}
-        {!room.started&&room.host&&<button disabled={busy||room.members.length<2} className={primary} onClick={()=>void run(()=>rpc('friend_lobby_start',{p_code:room.id}))}>Start challenge</button>}
-        <button className={secondary} onClick={()=>void run(async()=>{await rpc('friend_lobby_leave',{p_code:room.id});setRoom(null);setPicks([]);setMessages([])})}>Leave room</button>
+        {!room.started&&room.host&&<button disabled={busy||room.members.length<2} className={primary} onClick={()=>void run(()=>rpc('friend_lobby_start',{p_code:room.id}))}>Start Challenge</button>}
+        <button className={secondary} onClick={()=>void run(async()=>{await rpc('friend_lobby_leave',{p_code:room.id});setRoom(null);setPicks([]);setMessages([])})}>Leave Room</button>
       </section>
-      {q&&!result&&<section className={panel}><p className="text-sm text-ink-400">Question {picks.length+1} / {room.round?.questions.length}</p><div className="h-2 overflow-hidden rounded-full bg-navy-700"><div className="h-full bg-orange-500 transition-all" style={{width:100*picks.length/(room.round?.questions.length||1)+'%'}}/></div><h2 className="text-xl font-bold">{q.text}</h2>{q.options.map(o=><button key={o.id} aria-pressed={selected===o.id} className={secondary+' block w-full text-left '+(selected===o.id?'border-orange-500 bg-orange-500/10':'')} onClick={()=>setSelected(o.id)}>{o.text}</button>)}<button className={primary} disabled={selected===null||busy} onClick={()=>void run(next)}>{picks.length+1===room.round?.questions.length?'Submit':'Next question'}</button></section>}
-      {result&&<section className={panel}><h2 className="text-3xl font-black">{result.score}/{result.total} · Innings complete</h2><h3 className="font-bold">Standings</h3>{room.round?.board.map((r,i)=><div key={i} className="flex justify-between"><span>{i+1}. {r.name}{r.me?' (you)':''}</span><b>{r.score}/{r.total}</b></div>)}{room.host&&<button className={primary} onClick={()=>void run(async()=>{const id=await rpc<string>('friend_lobby_rematch',{p_code:room.id});setRoom(await rpc<Room>('friend_lobby_join',{p_code:id}));setPicks([]);setSelected(null);setMessages([])})}>Offer rematch</button>}{room.rematchCode&&<button className={primary} onClick={()=>join(room.rematchCode)}>Join rematch</button>}{result.answers.map((a,i)=><details key={i}><summary>{a.selected===a.correct?'✓':'✕'} {a.question}</summary><p className="text-green-500">{a.options.find(o=>o.id===a.correct)?.text}</p><p>{a.explanation}</p></details>)}</section>}
-      <section className={panel}><button className="flex w-full justify-between text-left text-lg font-bold" aria-expanded={open} onClick={()=>setOpen(v=>!v)}>Room chat {unread&&!open?'· '+unread+' new':''}<span>{open?'−':'+'}</span></button>
-      {open&&<><div className="max-h-64 space-y-2 overflow-y-auto" aria-live="polite">{messages.map(m=><div key={m.id} className={'rounded-lg bg-navy-800 p-2 '+(m.me?'text-right':'')}><p className="text-xs font-bold text-blue-400">{m.me?'You':m.name}</p><p className="break-words">{m.body}</p>{!m.me&&<button className="text-xs text-ink-400" onClick={()=>void run(async()=>{await rpc('friend_chat_report',{p_code:room.id,p_message:m.id});setError('Message reported.')})}>Report</button>}</div>)}</div><div className="flex flex-wrap gap-2">{reactions.map(r=><button disabled={busy||me?.muted} className={secondary} key={r} onClick={()=>send(r,'reaction')}>{r}</button>)}</div>{me?.muted?<p>The host has muted your chat.</p>:<form className="flex gap-2" onSubmit={e=>{e.preventDefault();send(body,'text')}}><input aria-label="Chat message" className={field} value={body} maxLength={250} onChange={e=>setBody(e.target.value)} placeholder="Message your friends"/><button className={primary} disabled={busy||!body.trim()}>Send</button></form>}</>}
+      {q&&!result&&<section className={panel}><p className="text-sm text-ink-400">Question {picks.length+1} / {room.round?.questions.length}</p><div className="h-2 overflow-hidden rounded-full bg-navy-700"><div className="h-full bg-orange-500 transition-all" style={{width:100*picks.length/(room.round?.questions.length||1)+'%'}}/></div><h2 className="text-xl font-bold">{q.text}</h2>{q.options.map(o=><button key={o.id} aria-pressed={selected===o.id} className={secondary+' block w-full text-left '+(selected===o.id?'border-orange-500 bg-orange-500/10':'')} onClick={()=>setSelected(o.id)}>{o.text}</button>)}<button className={primary} disabled={selected===null||busy} onClick={()=>void run(next)}>{picks.length+1===room.round?.questions.length?'Submit':'Next Question'}</button></section>}
+      {result&&<section className={panel}><h2 className="text-3xl font-black">{result.score}/{result.total} · Innings Complete</h2><h3 className="font-bold">Standings</h3>{room.round?.board.map((r,i)=><div key={i} className="flex justify-between"><span>{i+1}. {r.name}{r.me?' (you)':''}</span><b>{r.score}/{r.total}</b></div>)}{room.host&&<button className={primary} onClick={()=>void run(async()=>{const id=await rpc<string>('friend_lobby_rematch',{p_code:room.id});setRoom(await rpc<Room>('friend_lobby_join',{p_code:id}));setPicks([]);setSelected(null);setMessages([])})}>Offer Rematch</button>}{room.rematchCode&&<button className={primary} onClick={()=>join(room.rematchCode)}>Join Rematch</button>}{result.answers.map((a,i)=><details key={i}><summary>{a.selected===a.correct?'✓':'✕'} {a.question}</summary><p className="text-green-500">{a.options.find(o=>o.id===a.correct)?.text}</p><p>{a.explanation}</p></details>)}</section>}
+      <section className={panel}><button className="flex w-full justify-between text-left text-lg font-bold" aria-expanded={open} onClick={()=>setOpen(v=>!v)}>Room Chat {unread&&!open?'· '+unread+' new':''}<span>{open?'−':'+'}</span></button>
+      {open&&<><div className="max-h-64 space-y-2 overflow-y-auto" aria-live="polite">{messages.map(m=><div key={m.id} className={'rounded-lg bg-navy-800 p-2 '+(m.me?'text-right':'')}><p className="text-xs font-bold text-blue-400">{m.me?'You':m.name}</p><p className="break-words">{m.body}</p>{!m.me&&<button className="text-xs text-ink-400" onClick={()=>void run(async()=>{await rpc('friend_chat_report',{p_code:room.id,p_message:m.id});setError('Message reported.')})}>Report</button>}</div>)}</div><div className="flex flex-wrap gap-2">{reactions.map(r=><button disabled={busy||me?.muted} className={secondary} key={r} onClick={()=>send(r,'reaction')}>{r}</button>)}</div>{me?.muted?<p>The host has muted your chat.</p>:<form className="flex gap-2" onSubmit={e=>{e.preventDefault();send(body,'text')}}><input aria-label="Chat Message" className={field} value={body} maxLength={250} onChange={e=>setBody(e.target.value)} placeholder="Message your friends"/><button className={primary} disabled={busy||!body.trim()}>Send</button></form>}</>}
       </section>
     </>}
   </div>

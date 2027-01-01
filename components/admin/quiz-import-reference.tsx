@@ -44,7 +44,7 @@ export default function QuizImportReference({ categories }: { categories: QuizCa
           <FileSpreadsheet size={22} />
         </div>
         <div>
-          <h2 className="font-bold">Prepare your CSV</h2>
+          <h2 className="font-bold">Prepare Your CSV</h2>
           <p className="text-xs text-ink-400">Use the supported column names.</p>
         </div>
       </div>
@@ -53,7 +53,7 @@ export default function QuizImportReference({ categories }: { categories: QuizCa
         onClick={downloadTemplate}
         className="flex w-full items-center justify-center gap-2 rounded-lg border border-blue-500/50 bg-blue-500/5 px-4 py-3 text-sm font-semibold text-blue-400 transition hover:bg-blue-500/15"
       >
-        <Download size={17} /> Download template
+        <Download size={17} /> Download Template
       </button>
       <p className="text-xs leading-relaxed text-ink-400">
         Includes an example question. Replace it with your own rows, then save from Excel as{' '}
@@ -74,7 +74,7 @@ export default function QuizImportReference({ categories }: { categories: QuizCa
       </div>
       <details className="rounded-lg border border-navy-700 bg-navy-950 p-3 text-sm">
         <summary className="cursor-pointer font-semibold">
-          Optional fields & accepted values
+          Optional Fields & Accepted Values
         </summary>
         <dl className="mt-3 space-y-3 text-xs leading-relaxed">
           <div>
@@ -101,7 +101,7 @@ export default function QuizImportReference({ categories }: { categories: QuizCa
       </details>
       <details className="rounded-lg border border-navy-700 bg-navy-950 p-3 text-sm">
         <summary className="cursor-pointer font-semibold">
-          Category ID reference ({categories.length})
+          Category ID Reference ({categories.length})
         </summary>
         <div className="mt-3 space-y-3">
           <button
@@ -122,7 +122,7 @@ export default function QuizImportReference({ categories }: { categories: QuizCa
             }
             className="inline-flex items-center gap-2 text-xs font-semibold text-blue-400 cricket-inline-action"
           >
-            <Download size={15} /> Download category IDs
+            <Download size={15} /> Download Category IDs
           </button>
           <div className="max-h-56 overflow-auto rounded-md border border-navy-700">
             <table className="w-full text-left text-xs">

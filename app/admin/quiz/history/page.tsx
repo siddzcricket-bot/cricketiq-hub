@@ -209,7 +209,7 @@ export default function Page({ searchParams }: { searchParams: Promise<RawParams
       <Link href="/admin/quiz" className={link}>
         ← Question bank
       </Link>
-      <h1 className="text-2xl font-extrabold">Quiz import history</h1>
+      <h1 className="text-2xl font-extrabold">Quiz Import History</h1>
       <QuizManagementNav active="history" />
       <Suspense fallback={<p>Loading imports…</p>}>
         <Content searchParams={searchParams} />

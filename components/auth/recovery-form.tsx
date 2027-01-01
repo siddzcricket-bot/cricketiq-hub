@@ -13,13 +13,13 @@ export function ForgotPasswordForm() {
       <div className="mb-4 inline-flex rounded-xl bg-blue-500/10 p-3 text-blue-400">
         <Mail size={26} aria-hidden="true" />
       </div>
-      <h1 className="text-2xl font-bold">Forgot your password?</h1>
+      <h1 className="text-2xl font-bold">Forgot Your Password?</h1>
       <p className="mt-2 text-sm text-ink-400">
         Enter the email address associated with your CricketIQ account.
       </p>
       <form action={action} className="mt-6 space-y-4">
         <label className="block text-sm font-medium" htmlFor="recovery-email">
-          Email address
+          Email Address
         </label>
         <input
           id="recovery-email"
@@ -70,7 +70,7 @@ export function ForgotPasswordForm() {
         href="/login"
         className="cricket-inline-action mt-5 inline-flex items-center gap-2 text-sm font-semibold text-blue-400"
       >
-        <ArrowLeft size={16} aria-hidden="true" /> Back to sign in
+        <ArrowLeft size={16} aria-hidden="true" /> Back to Sign in
       </Link>
     </div>
   )
@@ -87,7 +87,7 @@ export function ResetPasswordForm() {
       <div className="mb-4 inline-flex rounded-xl bg-blue-500/10 p-3 text-blue-400">
         <KeyRound size={26} aria-hidden="true" />
       </div>
-      <h1 className="text-2xl font-bold">Reset your password</h1>
+      <h1 className="text-2xl font-bold">Reset Your Password</h1>
       <div className="mt-3 flex items-center gap-2 text-sm text-status-success">
         <ShieldCheck size={18} aria-hidden="true" /> Recovery link verified
       </div>
@@ -98,7 +98,7 @@ export function ResetPasswordForm() {
       <form action={action} className="mt-6 space-y-4">
         <div>
           <label htmlFor="new-password" className="mb-1 block text-sm font-medium">
-            New password
+            New Password
           </label>
           <div className="relative">
             <input
@@ -126,7 +126,7 @@ export function ResetPasswordForm() {
         </div>
         <div>
           <label htmlFor="confirm-password" className="mb-1 block text-sm font-medium">
-            Confirm new password
+            Confirm New Password
           </label>
           <input
             className="auction-field w-full"

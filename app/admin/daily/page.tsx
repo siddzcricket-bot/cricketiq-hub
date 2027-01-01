@@ -40,7 +40,7 @@ async function Content({ params }: { params: Promise<{ from?: string; to?: strin
     <div className="space-y-4">
       <ScheduleForm today={today} categories={categories} />
       <section className={panel + ' space-y-3'}>
-        <h2 className="font-bold">Challenge calendar</h2>
+        <h2 className="font-bold">Challenge Calendar</h2>
         <form className="flex flex-wrap items-end gap-2">
           <label>
             From
