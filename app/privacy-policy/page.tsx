@@ -25,7 +25,11 @@ const sections = [
   ],
   [
     'Retention and your choices',
-    'Stored information may remain until it is deleted or no longer needed. You can sign out and clear local browser storage. For access, correction or deletion requests, see Contact Us; a dedicated request channel is not yet available.',
+    'Stored information may remain until it is deleted or no longer needed. You can sign out and clear local browser storage. For access and correction, contact us. Account deletion can be requested from the mobile profile or our account deletion page. We review requests manually. Published material and necessary security or moderation records may be retained where appropriate.',
+  ],
+  [
+    'CricketIQ Quiz mobile app',
+    'The app stores quiz history, downloaded practice questions, preferences and unfinished sessions on your device. Signed-in attempts and daily challenge scores may be stored on our servers. Friend challenge participants who complete the same challenge can see each other’s display names and scores. Submitted question reports and account deletion requests are available to authorized administrators. The app does not need location or contacts for these features.',
   ],
   [
     'Children and changes',
@@ -40,7 +44,7 @@ export default function Page() {
       </Link>
       <h1 className="mt-3 text-4xl font-black sm:text-5xl">Privacy Policy</h1>
       <p className="mt-4 text-lg text-ink-400">
-        How CricketIQ Hub handles information. Last updated: 27 December 2026.
+        How CricketIQ Hub handles information. Last updated: 1 January 2027.
       </p>
       <div className="mt-8 space-y-6">
         {sections.map(([heading, body]) => (
@@ -56,6 +60,7 @@ export default function Page() {
       <div className="mt-6">
         <AnalyticsPreferences />
       </div>
+      <Link href="/account-deletion" className="mt-6 block text-orange-500 cricket-inline-action">Request account deletion</Link>
       <Link href="/contact-us" className="mt-6 inline-block text-orange-500 cricket-inline-action">
         Contact Us
       </Link>

@@ -25,6 +25,7 @@ const groups = [
     [
       ['Users and roles', 'users'],
       ['Contributor moderation', 'contributors'],
+      ['Mobile support', 'mobile-support'],
     ],
   ],
   [
