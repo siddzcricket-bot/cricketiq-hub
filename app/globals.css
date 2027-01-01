@@ -525,10 +525,10 @@ body {
 }
 .cricket-nav-shell {
   max-width: 1280px;
-  padding-block: 15px;
+  padding-block: 8px;
 }
 .cricket-nav-brand {
-  font-size: 1.35rem;
+  font-size: 1.125rem;
   font-weight: 850;
   letter-spacing: -0.055em;
 }
@@ -562,8 +562,8 @@ body {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  min-height: 46px;
-  padding: 12px 17px;
+  min-height: 40px;
+  padding: 9px 13px;
   border-radius: 12px;
   font-weight: 750;
   font-size: 0.875rem;
@@ -616,11 +616,11 @@ body {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  margin-bottom: 18px;
+  margin-bottom: 12px;
 }
 .premium-section-heading h2,
 .premium-section-title {
-  font-size: clamp(1.35rem, 2.5vw, 1.85rem);
+  font-size: clamp(1.15rem, 2vw, 1.5rem);
   font-weight: 800;
   letter-spacing: -0.035em;
 }
@@ -647,7 +647,7 @@ body {
 .premium-module {
   display: flex;
   flex-direction: column;
-  padding: 17px;
+  padding: 14px;
   min-width: 0;
 }
 .premium-module.flex-row {
@@ -657,8 +657,8 @@ body {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 46px;
-  height: 46px;
+  width: 42px;
+  height: 42px;
   border-radius: 13px;
   color: var(--color-orange-400);
   background: color-mix(in srgb, #f97316 14%, transparent);
@@ -668,13 +668,9 @@ body {
   color: var(--color-blue-400);
   background: color-mix(in srgb, #3b82f6 14%, transparent);
 }
-.premium-article-placeholder {
-  display: grid;
-  place-items: center;
-  aspect-ratio: 16/9;
-  background:
-    radial-gradient(ellipse at top right, #3b82f633, transparent 63%), var(--color-navy-800);
-  color: var(--color-blue-400);
+/* Text-only editorial cards are deliberately compact, not empty image frames. */
+.premium-article-card[data-cover='absent'] {
+  border-top: 2px solid color-mix(in srgb, #3b82f6 55%, var(--color-navy-700));
 }
 .premium-quiz-card {
   background: radial-gradient(ellipse at 95% 0%, #f9731622, transparent 70%), var(--color-navy-900);
@@ -727,4 +723,79 @@ body {
 .premium-reading h2,
 .premium-reading h3 {
   letter-spacing: -0.022em;
+}
+
+/* Keep page titles readable without turning them into oversized hero banners. */
+main h1:not(#hero-heading) {
+  font-size: clamp(1.5rem, 3.2vw, 2rem);
+  line-height: 1.18;
+  letter-spacing: -0.035em;
+}
+main .premium-reading h1 {
+  font-size: clamp(1.65rem, 3.5vw, 2.5rem);
+  line-height: 1.13;
+}
+.cricket-hero {
+  padding: clamp(1rem, 2vw, 1.5rem);
+}
+.quiz-selector summary::-webkit-details-marker {
+  display: none;
+}
+.quiz-selector-chevron {
+  transition: transform 180ms ease;
+}
+.quiz-selector[open] .quiz-selector-chevron {
+  transform: rotate(180deg);
+}
+.quiz-length {
+  background: var(--color-navy-800);
+  border-color: var(--color-navy-700);
+  color: var(--color-ink-100);
+}
+.quiz-length[aria-pressed='true'] {
+  border-color: #3b82f6;
+  background: color-mix(in srgb, #3b82f6 18%, var(--color-navy-900));
+}
+.game-launch {
+  position: relative;
+  overflow: hidden;
+}
+.game-launch::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 3px;
+  border-radius: 3px;
+  background: linear-gradient(180deg, #f97316, #3b82f6);
+  opacity: .75;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes cricket-enter {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .premium-home-hero, .quiz-selector[open] .quiz-selector-body {
+    animation: cricket-enter 260ms ease-out both;
+  }
+  .premium-module-icon, .game-arrow {
+    transition: transform 200ms ease;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .premium-module:hover .premium-module-icon,
+    .premium-quiz-card:hover .premium-module-icon {
+      transform: translateY(-2px) rotate(-5deg);
+    }
+    .game-launch:hover .game-arrow {
+      transform: translateX(4px);
+    }
+    .premium-article-card:hover {
+      box-shadow: 0 5px 25px #3b82f617;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .premium-module, .premium-article-card, .premium-quiz-card, .quiz-selector-chevron {
+    transition: none;
+  }
 }

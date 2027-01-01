@@ -1,171 +1,69 @@
 import Link from 'next/link'
-import { CalendarClock, Zap } from 'lucide-react'
-import QuizTile from '@/components/quiz/quiz-tile'
+import { ArrowRight, CalendarClock, Crown, Flame, Shield, Trophy, Zap } from 'lucide-react'
 import { getQuizOverview } from '@/features/quiz/queries'
-import {
-  DIFFICULTIES,
-  ERAS,
-  FORMATS,
-  countQuestions,
-  quizHref,
-  type QuizFilters,
-} from '@/features/quiz/filters'
+import { countQuestions, quizHref, type QuizFilters } from '@/features/quiz/filters'
+import QuizSelector from './quiz-selector'
 
-const FEATURED: { title: string; blurb: string; filters: QuizFilters }[] = [
-  {
-    title: 'World Cup Challenge',
-    blurb: "Questions on men's and women's World Cups and T20 World Cups.",
-    filters: { subject: 'world-cups' },
-  },
-  {
-    title: 'IPL Quick Quiz',
-    blurb: 'Questions on the Indian Premier League.',
-    filters: { subject: 'ipl' },
-  },
-  {
-    title: 'Test Cricket Classics',
-    blurb: 'Questions from the longest format.',
-    filters: { format: 'test' },
-  },
-  {
-    title: 'Beginner Warm-up',
-    blurb: 'A gentle start if you are new to cricket trivia.',
-    filters: { difficulty: 'beginner' },
-  },
-]
-
-function Group({ title, children }: { title: string; children: React.ReactNode }) {
-  return (
-    <section>
-      <h3 className="mb-3 text-lg font-bold">{title}</h3>
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{children}</div>
-    </section>
-  )
-}
+const FEATURED = [
+  { title: 'World Cups', blurb: 'The biggest stage', filters: { subject: 'world-cups' }, icon: Trophy },
+  { title: 'IPL', blurb: 'Franchise cricket', filters: { subject: 'ipl' }, icon: Flame },
+  { title: 'Test Classics', blurb: 'The longest format', filters: { format: 'test' }, icon: Crown },
+  { title: 'Warm-up', blurb: 'For new cricket fans', filters: { difficulty: 'beginner' }, icon: Shield },
+] satisfies { title: string; blurb: string; filters: QuizFilters; icon: typeof Trophy }[]
 
 export default async function QuizOverview() {
   const { rows, subjects } = await getQuizOverview()
-  const total = countQuestions(rows, {})
+  const hasQuestions = countQuestions(rows, {}) > 0
+  const featured = FEATURED.filter((item) => countQuestions(rows, item.filters) > 0)
 
-  if (total === 0) {
-    return (
-      <div className="rounded-xl border border-navy-700 bg-navy-900 p-10 text-center text-ink-400">
-        No quiz questions are published yet. Please check back soon.
-      </div>
-    )
-  }
-
-  const featured = FEATURED.map((item) => ({
-    ...item,
-    count: countQuestions(rows, item.filters),
-  })).filter((item) => item.count > 0)
+  // Never serialize the bank's question counts into the public selector.
+  const availability = rows.filter((row) => row.count > 0).map(({ era, format, difficulty, subject }) => ({
+    era, format, difficulty, subject,
+  }))
 
   return (
-    <div className="space-y-12">
-      {/* Quick play and daily challenge */}
-      <section aria-labelledby="start-heading" className="grid gap-5 md:grid-cols-2">
-        <h2 id="start-heading" className="sr-only">
-          Start playing
-        </h2>
-
-        <Link
-          href={quizHref({}, 10)}
-          className="premium-quiz-card group flex items-start gap-4 p-6"
-        >
-          <Zap className="shrink-0 text-orange-500" size={28} aria-hidden="true" />
-          <div>
-            <h3 className="text-lg font-bold group-hover:text-orange-400">Quick Play</h3>
-            <p className="mt-1 text-sm text-ink-400">
-              10 random questions from all {total} in the arena.
-            </p>
-          </div>
-        </Link>
-
-        <Link href="/games/daily" className="premium-module flex-row items-start gap-4 p-6">
-          <CalendarClock className="shrink-0 text-blue-400" size={28} aria-hidden="true" />
-          <div>
+    <div className="space-y-7">
+      <section aria-labelledby="start-heading" className="grid gap-3 sm:grid-cols-2">
+        <h2 id="start-heading" className="sr-only">Start playing</h2>
+        {hasQuestions ? (
+          <Link href={quizHref({}, 10)} className="premium-quiz-card game-launch group flex items-center gap-4 p-4 sm:p-5">
+            <span className="premium-module-icon"><Zap size={24} aria-hidden="true" /></span>
+            <div className="flex-1">
+              <h3 className="text-lg font-bold">Quick Play</h3>
+              <p className="mt-1 text-sm text-ink-400">Jump into a mixed cricket quiz.</p>
+            </div>
+            <ArrowRight size={20} aria-hidden="true" className="game-arrow" />
+          </Link>
+        ) : (
+          <p className="rounded-xl border border-navy-700 p-4 text-ink-400">Quizzes are coming soon.</p>
+        )}
+        <Link href="/games/daily" className="premium-module game-launch group flex-row items-center gap-4">
+          <span className="premium-module-icon premium-module-blue"><CalendarClock size={24} aria-hidden="true" /></span>
+          <div className="flex-1">
             <h3 className="text-lg font-bold">Daily Challenge</h3>
-            <p className="mt-1 text-sm text-ink-400">
-              Play today’s quiz, build your streak and compete on the daily leaderboard.
-            </p>
+            <p className="mt-1 text-sm text-ink-400">Build your streak, one day at a time.</p>
           </div>
+          <ArrowRight size={20} aria-hidden="true" className="game-arrow" />
         </Link>
       </section>
-
-      {/* Featured quizzes */}
       {featured.length > 0 && (
         <section aria-labelledby="featured-heading">
-          <h2 id="featured-heading" className="mb-4 text-2xl font-bold">
-            Featured quizzes
-          </h2>
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {featured.map((item) => (
-              <Link
-                key={item.title}
-                href={quizHref(item.filters, 10)}
-                className="premium-module group flex flex-col p-5"
-              >
-                <h3 className="font-bold group-hover:text-orange-400">{item.title}</h3>
-                <p className="mt-2 text-sm text-ink-400">{item.blurb}</p>
-                <p className="mt-auto pt-4 text-xs text-blue-400">
-                  {item.count} {item.count === 1 ? 'question' : 'questions'}
-                </p>
+          <div className="premium-section-heading"><h2 id="featured-heading">Popular categories</h2></div>
+          <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+            {featured.map(({ title, blurb, filters, icon: Icon }, index) => (
+              <Link key={title} href={quizHref(filters, 10)} className="premium-module game-launch group">
+                <span className={'premium-module-icon ' + (index % 2 ? 'premium-module-blue' : '')}>
+                  <Icon size={23} aria-hidden="true" />
+                </span>
+                <h3 className="mt-3 font-bold">{title}</h3>
+                <p className="mt-1 text-xs text-ink-400">{blurb}</p>
+                <span className="mt-3 flex items-center gap-1 text-sm font-semibold text-blue-400">Play <ArrowRight size={15} aria-hidden="true" className="game-arrow" /></span>
               </Link>
             ))}
           </div>
         </section>
       )}
-
-      {/* Browse */}
-      <section aria-labelledby="browse-heading" className="space-y-8">
-        <h2 id="browse-heading" className="text-2xl font-bold">
-          Browse by category
-        </h2>
-
-        <Group title="By era">
-          {ERAS.map((era) => (
-            <QuizTile
-              key={era}
-              label={era}
-              count={countQuestions(rows, { era })}
-              href={quizHref({ era })}
-            />
-          ))}
-        </Group>
-
-        <Group title="By format">
-          {FORMATS.map((format) => (
-            <QuizTile
-              key={format.value}
-              label={format.label}
-              count={countQuestions(rows, { format: format.value })}
-              href={quizHref({ format: format.value })}
-            />
-          ))}
-        </Group>
-
-        <Group title="By subject">
-          {subjects.map((subject) => (
-            <QuizTile
-              key={subject.slug}
-              label={subject.name}
-              count={countQuestions(rows, { subject: subject.slug })}
-              href={quizHref({ subject: subject.slug })}
-            />
-          ))}
-        </Group>
-
-        <Group title="By difficulty">
-          {DIFFICULTIES.map((difficulty) => (
-            <QuizTile
-              key={difficulty.value}
-              label={difficulty.label}
-              count={countQuestions(rows, { difficulty: difficulty.value })}
-              href={quizHref({ difficulty: difficulty.value })}
-            />
-          ))}
-        </Group>
-      </section>
+      {hasQuestions && <QuizSelector rows={availability} subjects={subjects} />}
     </div>
   )
 }

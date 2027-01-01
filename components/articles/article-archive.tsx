@@ -45,7 +45,6 @@ export default async function ArticleArchive({ searchParams }: Props) {
                   href={'/articles/' + a.slug}
                 >
                   {a.title}
-                  <p className="mt-1 text-xs text-ink-400">{a.recentViews} recent views</p>
                 </Link>
               ))}
             </div>

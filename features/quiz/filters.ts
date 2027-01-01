@@ -58,3 +58,15 @@ export function quizHref(filters: QuizFilters = {}, count = 10): string {
 
   return `/quiz/play?${params.toString()}`
 }
+
+// The public selector needs availability only, not the size of the question bank.
+export type QuizAvailability = Omit<QuizRow, 'count'>
+
+export function hasAvailableQuiz(rows: QuizAvailability[], filters: QuizFilters): boolean {
+  return rows.some((row) =>
+    (!filters.era || row.era === filters.era) &&
+    (!filters.format || row.format === filters.format) &&
+    (!filters.subject || row.subject === filters.subject) &&
+    (!filters.difficulty || row.difficulty === filters.difficulty)
+  )
+}

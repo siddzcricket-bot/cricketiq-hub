@@ -48,23 +48,23 @@ export default async function ArticleView({ params }: { params: Promise<{ slug: 
   }
 
   return (
-    <article className="premium-reading mx-auto max-w-[860px] px-5 py-9 sm:px-8 sm:py-12">
+    <article className="premium-reading mx-auto max-w-[860px] px-5 py-5 sm:px-8 sm:py-7">
       <Link href="/articles" className="premium-text-link">
         ← All articles
       </Link>
 
-      <p className="mt-6 text-xs font-semibold uppercase tracking-wider text-blue-400">
+      <p className="mt-4 text-xs font-semibold uppercase tracking-wider text-blue-400">
         {article.categorySlug ? (
           <Link href={'/articles/category/' + article.categorySlug}>{article.category}</Link>
         ) : (
           article.category
         )}
       </p>
-      <h1 className="mt-3 text-[clamp(2.2rem,5vw,3.4rem)] font-black leading-[1.08] tracking-[-0.04em]">
+      <h1 className="mt-3 text-[clamp(1.65rem,3.5vw,2.5rem)] font-extrabold leading-[1.08] tracking-[-0.04em]">
         {article.title}
       </h1>
-      <p className="mt-5 text-xl leading-relaxed text-ink-400">{article.summary}</p>
-      <p className="mt-5 border-t border-navy-700 pt-4 text-sm text-ink-400">
+      <p className="mt-3 text-base leading-relaxed text-ink-400">{article.summary}</p>
+      <p className="mt-4 border-t border-navy-700 pt-4 text-sm text-ink-400">
         {article.authorId ? (
           <Link href={'/authors/' + article.authorId} className="text-blue-400">
             {article.author}
@@ -76,24 +76,24 @@ export default async function ArticleView({ params }: { params: Promise<{ slug: 
         {formatDate(article.publishedAt)} · {article.readMinutes} min read
       </p>
 
-      <ArticleEngagement id={article.id} initialViews={article.views ?? 0} />
+      <ArticleEngagement id={article.id} />
       {article.coverImage && (
         // External editorial image URLs are not restricted to a fixed image host.
         // eslint-disable-next-line @next/next/no-img-element
         <img
           src={article.coverImage}
           alt={settings.coverAlt || article.title}
-          className="mt-7 max-h-[480px] w-full rounded-2xl object-cover shadow-lg"
+          className="mt-5 max-h-[320px] w-full rounded-2xl object-cover shadow-lg"
         />
       )}
       {settings.coverCredit && (
         <p className="mt-2 text-xs text-ink-400">Image credit: {settings.coverCredit}</p>
       )}
-      <hr className="my-8 border-navy-700" />
+      <hr className="my-6 border-navy-700" />
 
       <ArticleBody markdown={article.body} promoteGames />
 
-      <hr className="my-8 border-navy-700" />
+      <hr className="my-6 border-navy-700" />
       <ShareLinks title={article.title} slug={article.slug} />
 
       {related.length > 0 && (

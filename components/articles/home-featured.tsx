@@ -57,7 +57,7 @@ export default async function HomeFeatured() {
           label: 'Trending · ' + popular.category,
           title: popular.title,
           summary: popular.summary,
-          meta: (popular.recentViews ?? 0) + ' views in the last 7 days',
+          meta: popular.author + ' · ' + formatDate(popular.publishedAt) + ' · ' + popular.readMinutes + ' min read',
           href: '/articles/' + popular.slug,
           image: popular.coverImage,
         }

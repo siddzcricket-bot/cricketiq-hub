@@ -17,7 +17,7 @@ export default async function HomeLatest() {
     getPopularAuthors(),
   ])
   return (
-    <div className="space-y-12">
+    <div className="space-y-8">
       {trending.length > 0 && (
         <section>
           <div className="premium-section-heading">
@@ -88,7 +88,7 @@ export default async function HomeLatest() {
                 <b>{a.name}</b>
                 <p className="line-clamp-2 text-sm text-ink-400">{a.bio}</p>
                 <p className="mt-2 text-xs text-ink-400">
-                  {a.articles} articles · {a.views} views
+                  {a.articles} articles
                 </p>
               </Link>
             ))}

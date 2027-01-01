@@ -24,7 +24,7 @@ export default function QuizTile({ label, count, href }: Props) {
     <Link href={href} className={`${base} transition hover:border-orange-500/60 hover:bg-navy-800`}>
       <span className="font-medium">{label}</span>
       <span className="text-xs text-ink-400">
-        {count} {count === 1 ? 'question' : 'questions'}
+        Play
       </span>
     </Link>
   )

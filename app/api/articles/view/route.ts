@@ -24,12 +24,12 @@ export async function POST(request: NextRequest) {
   const existing = request.cookies.get('cricketiq-reader')?.value,
     visitor = existing && /^[0-9a-f-]{36}$/i.test(existing) ? existing : randomUUID(),
     s = await createClient()
-  const { data, error } = await s.rpc('record_article_view', {
+  const { error } = await s.rpc('record_article_view', {
     p_article: Number(id),
     p_visitor: visitor,
   })
   if (error) return NextResponse.json({ error: 'View not recorded' }, { status: 500 })
-  const response = NextResponse.json({ views: data })
+  const response = NextResponse.json({ ok: true })
   response.cookies.set('cricketiq-reader', visitor, {
     httpOnly: true,
     sameSite: 'lax',

@@ -19,7 +19,7 @@ import HomeLatest from '@/components/articles/home-latest'
 
 export default function HomePage() {
   return (
-    <div className="mx-auto max-w-[1280px] space-y-12 px-4 py-7 sm:px-6 sm:py-10">
+    <div className="mx-auto max-w-[1280px] space-y-8 px-4 py-4 sm:px-6 sm:py-6">
       <JsonLd
         data={{
           '@context': 'https://schema.org',
@@ -42,22 +42,22 @@ export default function HomePage() {
       />
       <section
         aria-labelledby="hero-heading"
-        className="premium-home-hero grid gap-3 rounded-[28px] p-3 sm:p-5 lg:grid-cols-12"
+        className="premium-home-hero grid gap-3 rounded-[20px] p-2.5 sm:p-3 lg:grid-cols-12"
       >
-        <div className="relative flex min-h-[300px] flex-col justify-center overflow-hidden rounded-[20px] px-6 py-9 sm:px-9 lg:col-span-5">
+        <div className="relative flex min-h-[190px] flex-col justify-center overflow-hidden rounded-[16px] px-4 py-5 sm:px-6 lg:col-span-5">
           <p className="text-sm font-semibold tracking-wide text-orange-400">
             The smarter side of cricket
           </p>
           <h1
             id="hero-heading"
-            className="mt-5 max-w-xl text-[clamp(2.65rem,5vw,4.4rem)] font-black leading-[1.02] tracking-[-0.055em]"
+            className="mt-3 max-w-xl text-[clamp(1.8rem,3.4vw,2.75rem)] font-extrabold leading-[1.08] tracking-[-0.055em]"
           >
             Cricket, beyond <span className="text-blue-400">the score.</span>
           </h1>
-          <p className="mt-5 max-w-sm text-base leading-relaxed text-ink-400">
+          <p className="mt-3 max-w-sm text-sm leading-relaxed text-ink-400">
             Stories, quizzes, analytics and cricket tools. Everything for the curious cricket fan.
           </p>
-          <div className="mt-7 flex flex-wrap gap-3">
+          <div className="mt-4 flex flex-wrap gap-2">
             <Link href="/quiz" className="premium-cta">
               <Gamepad2 size={19} aria-hidden="true" /> Play Quiz Arena{' '}
               <ArrowRight size={17} aria-hidden="true" />
@@ -71,7 +71,7 @@ export default function HomePage() {
           fallback={
             <div
               aria-hidden="true"
-              className="min-h-[330px] animate-pulse rounded-2xl bg-navy-800 lg:col-span-7"
+              className="min-h-[245px] animate-pulse rounded-2xl bg-navy-800 lg:col-span-7"
             />
           }
         >
@@ -119,7 +119,7 @@ export default function HomePage() {
               <span className={'premium-module-icon ' + (index % 2 ? 'premium-module-blue' : '')}>
                 <Icon size={23} aria-hidden="true" />
               </span>
-              <h3 className="mt-4 text-[15px] font-bold leading-snug">{name}</h3>
+              <h3 className="mt-3 text-[15px] font-bold leading-snug">{name}</h3>
               <p className="mt-1 text-xs leading-relaxed text-ink-400">{desc}</p>
               <ArrowRight
                 className="mt-auto pt-3 text-ink-400 group-hover:text-orange-400"
@@ -135,16 +135,16 @@ export default function HomePage() {
       <Suspense
         fallback={
           <div aria-hidden="true" className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            <div className="h-48 animate-pulse rounded-xl bg-navy-900" />
-            <div className="h-48 animate-pulse rounded-xl bg-navy-900" />
-            <div className="h-48 animate-pulse rounded-xl bg-navy-900" />
+            <div className="h-36 animate-pulse rounded-xl bg-navy-900" />
+            <div className="h-36 animate-pulse rounded-xl bg-navy-900" />
+            <div className="h-36 animate-pulse rounded-xl bg-navy-900" />
           </div>
         }
       >
         <HomeLatest />
       </Suspense>
 
-      <section aria-labelledby="play-heading" className="premium-home-hero rounded-3xl p-6 sm:p-8">
+      <section aria-labelledby="play-heading" className="premium-home-hero rounded-2xl p-4 sm:p-5">
         <div className="premium-section-heading">
           <h2 id="play-heading">Run your own tournament</h2>
         </div>

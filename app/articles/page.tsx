@@ -37,9 +37,9 @@ type PageProps = {
 
 export default function ArticlesPage({ searchParams }: PageProps) {
   return (
-    <div className="mx-auto max-w-[1280px] px-4 py-8 sm:px-6">
-      <header className="premium-home-hero rounded-3xl p-7 sm:p-10">
-        <h1 className="text-4xl font-black tracking-tight sm:text-5xl">Articles</h1>
+    <div className="mx-auto max-w-[1280px] px-4 py-5 sm:px-6">
+      <header className="premium-home-hero rounded-2xl p-4 sm:p-5">
+        <h1 className="text-2xl font-extrabold tracking-tight sm:text-3xl">Articles</h1>
         <p className="mt-3 text-ink-400">Stories, analysis and cricket history.</p>
       </header>
 

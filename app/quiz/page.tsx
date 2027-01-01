@@ -9,11 +9,11 @@ function BlockSkeleton({ height }: { height: string }) {
 
 export default function QuizPage() {
   return (
-    <div className="mx-auto max-w-[1280px] space-y-10 px-4 py-8 sm:px-6">
-      <header className="premium-home-hero rounded-3xl p-7 sm:p-10">
-        <h1 className="text-4xl font-black tracking-tight sm:text-5xl">Quiz Arena</h1>
+    <div className="mx-auto max-w-[1280px] space-y-6 px-4 py-5 sm:px-6">
+      <header className="premium-home-hero rounded-2xl p-4 sm:p-5">
+        <h1 className="text-2xl font-extrabold tracking-tight sm:text-3xl">Quiz Arena</h1>
         <p className="mt-2 text-ink-400">
-          Timed cricket trivia. Pick a category, or jump straight into Quick Play.
+          Choose your challenge and test your cricket knowledge.
         </p>
       </header>
 
@@ -22,7 +22,7 @@ export default function QuizPage() {
           <div className="space-y-6">
             <BlockSkeleton height="h-28" />
             <BlockSkeleton height="h-40" />
-            <BlockSkeleton height="h-64" />
+            <BlockSkeleton height="h-28" />
           </div>
         }
       >

@@ -30,7 +30,7 @@ export default function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
     <div
       aria-roledescription="carousel"
       aria-label="Featured cricket highlights"
-      className="premium-carousel group relative min-h-[350px] overflow-hidden rounded-[22px] lg:col-span-7"
+      className="premium-carousel group relative min-h-[245px] overflow-hidden rounded-[16px] lg:col-span-7"
       onMouseEnter={() => setHover(true)}
       onMouseLeave={() => setHover(false)}
       onFocusCapture={() => setHover(true)}
@@ -50,7 +50,7 @@ export default function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
       }}
     >
       <div
-        className="flex h-full min-h-[350px] transition-transform duration-500 motion-reduce:transition-none"
+        className="flex h-full min-h-[245px] transition-transform duration-500 motion-reduce:transition-none"
         style={{ transform: 'translateX(-' + index * 100 + '%)' }}
       >
         {slides.map((slide, i) => (
@@ -59,7 +59,7 @@ export default function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
             href={slide.href}
             tabIndex={i === index ? 0 : -1}
             aria-hidden={i !== index}
-            className="premium-slide relative isolate flex min-h-[350px] w-full shrink-0 flex-col justify-end px-8 pb-16 pt-10 sm:px-10"
+            className="premium-slide relative isolate flex min-h-[245px] w-full shrink-0 flex-col justify-end px-7 pb-11 pt-5 sm:px-9"
           >
             {slide.image && (
               // eslint-disable-next-line @next/next/no-img-element
@@ -73,11 +73,11 @@ export default function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
             <span className="premium-slide-label w-fit rounded-full px-3 py-1 text-xs font-semibold">
               {slide.label}
             </span>
-            <h2 className="mt-4 line-clamp-3 text-2xl font-extrabold leading-tight tracking-tight sm:text-4xl">
+            <h2 className="mt-2 line-clamp-3 text-xl font-bold leading-tight tracking-tight sm:text-2xl">
               {slide.title}
             </h2>
-            <p className="mt-3 line-clamp-3 text-inherit opacity-85">{slide.summary}</p>
-            <p className="mt-5 line-clamp-1 text-sm text-inherit opacity-75">{slide.meta}</p>
+            <p className="mt-2 line-clamp-2 text-sm text-inherit opacity-85">{slide.summary}</p>
+            <p className="mt-3 line-clamp-1 text-xs text-inherit opacity-75">{slide.meta}</p>
           </Link>
         ))}
       </div>
@@ -97,7 +97,7 @@ export default function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
       >
         <ChevronRight size={20} />
       </button>
-      <div className="absolute bottom-4 left-0 right-0 flex items-center justify-center gap-2">
+      <div className="absolute bottom-2 left-0 right-0 flex items-center justify-center gap-2">
         {slides.map((_, i) => (
           <button
             type="button"
