@@ -20,9 +20,9 @@ export default async function HomeLatest() {
     <div className="space-y-12">
       {trending.length > 0 && (
         <section>
-          <div className="mb-4 flex items-center justify-between">
+          <div className="premium-section-heading">
             <h2 className="text-2xl font-bold">Trending articles</h2>
-            <Link className="text-blue-400 text-sm" href="/articles?sort=views">
+            <Link className="premium-text-link" href="/articles?sort=views">
               More articles →
             </Link>
           </div>
@@ -34,9 +34,9 @@ export default async function HomeLatest() {
         </section>
       )}
       <section>
-        <div className="mb-4 flex items-center justify-between">
+        <div className="premium-section-heading">
           <h2 className="text-2xl font-bold">Latest articles</h2>
-          <Link className="text-blue-400 text-sm" href="/articles">
+          <Link className="premium-text-link" href="/articles">
             View all →
           </Link>
         </div>
@@ -48,9 +48,9 @@ export default async function HomeLatest() {
         {!latest.length && <p className="text-ink-400">Articles coming soon.</p>}
       </section>
       <section>
-        <div className="mb-4 flex items-center justify-between">
+        <div className="premium-section-heading">
           <h2 className="text-2xl font-bold">On This Day in Cricket</h2>
-          <Link className="text-blue-400 text-sm" href="/history">
+          <Link className="premium-text-link" href="/history">
             Explore history →
           </Link>
         </div>
@@ -66,7 +66,7 @@ export default async function HomeLatest() {
         )}
       </section>
       <section>
-        <h2 className="mb-4 text-2xl font-bold">Explore by category</h2>
+        <h2 className="premium-section-title mb-5">Explore by category</h2>
         <div className="flex flex-wrap gap-2">
           {categories.map((c) => (
             <Link className="auction-button" href={'/articles/category/' + c.slug} key={c.slug}>
@@ -77,7 +77,7 @@ export default async function HomeLatest() {
       </section>
       {authors.length > 0 && (
         <section>
-          <h2 className="mb-4 text-2xl font-bold">Popular contributors</h2>
+          <h2 className="premium-section-title mb-5">Popular contributors</h2>
           <div className="grid gap-3 sm:grid-cols-3">
             {authors.slice(0, 6).map((a) => (
               <Link

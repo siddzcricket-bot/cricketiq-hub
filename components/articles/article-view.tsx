@@ -19,7 +19,17 @@ export default async function ArticleView({ params }: { params: Promise<{ slug: 
 
   const settings = readSettings(article.body)
   const related = await getRelatedArticles(article.categoryId, article.id, settings.related ?? [])
-  const faqs = articleBlocks(article.body).flatMap(b => 'content' in b && b.content.type === 'faq' ? [{'@type': 'Question', name:b.content.question, acceptedAnswer:{'@type':'Answer',text:b.content.answer}}] : [])
+  const faqs = articleBlocks(article.body).flatMap((b) =>
+    'content' in b && b.content.type === 'faq'
+      ? [
+          {
+            '@type': 'Question',
+            name: b.content.question,
+            acceptedAnswer: { '@type': 'Answer', text: b.content.answer },
+          },
+        ]
+      : [],
+  )
 
   // Structured data so search engines understand the page.
   const jsonLd = {
@@ -38,8 +48,8 @@ export default async function ArticleView({ params }: { params: Promise<{ slug: 
   }
 
   return (
-    <article className="mx-auto max-w-3xl px-4 py-10">
-      <Link href="/articles" className="text-sm text-blue-400 hover:text-blue-300">
+    <article className="premium-reading mx-auto max-w-[860px] px-5 py-9 sm:px-8 sm:py-12">
+      <Link href="/articles" className="premium-text-link">
         ← All articles
       </Link>
 
@@ -50,9 +60,11 @@ export default async function ArticleView({ params }: { params: Promise<{ slug: 
           article.category
         )}
       </p>
-      <h1 className="mt-2 text-3xl font-extrabold leading-tight sm:text-4xl">{article.title}</h1>
-      <p className="mt-3 text-lg text-ink-400">{article.summary}</p>
-      <p className="mt-4 text-sm text-ink-400">
+      <h1 className="mt-3 text-[clamp(2.2rem,5vw,3.4rem)] font-black leading-[1.08] tracking-[-0.04em]">
+        {article.title}
+      </h1>
+      <p className="mt-5 text-xl leading-relaxed text-ink-400">{article.summary}</p>
+      <p className="mt-5 border-t border-navy-700 pt-4 text-sm text-ink-400">
         {article.authorId ? (
           <Link href={'/authors/' + article.authorId} className="text-blue-400">
             {article.author}
@@ -60,7 +72,8 @@ export default async function ArticleView({ params }: { params: Promise<{ slug: 
         ) : (
           article.author
         )}{' '}
-        {settings.coauthors && <> · With {settings.coauthors}</>} · {formatDate(article.publishedAt)} · {article.readMinutes} min read
+        {settings.coauthors && <> · With {settings.coauthors}</>} ·{' '}
+        {formatDate(article.publishedAt)} · {article.readMinutes} min read
       </p>
 
       <ArticleEngagement id={article.id} initialViews={article.views ?? 0} />
@@ -70,10 +83,12 @@ export default async function ArticleView({ params }: { params: Promise<{ slug: 
         <img
           src={article.coverImage}
           alt={settings.coverAlt || article.title}
-          className="mt-6 max-h-96 w-full rounded-xl object-cover"
+          className="mt-7 max-h-[480px] w-full rounded-2xl object-cover shadow-lg"
         />
       )}
-      {settings.coverCredit && <p className="mt-2 text-xs text-ink-400">Image credit: {settings.coverCredit}</p>}
+      {settings.coverCredit && (
+        <p className="mt-2 text-xs text-ink-400">Image credit: {settings.coverCredit}</p>
+      )}
       <hr className="my-8 border-navy-700" />
 
       <ArticleBody markdown={article.body} promoteGames />
@@ -95,7 +110,9 @@ export default async function ArticleView({ params }: { params: Promise<{ slug: 
       )}
 
       <JsonLd data={jsonLd} />
-      {faqs.length > 0 && <JsonLd data={{'@context':'https://schema.org','@type':'FAQPage',mainEntity:faqs}}/>}
+      {faqs.length > 0 && (
+        <JsonLd data={{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs }} />
+      )}
       <BreadcrumbSchema
         items={[
           { name: 'Articles', path: '/articles' },

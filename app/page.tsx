@@ -3,13 +3,23 @@ import { Suspense } from 'react'
 import { JsonLd } from '@/components/seo/json-ld'
 import { SITE_URL } from '@/lib/site'
 import Link from 'next/link'
-import { Calculator, Gamepad2 } from 'lucide-react'
+import {
+  ArrowDownRight,
+  ArrowRight,
+  Calculator,
+  CalendarDays,
+  Gamepad2,
+  Gavel,
+  History,
+  Target,
+  Trophy,
+} from 'lucide-react'
 import HomeFeatured from '@/components/articles/home-featured'
 import HomeLatest from '@/components/articles/home-latest'
 
 export default function HomePage() {
   return (
-    <div className="mx-auto max-w-6xl space-y-16 px-4 py-10">
+    <div className="mx-auto max-w-[1280px] space-y-12 px-4 py-7 sm:px-6 sm:py-10">
       <JsonLd
         data={{
           '@context': 'https://schema.org',
@@ -30,45 +40,95 @@ export default function HomePage() {
           ],
         }}
       />
-      {/* Hero: static, shown immediately */}
       <section
         aria-labelledby="hero-heading"
-        className="cricket-hero grid gap-8 rounded-3xl p-6 lg:grid-cols-5"
+        className="premium-home-hero grid gap-3 rounded-[28px] p-3 sm:p-5 lg:grid-cols-12"
       >
-        <div className="flex flex-col justify-center lg:col-span-2">
-          <p className="text-sm font-semibold uppercase tracking-widest text-orange-500">
+        <div className="relative flex min-h-[300px] flex-col justify-center overflow-hidden rounded-[20px] px-6 py-9 sm:px-9 lg:col-span-5">
+          <p className="text-sm font-semibold tracking-wide text-orange-400">
             The smarter side of cricket
           </p>
-          <h1 id="hero-heading" className="mt-3 text-4xl font-extrabold leading-tight sm:text-5xl">
-            Stories. Quizzes. Analytics. <span className="text-blue-400">Cricket Calculators.</span>
+          <h1
+            id="hero-heading"
+            className="mt-5 max-w-xl text-[clamp(2.65rem,5vw,4.4rem)] font-black leading-[1.02] tracking-[-0.055em]"
+          >
+            Cricket, beyond <span className="text-blue-400">the score.</span>
           </h1>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Link
-              href="/quiz"
-              className="rounded-md bg-orange-500 px-5 py-2.5 font-semibold text-white transition hover:bg-orange-400"
-            >
-              Play the Quiz Arena
+          <p className="mt-5 max-w-sm text-base leading-relaxed text-ink-400">
+            Stories, quizzes, analytics and cricket tools. Everything for the curious cricket fan.
+          </p>
+          <div className="mt-7 flex flex-wrap gap-3">
+            <Link href="/quiz" className="premium-cta">
+              <Gamepad2 size={19} aria-hidden="true" /> Play Quiz Arena{' '}
+              <ArrowRight size={17} aria-hidden="true" />
             </Link>
-            <Link
-              href="/articles"
-              className="rounded-md border border-navy-700 px-5 py-2.5 font-semibold transition hover:bg-navy-800"
-            >
-              Read articles
+            <Link href="/articles" className="premium-secondary">
+              Read articles <ArrowDownRight size={17} aria-hidden="true" />
             </Link>
           </div>
         </div>
-
-        {/* Featured article: streamed from the database */}
         <Suspense
           fallback={
             <div
               aria-hidden="true"
-              className="h-64 animate-pulse rounded-2xl bg-navy-900 lg:col-span-3"
+              className="min-h-[330px] animate-pulse rounded-2xl bg-navy-800 lg:col-span-7"
             />
           }
         >
           <HomeFeatured />
         </Suspense>
+      </section>
+
+      <section aria-labelledby="explore-heading">
+        <div className="premium-section-heading">
+          <h2 id="explore-heading">Explore CricketIQ</h2>
+          <Link href="/games" className="premium-text-link">
+            All games <ArrowRight size={16} />
+          </Link>
+        </div>
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-6">
+          {[
+            { name: 'Quiz Arena', href: '/quiz', desc: 'Test your knowledge', icon: Trophy },
+            {
+              name: 'Daily challenge',
+              href: '/games/daily',
+              desc: 'A fresh daily quiz',
+              icon: CalendarDays,
+            },
+            {
+              name: 'Guess the cricketer',
+              href: '/games/guess',
+              desc: 'Progressive clues',
+              icon: Target,
+            },
+            {
+              name: 'Auction simulator',
+              href: '/games/auction',
+              desc: 'Build a squad',
+              icon: Gavel,
+            },
+            {
+              name: 'Cricket calculators',
+              href: '/calculators',
+              desc: 'NRR, DLS and more',
+              icon: Calculator,
+            },
+            { name: 'On this day', href: '/history', desc: 'Cricket history', icon: History },
+          ].map(({ name, href, desc, icon: Icon }, index) => (
+            <Link key={href} href={href} className="premium-module group">
+              <span className={'premium-module-icon ' + (index % 2 ? 'premium-module-blue' : '')}>
+                <Icon size={23} aria-hidden="true" />
+              </span>
+              <h3 className="mt-4 text-[15px] font-bold leading-snug">{name}</h3>
+              <p className="mt-1 text-xs leading-relaxed text-ink-400">{desc}</p>
+              <ArrowRight
+                className="mt-auto pt-3 text-ink-400 group-hover:text-orange-400"
+                size={28}
+                aria-hidden="true"
+              />
+            </Link>
+          ))}
+        </div>
       </section>
 
       {/* Latest articles: streamed from the database */}
@@ -84,55 +144,32 @@ export default function HomePage() {
         <HomeLatest />
       </Suspense>
 
-      <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {[
-          ['Tournament manager', '/tournaments', 'Fixtures, scores and points tables'],
-          ['Cricket calculators', '/calculators', 'NRR, run rates and more'],
-          ['Daily challenge', '/games/daily', 'Ten questions'],
-          ['Guess the cricketer', '/games/guess', 'Progressive clues'],
-          ['Auction simulator', '/games/auction', 'Build a squad'],
-          ['On this day', '/history', 'Cricket history'],
-        ].map(([name, href, desc]) => (
-          <Link
-            key={href}
-            href={href}
-            className="rounded-xl border border-navy-700 bg-navy-900 p-5 hover:border-orange-500"
-          >
-            <h2 className="text-xl font-bold text-blue-400">{name}</h2>
-            <p className="text-ink-400">{desc}</p>
-          </Link>
-        ))}
-      </section>
-
-      {/* Modules: static */}
-      <section aria-labelledby="play-heading">
-        <h2 id="play-heading" className="mb-6 text-2xl font-bold">
-          Play and explore
-        </h2>
-        <div className="grid gap-5 md:grid-cols-2">
-          <Link
-            href="/quiz"
-            className="group flex items-start gap-4 rounded-xl border border-navy-700 bg-navy-900 p-6 transition hover:border-orange-500/60"
-          >
-            <Gamepad2 className="shrink-0 text-orange-500" size={28} aria-hidden="true" />
+      <section aria-labelledby="play-heading" className="premium-home-hero rounded-3xl p-6 sm:p-8">
+        <div className="premium-section-heading">
+          <h2 id="play-heading">Run your own tournament</h2>
+        </div>
+        <div className="grid gap-4 md:grid-cols-2">
+          <Link href="/tournaments" className="premium-module flex-row items-center gap-4">
+            <span className="premium-module-icon">
+              <Trophy size={25} aria-hidden="true" />
+            </span>
             <div>
-              <h3 className="text-lg font-bold group-hover:text-orange-400">Cricket Quiz Arena</h3>
+              <h3 className="font-bold">Tournament manager</h3>
+              <p className="mt-1 text-sm text-ink-400">Fixtures, results and points tables.</p>
+            </div>
+            <ArrowRight className="ml-auto" size={20} aria-hidden="true" />
+          </Link>
+          <Link href="/dls" className="premium-module flex-row items-center gap-4">
+            <span className="premium-module-icon premium-module-blue">
+              <Calculator size={25} aria-hidden="true" />
+            </span>
+            <div>
+              <h3 className="font-bold">DLS Calculator</h3>
               <p className="mt-1 text-sm text-ink-400">
-                Timed multiple-choice questions by era, format and difficulty.
+                Educational estimates for revised targets.
               </p>
             </div>
-          </Link>
-          <Link
-            href="/dls"
-            className="group flex items-start gap-4 rounded-xl border border-navy-700 bg-navy-900 p-6 transition hover:border-blue-500/60"
-          >
-            <Calculator className="shrink-0 text-blue-400" size={28} aria-hidden="true" />
-            <div>
-              <h3 className="text-lg font-bold group-hover:text-blue-300">DLS Calculator</h3>
-              <p className="mt-1 text-sm text-ink-400">
-                Educational estimates for revised targets. Not an official DLS calculation.
-              </p>
-            </div>
+            <ArrowRight className="ml-auto" size={20} aria-hidden="true" />
           </Link>
         </div>
       </section>

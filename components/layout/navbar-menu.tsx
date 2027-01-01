@@ -1,7 +1,8 @@
 'use client'
 
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { Suspense, useEffect, useRef, useState, type ReactNode } from 'react'
 import Link from 'next/link'
+import { usePathname } from 'next/navigation'
 import { Calculator, Gamepad2, Menu, Newspaper, X } from 'lucide-react'
 import ThemeToggle from '@/components/layout/theme-toggle'
 
@@ -13,6 +14,21 @@ const links = [
   { href: '/games', label: 'Games', icon: Gamepad2 },
   { href: '/history', label: 'History', icon: Newspaper },
 ]
+
+// Pathname can suspend on a dynamic route when Cache Components are enabled.
+function ActiveNavLink({ href, label, icon: Icon }: (typeof links)[number]) {
+  const pathname = usePathname()
+  return (
+    <Link
+      href={href}
+      aria-current={pathname === href || pathname.startsWith(href + '/') ? 'page' : undefined}
+      className="cricket-nav-link"
+    >
+      <Icon size={15} aria-hidden="true" />
+      {label}
+    </Link>
+  )
+}
 
 // Keep a single set of navigation/account controls. Desktop shows them inline;
 // smaller viewports use a disclosure panel instead of wrapping onto a new row.
@@ -76,10 +92,16 @@ export default function NavbarMenu({ children }: { children: ReactNode }) {
         <ul className="cricket-nav-links">
           {links.map(({ href, label, icon: Icon }) => (
             <li key={href}>
-              <Link href={href} className="cricket-nav-link">
-                <Icon size={15} aria-hidden="true" />
-                {label}
-              </Link>
+              <Suspense
+                fallback={
+                  <Link href={href} className="cricket-nav-link">
+                    <Icon size={15} aria-hidden="true" />
+                    {label}
+                  </Link>
+                }
+              >
+                <ActiveNavLink href={href} label={label} icon={Icon} />
+              </Suspense>
             </li>
           ))}
         </ul>

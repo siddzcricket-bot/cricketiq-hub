@@ -7,7 +7,7 @@ type Props = {
 }
 
 const base =
-  'flex items-center justify-between rounded-lg border border-navy-700 bg-navy-900 px-4 py-3 text-sm'
+  'flex items-center justify-between premium-quiz-tile rounded-xl border border-navy-700 bg-navy-900 px-4 py-4 text-sm'
 
 // A browse tile. Categories with no questions yet are shown but can't be opened.
 export default function QuizTile({ label, count, href }: Props) {

@@ -37,9 +37,11 @@ type PageProps = {
 
 export default function ArticlesPage({ searchParams }: PageProps) {
   return (
-    <div className="mx-auto max-w-6xl px-4 py-10">
-      <h1 className="text-3xl font-extrabold">Articles</h1>
-      <p className="mt-2 text-ink-400">Stories, analysis and cricket history.</p>
+    <div className="mx-auto max-w-[1280px] px-4 py-8 sm:px-6">
+      <header className="premium-home-hero rounded-3xl p-7 sm:p-10">
+        <h1 className="text-4xl font-black tracking-tight sm:text-5xl">Articles</h1>
+        <p className="mt-3 text-ink-400">Stories, analysis and cricket history.</p>
+      </header>
 
       <Suspense
         fallback={

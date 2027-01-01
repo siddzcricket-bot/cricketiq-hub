@@ -70,7 +70,7 @@ export default async function QuizOverview() {
 
         <Link
           href={quizHref({}, 10)}
-          className="group flex items-start gap-4 rounded-xl border border-orange-500/40 bg-navy-900 p-6 transition hover:border-orange-500"
+          className="premium-quiz-card group flex items-start gap-4 p-6"
         >
           <Zap className="shrink-0 text-orange-500" size={28} aria-hidden="true" />
           <div>
@@ -81,20 +81,15 @@ export default async function QuizOverview() {
           </div>
         </Link>
 
-        <div className="flex items-start gap-4 rounded-xl border border-navy-700 bg-navy-900 p-6 opacity-70">
+        <Link href="/games/daily" className="premium-module flex-row items-start gap-4 p-6">
           <CalendarClock className="shrink-0 text-blue-400" size={28} aria-hidden="true" />
           <div>
-            <h3 className="text-lg font-bold">
-              Daily Challenge{' '}
-              <span className="ml-1 rounded-full bg-blue-500/20 px-2 py-0.5 text-xs font-semibold text-blue-400">
-                Coming soon
-              </span>
-            </h3>
+            <h3 className="text-lg font-bold">Daily Challenge</h3>
             <p className="mt-1 text-sm text-ink-400">
-              A fresh set of questions every day, with streaks, is planned for a later release.
+              Play today’s quiz, build your streak and compete on the daily leaderboard.
             </p>
           </div>
-        </div>
+        </Link>
       </section>
 
       {/* Featured quizzes */}
@@ -108,7 +103,7 @@ export default async function QuizOverview() {
               <Link
                 key={item.title}
                 href={quizHref(item.filters, 10)}
-                className="group flex flex-col rounded-xl border border-navy-700 bg-navy-900 p-5 transition hover:-translate-y-0.5 hover:border-blue-500/60"
+                className="premium-module group flex flex-col p-5"
               >
                 <h3 className="font-bold group-hover:text-orange-400">{item.title}</h3>
                 <p className="mt-2 text-sm text-ink-400">{item.blurb}</p>

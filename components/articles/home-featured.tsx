@@ -28,6 +28,7 @@ export default async function HomeFeatured() {
             featured.readMinutes +
             ' min read',
           href: '/articles/' + featured.slug,
+          image: featured.coverImage,
         }
       : {
           label: 'Articles',
@@ -58,6 +59,7 @@ export default async function HomeFeatured() {
           summary: popular.summary,
           meta: (popular.recentViews ?? 0) + ' views in the last 7 days',
           href: '/articles/' + popular.slug,
+          image: popular.coverImage,
         }
       : {
           label: 'Trending articles',

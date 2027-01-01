@@ -49,8 +49,8 @@ const footerGroups = [
 
 export default function Footer() {
   return (
-    <footer className="mt-16 border-t border-navy-700 bg-navy-900">
-      <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
+    <footer className="premium-footer mt-16 border-t border-navy-700 bg-navy-900">
+      <div className="mx-auto grid max-w-[1280px] gap-8 px-6 py-12 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
         <div className="sm:col-span-2 lg:col-span-3 xl:col-span-1">
           <p className="text-lg font-bold">
             Cricket<span className="text-orange-500">IQ</span>
@@ -77,7 +77,7 @@ export default function Footer() {
       </div>
 
       <p className="border-t border-navy-700 px-4 py-4 text-center text-xs text-ink-400">
-        © 2026 CricketIQ. Independent cricket platform.
+        © CricketIQ. Independent cricket platform.
       </p>
     </footer>
   )
