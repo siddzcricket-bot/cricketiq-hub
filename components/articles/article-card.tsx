@@ -19,18 +19,18 @@ export default function ArticleCard({ article }: { article: Article }) {
           className="aspect-[3/1] max-h-36 w-full object-cover transition duration-300 motion-safe:group-hover:scale-[1.025] motion-reduce:transition-none"
         />
       ) : null}
-      <div className="flex flex-1 flex-col p-4">
-        <p className="text-xs font-semibold uppercase tracking-wider text-blue-400">
+      <div className="flex flex-1 flex-col p-5 sm:p-6">
+        <p className="text-xs font-semibold uppercase leading-relaxed tracking-wide text-blue-400">
           {article.category}
         </p>
-        <h3 className="mt-2 text-base font-bold leading-snug group-hover:text-orange-400">
+        <h3 className="mt-3 text-lg font-bold leading-7 group-hover:text-orange-400">
           <Link href={`/articles/${article.slug}`}>
             {article.title}{' '}
             <ArrowUpRight size={15} className="inline text-orange-400" aria-hidden="true" />
           </Link>
         </h3>
-        <p className="mt-2 line-clamp-3 text-sm text-ink-400">{article.summary}</p>
-        <p className="mt-auto pt-3 text-xs text-ink-400">
+        <p className="mt-3 line-clamp-3 text-sm leading-6 text-ink-400">{article.summary}</p>
+        <p className="mt-auto pt-5 text-xs leading-5 text-ink-400">
           {article.authorId ? (
             <Link href={'/authors/' + article.authorId}>{article.author}</Link>
           ) : (

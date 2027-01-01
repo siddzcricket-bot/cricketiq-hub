@@ -26,7 +26,7 @@ export default async function HomeLatest() {
               More articles →
             </Link>
           </div>
-          <div className="grid gap-4 md:grid-cols-3">
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {trending.map((a) => (
               <ArticleCard key={a.id} article={a} />
             ))}
@@ -40,7 +40,7 @@ export default async function HomeLatest() {
             View all →
           </Link>
         </div>
-        <div className="grid gap-4 md:grid-cols-3">
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {latest.map((a) => (
             <ArticleCard key={a.id} article={a} />
           ))}
