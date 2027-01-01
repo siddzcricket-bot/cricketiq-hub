@@ -49,12 +49,14 @@ export async function getPlayQuestions(filters: PlayFilters): Promise<PlayQuesti
       .from('quiz_questions')
       .select('id, quiz_options(id)')
       .eq('is_published', true)
+      .is('deleted_at', null)
       .gt('id', lastId)
 
     if (categoryId !== null) request = request.eq('category_id', categoryId)
     if (filters.era) request = request.eq('era', filters.era)
     if (filters.format) request = request.eq('format', filters.format)
     if (filters.difficulty) request = request.eq('difficulty', filters.difficulty)
+    if (filters.country) request = request.contains('country_codes', [filters.country])
 
     const { data, error } = await request.order('id').limit(500)
     if (error) throw new Error(`Could not load quiz questions: ${error.message}`)
@@ -73,6 +75,7 @@ export async function getPlayQuestions(filters: PlayFilters): Promise<PlayQuesti
     .from('quiz_questions')
     .select('id, question_text, difficulty, quiz_options(id, option_text, option_order)')
     .eq('is_published', true)
+      .is('deleted_at', null)
     .in('id', ids)
 
   if (error) throw new Error(`Could not load quiz questions: ${error.message}`)

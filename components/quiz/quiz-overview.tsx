@@ -1,8 +1,9 @@
 import Link from 'next/link'
-import { ArrowRight, CalendarClock, Crown, Flame, Shield, Trophy, Zap } from 'lucide-react'
+import { ArrowRight, CalendarClock, Crown, Flame, Shield, Trophy, Zap, Timer, Heart } from 'lucide-react'
 import { getQuizOverview } from '@/features/quiz/queries'
 import { countQuestions, quizHref, type QuizFilters } from '@/features/quiz/filters'
 import QuizSelector from './quiz-selector'
+import CountryQuizSelector from './country-quiz-selector'
 
 const FEATURED = [
   { title: 'World Cups', blurb: 'The biggest stage', filters: { subject: 'world-cups' }, icon: Trophy },
@@ -17,8 +18,8 @@ export default async function QuizOverview() {
   const featured = FEATURED.filter((item) => countQuestions(rows, item.filters) > 0)
 
   // Never serialize the bank's question counts into the public selector.
-  const availability = rows.filter((row) => row.count > 0).map(({ era, format, difficulty, subject }) => ({
-    era, format, difficulty, subject,
+  const availability = rows.filter((row) => row.count > 0).map(({ era, format, difficulty, subject, countries }) => ({
+    era, format, difficulty, subject, countries,
   }))
 
   return (
@@ -63,7 +64,20 @@ export default async function QuizOverview() {
           </div>
         </section>
       )}
-      {hasQuestions && <QuizSelector rows={availability} subjects={subjects} />}
+      {hasQuestions && <>
+        <CountryQuizSelector rows={availability} />
+        <section className="grid gap-3 sm:grid-cols-2" aria-label="More game modes">
+          <Link href={quizHref({ mode: 'speed' }, 10)} className="premium-module game-launch flex-row items-center gap-3">
+            <span className="premium-module-icon"><Timer size={22} /></span>
+            <div><h3 className="font-bold">Speed challenge</h3><p className="text-xs text-ink-400">10 seconds per question.</p></div>
+          </Link>
+          <Link href={quizHref({ mode: 'survival' }, 20)} className="premium-module game-launch flex-row items-center gap-3">
+            <span className="premium-module-icon premium-module-blue"><Heart size={22} /></span>
+            <div><h3 className="font-bold">Survival</h3><p className="text-xs text-ink-400">Three lives. How far can you go?</p></div>
+          </Link>
+        </section>
+        <QuizSelector rows={availability} subjects={subjects} />
+      </>}
     </div>
   )
 }

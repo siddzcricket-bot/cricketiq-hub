@@ -15,7 +15,11 @@ export const DIFFICULTIES = [
   { value: 'legend', label: 'Legend' },
 ] as const
 
+export type QuizMode = 'standard' | 'practice' | 'speed' | 'survival'
+
 export type QuizFilters = {
+  country?: string
+  mode?: QuizMode
   era?: string
   format?: string
   subject?: string
@@ -29,6 +33,7 @@ export type QuizRow = {
   difficulty: string
   subject: string | null
   count: number
+  countries?: string[]
 }
 
 // How many questions match the given filters (no filter = all questions).
@@ -39,7 +44,8 @@ export function countQuestions(rows: QuizRow[], filters: QuizFilters): number {
       (!filters.era || row.era === filters.era) &&
       (!filters.format || row.format === filters.format) &&
       (!filters.subject || row.subject === filters.subject) &&
-      (!filters.difficulty || row.difficulty === filters.difficulty)
+      (!filters.difficulty || row.difficulty === filters.difficulty) &&
+      (!filters.country || row.countries?.includes(filters.country))
     )
       total += row.count
   }
@@ -54,6 +60,8 @@ export function quizHref(filters: QuizFilters = {}, count = 10): string {
   if (filters.format) params.set('format', filters.format)
   if (filters.subject) params.set('subject', filters.subject)
   if (filters.difficulty) params.set('difficulty', filters.difficulty)
+  if (filters.country) params.set('country', filters.country)
+  if (filters.mode && filters.mode !== 'standard') params.set('mode', filters.mode)
   params.set('count', String(count))
 
   return `/quiz/play?${params.toString()}`
@@ -67,6 +75,7 @@ export function hasAvailableQuiz(rows: QuizAvailability[], filters: QuizFilters)
     (!filters.era || row.era === filters.era) &&
     (!filters.format || row.format === filters.format) &&
     (!filters.subject || row.subject === filters.subject) &&
-    (!filters.difficulty || row.difficulty === filters.difficulty)
+    (!filters.difficulty || row.difficulty === filters.difficulty) &&
+      (!filters.country || row.countries?.includes(filters.country))
   )
 }

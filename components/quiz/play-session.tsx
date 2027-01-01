@@ -34,5 +34,5 @@ export default async function PlaySession({
     return <Message text="No questions are available for this quiz yet." />
   }
 
-  return <QuizGame questions={questions} />
+  return <QuizGame questions={questions} mode={filters.mode} country={filters.country} />
 }

@@ -4,6 +4,7 @@ import type { QuizRow } from '@/features/quiz/filters'
 
 type QuestionRow = {
   id: number
+  country_codes: string[] | null
   era: string | null
   format: string | null
   difficulty: string
@@ -22,8 +23,9 @@ export const getQuizOverview = cache(async () => {
       while (true) {
         const { data, error } = await supabase
           .from('quiz_questions')
-          .select('id, era, format, difficulty, quiz_categories(slug)')
+          .select('id, era, format, difficulty, country_codes, quiz_categories(slug)')
           .eq('is_published', true)
+          .is('deleted_at', null)
           .gt('id', lastId)
           .order('id')
           .limit(500)
@@ -38,8 +40,9 @@ export const getQuizOverview = cache(async () => {
             format: question.format,
             difficulty: question.difficulty,
             subject: question.quiz_categories?.slug ?? null,
+            countries: question.country_codes ?? [],
           }
-          const key = JSON.stringify([row.era, row.format, row.difficulty, row.subject])
+          const key = JSON.stringify([row.era, row.format, row.difficulty, row.subject, row.countries])
           const previous = grouped.get(key)
           if (previous) previous.count++
           else grouped.set(key, { ...row, count: 1 })

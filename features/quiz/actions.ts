@@ -62,6 +62,7 @@ export async function submitAnswer(
 export async function saveAttempt(
   answers: SavedAnswer[],
   totalSeconds: number,
+  mode: string = 'standard',
 ): Promise<SaveResult> {
   const valid =
     Array.isArray(answers) &&
@@ -92,6 +93,7 @@ export async function saveAttempt(
       time_ms: Math.round(answer.timeMs),
     })),
     p_time_seconds: Math.round(totalSeconds),
+    p_mode: ['standard', 'practice', 'speed', 'survival', 'country'].includes(mode) ? mode : 'standard',
   })
 
   if (error || !data || data.length === 0) {

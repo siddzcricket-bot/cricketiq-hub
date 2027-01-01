@@ -20,8 +20,8 @@ export default function QuizSelector({ rows, subjects }: { rows: QuizAvailabilit
       <summary className="flex list-none items-center gap-3 rounded-2xl p-4 sm:p-5">
         <span className="premium-module-icon premium-module-blue"><SlidersHorizontal size={22} aria-hidden="true" /></span>
         <div className="flex-1">
-          <h2 className="font-bold">Build your own quiz</h2>
-          <p className="mt-1 text-sm text-ink-400">Browse all categories, eras and difficulty levels.</p>
+          <h2 className="font-bold">Practice</h2>
+          <p className="mt-1 text-sm text-ink-400">Choose categories, eras and difficulty. No timer.</p>
         </div>
         <ChevronDown size={20} aria-hidden="true" className="quiz-selector-chevron" />
       </summary>
@@ -49,7 +49,7 @@ export default function QuizSelector({ rows, subjects }: { rows: QuizAvailabilit
         </fieldset>
         <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
           <button type="button" className="premium-secondary" onClick={() => { setFilters({}); setCount(10) }}>Reset filters</button>
-          <Link href={quizHref(filters, count)} className="premium-cta">Start quiz <ArrowRight size={17} aria-hidden="true" /></Link>
+          <Link href={quizHref({ ...filters, mode: 'practice' }, count)} className="premium-cta">Start quiz <ArrowRight size={17} aria-hidden="true" /></Link>
         </div>
       </div>
     </details>

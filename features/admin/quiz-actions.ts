@@ -3,6 +3,7 @@
 import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
 import { requireAdmin } from './auth'
+import { isQuizCountry } from '@/features/quiz/countries'
 import {
   DIFFICULTIES,
   ERAS,
@@ -43,9 +44,13 @@ export async function saveQuestion(_prev: QuizFormState, form: FormData): Promis
     'format',
     'difficulty',
     'status',
+    'country_mode',
   ]
   const values = Object.fromEntries(keys.map((key) => [key, String(form.get(key) ?? '').trim()]))
+  const countries = [...new Set(form.getAll('country_override').map(String))]
+  values.country_override = countries.join(',')
   const fail = (error: string): QuizFormState => ({ error, values })
+  if (countries.some((country) => !isQuizCountry(country))) return fail('Choose valid country tags.')
 
   const options = [values.option1, values.option2, values.option3, values.option4]
   if (!values.question || !values.explanation || options.some((option) => !option)) {
@@ -76,6 +81,7 @@ export async function saveQuestion(_prev: QuizFormState, form: FormData): Promis
     format: values.format,
     difficulty: values.difficulty,
     published: values.status === 'published',
+    country_override: values.country_mode === 'manual' ? countries : null,
   }
 
   const { error } = await supabase.rpc('admin_save_managed_quiz', {

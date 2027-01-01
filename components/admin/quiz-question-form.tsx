@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { useActionState } from 'react'
 import { saveQuestion, type QuizFormState } from '@/features/admin/quiz-actions'
 import { DIFFICULTIES, ERAS, QUIZ_FORMATS } from '@/features/admin/quiz-list-params'
+import { QUIZ_COUNTRIES } from '@/features/quiz/countries'
 import type { QuizCategory } from '@/features/admin/quiz-list'
 
 export type QuizFormQuestion = {
@@ -16,6 +17,8 @@ export type QuizFormQuestion = {
   difficulty: string
   is_published: boolean
   options: string[]
+  country_override?: string[] | null
+  country_codes?: string[]
   correct: number | null
 }
 
@@ -44,6 +47,8 @@ export default function QuizQuestionForm({
     era: question?.era ?? '',
     format: question?.format ?? '',
     difficulty: question?.difficulty ?? 'beginner',
+    country_mode: question?.country_override == null ? 'auto' : 'manual',
+    country_override: (question?.country_override ?? question?.country_codes ?? []).join(','),
   }
 
   return (
@@ -140,6 +145,20 @@ export default function QuizQuestionForm({
           )}
         </div>
         <div className="space-y-4 rounded-xl border border-navy-700 bg-navy-900 p-4">
+          <fieldset className="space-y-2">
+            <legend className="text-sm font-semibold">Country quiz tags</legend>
+            <label className="block text-sm"><input type="radio" name="country_mode" value="auto" defaultChecked={v.country_mode !== 'manual'} /> Automatic from question and explanation</label>
+            <label className="block text-sm"><input type="radio" name="country_mode" value="manual" defaultChecked={v.country_mode === 'manual'} /> Use selected countries instead</label>
+            <div className="grid max-h-56 grid-cols-2 gap-2 overflow-y-auto rounded-lg border border-navy-700 p-2">
+              {QUIZ_COUNTRIES.map((team) => (
+                <label key={team.code} className="flex items-center gap-2 text-xs">
+                  <input type="checkbox" name="country_override" value={team.code} defaultChecked={(v.country_override ?? '').split(',').includes(team.code)} />
+                  {team.name}
+                </label>
+              ))}
+            </div>
+            <p className="text-xs text-ink-400">Manual selection replaces automatic tags. Select none to exclude this question from country quizzes.</p>
+          </fieldset>
           <div>
             <label htmlFor="category_id" className={label}>
               Category

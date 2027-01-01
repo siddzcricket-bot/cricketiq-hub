@@ -9,6 +9,8 @@ import {
   type AnswerSuccess,
   type SavedAnswer,
 } from '@/features/quiz/actions'
+import { QUIZ_COUNTRIES } from '@/features/quiz/countries'
+import type { QuizMode } from '@/features/quiz/filters'
 import type { PlayQuestion } from '@/features/quiz/types'
 
 const SECONDS_PER_QUESTION = 20
@@ -20,9 +22,13 @@ function formatTime(totalSeconds: number): string {
   return `${Math.floor(totalSeconds / 60)}m ${totalSeconds % 60}s`
 }
 
-export default function QuizGame({ questions }: { questions: PlayQuestion[] }) {
+export default function QuizGame({ questions, mode = 'standard', country }: { questions: PlayQuestion[]; mode?: QuizMode; country?: string }) {
+  const limit = mode === 'speed' ? 10 : SECONDS_PER_QUESTION
+  const timed = mode !== 'practice'
+  const countryName = QUIZ_COUNTRIES.find((team) => team.code === country)?.name
+  const [review, setReview] = useState<{ question: PlayQuestion; response: AnswerSuccess; selected: number | null }[]>([])
   const [index, setIndex] = useState(0)
-  const [secondsLeft, setSecondsLeft] = useState(SECONDS_PER_QUESTION)
+  const [secondsLeft, setSecondsLeft] = useState(timed ? limit : 0)
   const [selectedId, setSelectedId] = useState<number | null>(null)
   const [result, setResult] = useState<AnswerSuccess | null>(null)
   const [checking, setChecking] = useState(false)
@@ -31,6 +37,7 @@ export default function QuizGame({ questions }: { questions: PlayQuestion[] }) {
   const [totalSeconds, setTotalSeconds] = useState(0)
   const [finished, setFinished] = useState(false)
   const [saveStatus, setSaveStatus] = useState<SaveStatus>('idle')
+  const [shareMessage, setShareMessage] = useState('')
 
   // Every answer given so far, sent to the server when the quiz ends.
   const answersRef = useRef<SavedAnswer[]>([])
@@ -38,15 +45,18 @@ export default function QuizGame({ questions }: { questions: PlayQuestion[] }) {
   const total = questions.length
   const question = questions[index]
   const isLast = index === total - 1
+  const lives = Math.max(0, 3 - (review.length - score))
+  const streak = review.reduce((n, item) => item.response.isCorrect ? n + 1 : 0, 0)
+  const roundOver = isLast || (mode === 'survival' && lives === 0)
 
   // The clock runs only while the player is choosing an answer.
-  const waiting = !finished && !result && !checking && !error
+  const waiting = timed && !finished && !result && !checking && !error
 
   useEffect(() => {
-    if (!waiting) return
-    const timer = setInterval(() => setSecondsLeft((seconds) => Math.max(0, seconds - 1)), 1000)
+    if (finished || result || checking || error) return
+    const timer = setInterval(() => setSecondsLeft((seconds) => timed ? Math.max(0, seconds - 1) : seconds + 1), 1000)
     return () => clearInterval(timer)
-  }, [waiting, index])
+  }, [finished, result, checking, error, index, timed])
 
   const handleAnswer = useCallback(
     async (optionId: number | null) => {
@@ -64,16 +74,17 @@ export default function QuizGame({ questions }: { questions: PlayQuestion[] }) {
         return
       }
 
-      const used = SECONDS_PER_QUESTION - secondsLeft
+      const used = timed ? limit - secondsLeft : secondsLeft
 
       // Recorded only after a successful check, so a retry never adds a duplicate.
       answersRef.current.push({ questionId: question.id, optionId, timeMs: used * 1000 })
 
       setResult(response)
+      setReview((items) => [...items, { question, response, selected: optionId }])
       setTotalSeconds((seconds) => seconds + used)
       if (response.isCorrect) setScore((value) => value + 1)
     },
-    [question, checking, result, secondsLeft],
+    [question, checking, result, secondsLeft, timed, limit],
   )
 
   // Time ran out: count it as an incorrect answer.
@@ -88,7 +99,7 @@ export default function QuizGame({ questions }: { questions: PlayQuestion[] }) {
 
   async function save() {
     setSaveStatus('saving')
-    const response = await saveAttempt(answersRef.current, totalSeconds)
+    const response = await saveAttempt(answersRef.current, totalSeconds, country ? 'country' : mode)
 
     if (response.ok) setSaveStatus('saved')
     else if (response.reason === 'guest') setSaveStatus('guest')
@@ -96,7 +107,7 @@ export default function QuizGame({ questions }: { questions: PlayQuestion[] }) {
   }
 
   function goNext() {
-    if (isLast) {
+    if (roundOver) {
       setFinished(true)
       void save()
       return
@@ -105,18 +116,32 @@ export default function QuizGame({ questions }: { questions: PlayQuestion[] }) {
     setSelectedId(null)
     setResult(null)
     setError(null)
-    setSecondsLeft(SECONDS_PER_QUESTION)
+    setSecondsLeft(timed ? limit : 0)
   }
 
   // ---------- Results screen ----------
   if (finished) {
-    const accuracy = Math.round((score / total) * 100)
+    const accuracy = Math.round((score / Math.max(1, review.length)) * 100)
+    const share = async () => {
+      const url = window.location.href
+      const text = `I scored ${score}/${review.length} on CricketIQ Quiz! Can you beat my score?`
+      try {
+        if (navigator.share) await navigator.share({ title: 'CricketIQ Quiz', text, url })
+        else {
+          await navigator.clipboard.writeText(text + ' ' + url)
+          setShareMessage('Challenge link copied.')
+        }
+      } catch (error) {
+        if (error instanceof Error && error.name === 'AbortError') return
+        setShareMessage('Could not share. You can copy the page address instead.')
+      }
+    }
 
     return (
       <div className="mx-auto max-w-xl rounded-2xl border border-navy-700 bg-navy-900 p-8 text-center">
         <h2 className="text-2xl font-extrabold">Quiz complete</h2>
         <p className="mt-6 text-5xl font-extrabold text-orange-500">
-          {score} <span className="text-ink-400">/ {total}</span>
+          {score} <span className="text-ink-400">/ {review.length}</span>
         </p>
 
         <dl className="mt-8 grid grid-cols-2 gap-4 text-sm">
@@ -172,13 +197,30 @@ export default function QuizGame({ questions }: { questions: PlayQuestion[] }) {
             Back to Quiz Arena
           </Link>
         </div>
+        <button type="button" className="premium-secondary mt-4" onClick={() => void share()}>
+          Challenge a friend
+        </button>
+        {shareMessage && <p role="status" className="mt-2 text-sm text-ink-400">{shareMessage}</p>}
+        <details className="mt-6 text-left">
+          <summary className="font-semibold">Review answers</summary>
+          <div className="mt-3 space-y-3">
+            {review.map(({ question, response, selected }) => (
+              <div key={question.id} className="rounded-lg border border-navy-700 p-3 text-sm">
+                <p className="font-bold">{question.text}</p>
+                <p className={response.isCorrect ? 'text-green-500' : 'text-red-400'}>{response.isCorrect ? 'Correct' : 'Incorrect'} · {question.options.find((o) => o.id === selected)?.text ?? 'Skipped'}</p>
+                <p className="text-green-500">Answer: {question.options.find((o) => o.id === response.correctOptionId)?.text}</p>
+                <p className="mt-1 text-ink-400">{response.explanation}</p>
+              </div>
+            ))}
+          </div>
+        </details>
       </div>
     )
   }
 
   // ---------- Question screen ----------
   const progress = ((index + (result ? 1 : 0)) / total) * 100
-  const timeLow = secondsLeft <= 5
+  const timeLow = timed && secondsLeft <= 5
 
   return (
     <div className="mx-auto max-w-2xl">
@@ -186,7 +228,7 @@ export default function QuizGame({ questions }: { questions: PlayQuestion[] }) {
         <span>
           Question {index + 1} of {total}
         </span>
-        <span>Score: {score}</span>
+        <span>{countryName ? countryName + ' · ' : ''}{mode === 'survival' ? 'Lives: ' + lives + ' · ' : ''}Score: {score} · Streak: {streak}</span>
       </div>
 
       <div
@@ -211,18 +253,18 @@ export default function QuizGame({ questions }: { questions: PlayQuestion[] }) {
             }`}
           >
             <Clock size={16} aria-hidden="true" />
-            {secondsLeft}s
+            {timed ? secondsLeft + 's' : 'Untimed'}
           </span>
         </div>
 
-        <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-navy-800" aria-hidden="true">
+        {timed && <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-navy-800" aria-hidden="true">
           <div
             className={`h-full transition-all duration-1000 ease-linear ${
               timeLow ? 'bg-orange-500' : 'bg-blue-400'
             }`}
-            style={{ width: `${(secondsLeft / SECONDS_PER_QUESTION) * 100}%` }}
+            style={{ width: `${(secondsLeft / limit) * 100}%` }}
           />
-        </div>
+        </div>}
 
         <h2 className="mt-6 text-xl font-bold leading-snug">{question.text}</h2>
 
@@ -272,6 +314,9 @@ export default function QuizGame({ questions }: { questions: PlayQuestion[] }) {
           })}
         </ul>
 
+        {!result && !checking && !error && (
+          <button type="button" className="mt-4 text-sm font-semibold text-blue-400" onClick={() => void handleAnswer(null)}>Skip question</button>
+        )}
         {error && (
           <div
             role="alert"
@@ -295,7 +340,7 @@ export default function QuizGame({ questions }: { questions: PlayQuestion[] }) {
                 {result.isCorrect
                   ? 'Correct!'
                   : selectedId === null
-                    ? "Time's up. The correct answer is highlighted."
+                    ? (timed && secondsLeft === 0 ? "Time's up. The correct answer is highlighted." : 'Question skipped. The correct answer is highlighted.')
                     : 'Not quite. The correct answer is highlighted.'}
               </p>
               {result.explanation && (
@@ -311,7 +356,7 @@ export default function QuizGame({ questions }: { questions: PlayQuestion[] }) {
             onClick={goNext}
             className="mt-5 w-full rounded-md bg-orange-500 px-5 py-2.5 font-semibold text-white transition hover:bg-orange-400"
           >
-            {isLast ? 'See results' : 'Next question'}
+            {roundOver ? 'See results' : 'Next question'}
           </button>
         )}
       </div>
