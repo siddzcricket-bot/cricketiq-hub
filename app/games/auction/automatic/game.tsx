@@ -23,6 +23,7 @@ import {
   PlayerAvatar,
 } from '@/components/auction/ui'
 import { Gavel, Users, ArrowRight, Copy, Download, Star } from 'lucide-react'
+import AuctionRoomChat from '@/components/auction/room-chat'
 const errorText = (e: unknown) => (e instanceof Error ? e.message : String(e))
 export default function AutomaticGame({
   initialMode,
@@ -350,6 +351,7 @@ export default function AutomaticGame({
           {game.members.length} human / {10 - game.members.length} computer teams
         </span>
       </header>
+      {game.mode === 'multi' && <AuctionRoomChat key={game.id} scope="automatic" roomId={game.id} />}
       <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
         <Metric label="Your Budget" value={formatMoney(myTeam?.purse ?? 0)} />
         <Metric label="Your Squad" value={squadOf(s, game.team).length + '/25'} />

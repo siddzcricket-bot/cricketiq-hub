@@ -41,6 +41,7 @@ export default function FriendRoom() {
   const [body,setBody] = useState('')
   const [error,setError] = useState('')
   const [busy,setBusy] = useState(false)
+  const [copied,setCopied] = useState('')
   const lock=useRef(false)
   const rpc=useCallback(async <T,>(functionName:string,args:Record<string,unknown>={}):Promise<T>=>{
     const {data,error}=await client.rpc(functionName,args)
@@ -87,7 +88,7 @@ export default function FriendRoom() {
       await ensureGuest()
       const id=value||await rpc<string>('friend_lobby_create',{p_filters:{game,pack,country,era,difficulty,count,subject,time:0}})
       const next=await rpc<Room>('friend_lobby_join',{p_code:id})
-      setRoom(next);setCode(id);setMessages([]);setLastRead(0);setSelected(null)
+      setRoom(next);setCode(id);setCopied('');setMessages([]);setLastRead(0);setSelected(null)
       try{const saved=JSON.parse(localStorage.getItem('cricketiq-friend-'+id)||'[]');setPicks(Array.isArray(saved)?saved:[])}catch{setPicks([])}
     })
   }
@@ -130,7 +131,7 @@ export default function FriendRoom() {
       <button className={primary} disabled={busy||!ready} onClick={()=>join()}>Create Lobby</button>
       </section><section className={panel}><h2 className="text-xl font-bold">Join a Challenge</h2><input aria-label="Room Code" className={field} value={code} maxLength={6} placeholder="6-character code" onChange={e=>setCode(e.target.value.toUpperCase())}/><button className={primary} disabled={busy||!ready||code.length!==6} onClick={()=>join(code)}>Join Lobby</button></section></>:<>
       <section className={panel}>
-        <div className="flex flex-wrap items-center justify-between gap-3"><div><p className="text-sm text-ink-400">Room Code</p><p className="select-all text-4xl font-black tracking-widest text-orange-400">{room.id}</p></div><button className={secondary} onClick={()=>void run(async()=>{await navigator.clipboard.writeText(location.origin+'/games/friends?code='+room.id)})}>Copy Invite Link</button></div>
+        <div className="flex flex-wrap items-center justify-between gap-3"><div><p className="text-sm text-ink-400">Room Code</p><p className="select-all text-4xl font-black tracking-widest text-orange-400">{room.id}</p></div><button className={secondary} onClick={()=>void run(async()=>{await navigator.clipboard.writeText(room.id);setCopied(room.id)})}>{copied===room.id?'Code Copied':'Copy Code'}</button><button className={secondary} onClick={()=>void run(async()=>{await navigator.clipboard.writeText(location.origin+'/games/friends?code='+room.id)})}>Copy Invite Link</button></div>
         <p>{room.members.length}/12 players · {room.started?(room.round?'In progress':'Starting shortly…'):'Waiting for the host'}</p>
         {room.members.map(m=><div key={m.id} className="flex flex-wrap items-center gap-2"><span className="flex-1">{m.name}{m.host?' · Host':''}{m.me?' · You':''}{m.finished?' · Finished':''}</span>{room.host&&!m.me&&<><button className={secondary} onClick={()=>void run(()=>rpc('friend_lobby_moderate',{p_code:room.id,p_user:m.id,p_action:m.muted?'unmute':'mute'}))}>{m.muted?'Unmute':'Mute'}</button><button className={secondary} onClick={()=>void run(()=>rpc('friend_lobby_moderate',{p_code:room.id,p_user:m.id,p_action:'remove'}))}>Remove</button></>}</div>)}
         {!room.started&&room.host&&<button disabled={busy||room.members.length<2} className={primary} onClick={()=>void run(()=>rpc('friend_lobby_start',{p_code:room.id}))}>Start Challenge</button>}

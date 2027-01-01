@@ -18,6 +18,7 @@ import {
 } from '@/features/rooms/auction'
 import { createBrowserSupabase } from '@/lib/supabase/browser'
 import AuctionDesk from './auction-desk'
+import AuctionRoomChat from '@/components/auction/room-chat'
 import TournamentDesk from './tournament-desk'
 import { field, button, primary, panel, Notice } from '@/components/auction/ui'
 
@@ -546,6 +547,8 @@ export default function Rooms({
             </header>
           )}
           {snapshot.room.kind === 'auction' ? (
+            <>
+            {!projector && (snapshot.host || snapshot.member) && <AuctionRoomChat key={id} scope="manual" roomId={id} />}
             <AuctionDesk
               key={id}
               snapshot={snapshot}
@@ -555,6 +558,7 @@ export default function Rooms({
               fail={setError}
               projector={projector}
             />
+            </>
           ) : (
             <TournamentDesk
               state={snapshot.room.state as Parameters<typeof TournamentDesk>[0]['state']}

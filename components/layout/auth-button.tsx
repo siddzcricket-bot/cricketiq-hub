@@ -31,6 +31,9 @@ export default async function AuthButton() {
       )}
       {admin?.data === true && <AdminNotificationBell/>}
       <div className="cricket-nav-account">
+        <Link href="/download" className="cricket-nav-link">
+          Download Quiz App
+        </Link>
         {user && (
           <Link href="/profile" className="cricket-nav-link">
             My profile

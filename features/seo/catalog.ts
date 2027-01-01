@@ -79,6 +79,7 @@ export const publicPages = [
     'Organise local cricket fixtures, record results and calculate points tables and net run rate.',
   ],
   ['/quiz', 'Cricket quiz arena', 'Test cricket knowledge by format, era and difficulty.'],
+  ['/download', 'Download CricketIQ Quiz', 'Discover the CricketIQ Quiz mobile app and upcoming Android and iOS releases.'],
   [
     '/games',
     'Cricket games',
