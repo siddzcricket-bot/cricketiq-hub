@@ -19,7 +19,11 @@
 }
 
 body {
-  background: var(--color-navy-950);
+  background:
+    radial-gradient(1100px 520px at 8% -8%, rgb(37 99 235 / 0.18), transparent 60%),
+    radial-gradient(900px 480px at 100% 0%, rgb(249 115 22 / 0.14), transparent 55%),
+    linear-gradient(180deg, var(--color-navy-900) 0%, var(--color-navy-950) 60%);
+  background-attachment: fixed;
   color: var(--color-ink-100);
 }
 :root {
@@ -816,4 +820,34 @@ main .premium-reading h1 {
   .premium-module, .premium-article-card, .premium-quiz-card, .quiz-selector-chevron {
     transition: none;
   }
+}
+
+/* ---- Gradient look and press feedback ---- */
+.premium-module {
+  background: linear-gradient(145deg, rgb(37 99 235 / 0.12), transparent 55%), var(--color-navy-900);
+  border: 1px solid var(--color-navy-700);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.premium-module:hover {
+  border-color: rgb(249 115 22 / 0.6);
+  box-shadow: 0 10px 30px -12px rgb(249 115 22 / 0.35);
+  transform: translateY(-2px);
+}
+.gradient-accent {
+  background: linear-gradient(90deg, #f97316, #fb7185 45%, #3b82f6);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+@keyframes press-pop {
+  0% { transform: scale(1); }
+  40% { transform: scale(0.96); }
+  100% { transform: scale(1.02); opacity: 0.92; }
+}
+.press-pop {
+  animation: press-pop 0.22s ease-out forwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  .premium-module, .premium-module:hover { transform: none; transition: none; }
+  .press-pop { animation: none; }
 }

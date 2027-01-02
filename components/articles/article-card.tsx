@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import Link from '@/components/ui/press-link'
 import { ArrowUpRight } from 'lucide-react'
 import type { Article } from '@/types/article'
 import { formatDate } from '@/lib/format-date'

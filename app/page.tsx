@@ -2,7 +2,7 @@ import { pageMetadata } from '@/features/seo/catalog'
 import { Suspense } from 'react'
 import { JsonLd } from '@/components/seo/json-ld'
 import { SITE_URL } from '@/lib/site'
-import Link from 'next/link'
+import Link from '@/components/ui/press-link'
 import {
   ArrowRight,
   Calculator,
@@ -48,7 +48,7 @@ export default function HomePage() {
             The smarter side of cricket
           </p>
           <h1 id="hero-heading" className="mt-3 text-4xl font-extrabold leading-tight sm:text-5xl">
-            Stories. Quizzes. Analytics. <span className="text-blue-400">Cricket Calculators.</span>
+            Stories. Quizzes. Analytics. <span className="gradient-accent">Cricket Calculators.</span>
           </h1>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link
