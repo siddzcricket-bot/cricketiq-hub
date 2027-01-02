@@ -16,22 +16,10 @@ export default function ArticleFilters({ filters, categories, authors }: Props) 
     <form
       method="get"
       action="/articles"
-      className="grid gap-4 rounded-xl border border-navy-700 bg-navy-900 p-4 sm:grid-cols-2 lg:grid-cols-5"
+      className="grid gap-4 rounded-xl border border-navy-700 bg-navy-900 p-4 sm:grid-cols-2 lg:grid-cols-3"
     >
-      <div className="sm:col-span-2 lg:col-span-2">
-        <label htmlFor="q" className="mb-1 block text-sm text-ink-400">
-          Search
-        </label>
-        <input
-          id="q"
-          name="q"
-          type="search"
-          defaultValue={filters.query}
-          maxLength={100}
-          placeholder="Title or keyword"
-          className={fieldClass}
-        />
-      </div>
+      {/* Search lives in the header (Ctrl+K). Keep an active query when filters change. */}
+      {filters.query ? <input type="hidden" name="q" value={filters.query} /> : null}
 
       <div>
         <label htmlFor="category" className="mb-1 block text-sm text-ink-400">
@@ -101,7 +89,7 @@ export default function ArticleFilters({ filters, categories, authors }: Props) 
         Published to
         <input type="date" name="to" defaultValue={filters.to ?? ''} className={fieldClass} />
       </label>
-      <div className="flex items-end gap-3 sm:col-span-2 lg:col-span-5">
+      <div className="flex items-end gap-3 sm:col-span-2 lg:col-span-3">
         <button
           type="submit"
           className="rounded-md bg-orange-500 px-5 py-2 text-sm font-semibold text-white transition hover:bg-orange-400"
