@@ -4,11 +4,26 @@ import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import type { ComponentProps, MouseEvent } from 'react'
 
-type Props = Omit<ComponentProps<typeof Link>, 'href'> & { href: string }
+export type PressMotion = 'card' | 'button' | 'article' | 'game' | 'link'
 
-// A link that gives a short press animation before navigating.
-// Modified clicks (new tab, etc.) and reduced-motion users navigate straight away.
-export default function PressLink({ href, onClick, className = '', children, ...rest }: Props) {
+type Props = Omit<ComponentProps<typeof Link>, 'href'> & {
+  href: string
+  motion?: PressMotion
+}
+
+// Total time from click to navigation; the animation for each motion fills this.
+const PRESS_MS = 1000
+
+// A link that plays a motion chosen for the element (card, button, article, game, link)
+// and then navigates. Modified clicks and reduced-motion users navigate straight away.
+export default function PressLink({
+  href,
+  motion = 'link',
+  onClick,
+  className = '',
+  children,
+  ...rest
+}: Props) {
   const router = useRouter()
 
   function handleClick(event: MouseEvent<HTMLAnchorElement>) {
@@ -17,10 +32,15 @@ export default function PressLink({ href, onClick, className = '', children, ...
     if (event.defaultPrevented || modified) return
 
     event.preventDefault()
-    const target = event.currentTarget
-    target.classList.add('press-pop')
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    window.setTimeout(() => router.push(href), reduce ? 0 : 220)
+    if (reduce) {
+      router.push(href)
+      return
+    }
+
+    event.currentTarget.classList.add('press-' + motion)
+    document.documentElement.classList.add('route-leaving')
+    window.setTimeout(() => router.push(href), PRESS_MS)
   }
 
   return (

@@ -24,7 +24,7 @@ export default function ArticleCard({ article }: { article: Article }) {
           {article.category}
         </p>
         <h3 className="mt-3 text-lg font-bold leading-7 group-hover:text-orange-400">
-          <Link href={`/articles/${article.slug}`}>
+          <Link href={`/articles/${article.slug}`} motion="article">
             {article.title}{' '}
             <ArrowUpRight size={15} className="inline text-orange-400" aria-hidden="true" />
           </Link>

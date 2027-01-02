@@ -53,12 +53,14 @@ export default function HomePage() {
           <div className="mt-8 flex flex-wrap gap-3">
             <Link
               href="/quiz"
+              motion="button"
               className="rounded-md bg-orange-500 px-5 py-2.5 font-semibold text-white transition hover:bg-orange-400"
             >
               Play the Quiz Arena
             </Link>
             <Link
               href="/articles"
+              motion="button"
               className="rounded-md border border-navy-700 px-5 py-2.5 font-semibold transition hover:bg-navy-800"
             >
               Read Articles
@@ -80,7 +82,7 @@ export default function HomePage() {
       <section aria-labelledby="explore-heading">
         <div className="premium-section-heading">
           <h2 id="explore-heading">Explore CricketIQ</h2>
-          <Link href="/games" className="premium-text-link">
+          <Link href="/games" motion="link" className="premium-text-link">
             All games <ArrowRight size={16} />
           </Link>
         </div>
@@ -114,7 +116,7 @@ export default function HomePage() {
             },
             { name: 'On This Day', href: '/history', desc: 'Cricket history', icon: History },
           ].map(({ name, href, desc, icon: Icon }, index) => (
-            <Link key={href} href={href} className={"premium-module group home-bento-card " + (index === 0 ? "bento-feature" : "")}>
+            <Link key={href} href={href} motion={href.startsWith('/games') || href === '/quiz' ? 'game' : 'card'} className={"premium-module group home-bento-card " + (index === 0 ? "bento-feature" : "")}>
               <span className={'premium-module-icon ' + (index % 2 ? 'premium-module-blue' : '')}>
                 <Icon size={23} aria-hidden="true" />
               </span>
@@ -148,7 +150,7 @@ export default function HomePage() {
           <h2 id="play-heading">Run Your Own Tournament</h2>
         </div>
         <div className="grid gap-4 md:grid-cols-2">
-          <Link href="/tournaments" className="premium-module flex-row items-center gap-4">
+          <Link href="/tournaments" motion="card" className="premium-module flex-row items-center gap-4">
             <span className="premium-module-icon">
               <Trophy size={25} aria-hidden="true" />
             </span>
@@ -158,7 +160,7 @@ export default function HomePage() {
             </div>
             <ArrowRight className="ml-auto" size={20} aria-hidden="true" />
           </Link>
-          <Link href="/dls" className="premium-module flex-row items-center gap-4">
+          <Link href="/dls" motion="card" className="premium-module flex-row items-center gap-4">
             <span className="premium-module-icon premium-module-blue">
               <Calculator size={25} aria-hidden="true" />
             </span>

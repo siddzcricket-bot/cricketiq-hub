@@ -8,6 +8,7 @@ import Footer from '@/components/layout/footer'
 import { SITE_URL } from '@/lib/site'
 import { Suspense } from 'react'
 import { AnalyticsLoader } from '@/components/seo/analytics'
+import RouteReset from '@/components/ui/route-reset'
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -37,12 +38,13 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       </head>
       <body className="flex min-h-screen flex-col antialiased">
         <Navbar />
-        <main className="flex-1">{children}</main>
+        <main className="route-main flex-1">{children}</main>
         <Footer />
         <Suspense fallback={null}>
           <AnalyticsLoader />
           <GameHistoryTracker />
           <MobileNavigation />
+          <RouteReset />
         </Suspense>
       </body>
     </html>
