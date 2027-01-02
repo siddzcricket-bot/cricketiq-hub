@@ -1,12 +1,12 @@
 import Link from 'next/link'
-import { ArrowUpRight, Clock3 } from 'lucide-react'
+import { ArrowUpRight } from 'lucide-react'
 import type { Article } from '@/types/article'
 import { formatDate } from '@/lib/format-date'
 
 export default function ArticleCard({ article }: { article: Article }) {
   return (
     <article
-      className="premium-article-card group flex flex-col overflow-hidden rounded-2xl editorial-story-card"
+      className="premium-article-card group flex flex-col overflow-hidden rounded-2xl"
       data-cover={article.coverImage ? 'present' : 'absent'}
     >
       {article.coverImage ? (
@@ -16,14 +16,14 @@ export default function ArticleCard({ article }: { article: Article }) {
           src={article.coverImage}
           alt=""
           loading="lazy"
-          className="aspect-[16/9] max-h-36 w-full object-cover"
+          className="aspect-[3/1] max-h-36 w-full object-cover transition duration-300 motion-safe:group-hover:scale-[1.025] motion-reduce:transition-none"
         />
       ) : null}
-      <div className="editorial-card-copy flex flex-1 flex-col p-5">
+      <div className="flex flex-1 flex-col p-5 sm:p-6">
         <p className="text-xs font-semibold uppercase leading-relaxed tracking-wide text-blue-400">
           {article.category}
         </p>
-        <h3 className="editorial-card-title mt-3 text-lg font-bold leading-7">
+        <h3 className="mt-3 text-lg font-bold leading-7 group-hover:text-orange-400">
           <Link href={`/articles/${article.slug}`}>
             {article.title}{' '}
             <ArrowUpRight size={15} className="inline text-orange-400" aria-hidden="true" />
@@ -36,8 +36,7 @@ export default function ArticleCard({ article }: { article: Article }) {
           ) : (
             article.author
           )}{' '}
-          · {formatDate(article.publishedAt)}
-          <span className="editorial-read-time"><Clock3 size={12} aria-hidden="true"/> {article.readMinutes} min read</span>
+          · {formatDate(article.publishedAt)} · {article.readMinutes} min read
         </p>
       </div>
     </article>

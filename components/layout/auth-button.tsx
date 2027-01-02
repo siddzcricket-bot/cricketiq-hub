@@ -1,6 +1,5 @@
 import AdminNotificationBell from './admin-notification-bell'
 import Link from 'next/link'
-import { UserRound } from 'lucide-react'
 import { createClient } from '@/lib/supabase/server'
 import { signOut } from '@/features/auth/actions'
 
@@ -31,7 +30,6 @@ export default async function AuthButton() {
         </Link>
       )}
       {admin?.data === true && <AdminNotificationBell/>}
-      {user && <Link href="/profile" className="cricket-nav-avatar" aria-label="My Profile" title="My Profile"><UserRound size={19}/></Link>}
       <div className="cricket-nav-account">
         <Link href="/download" className="cricket-nav-link">
           Download Quiz App
