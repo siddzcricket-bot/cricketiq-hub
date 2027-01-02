@@ -72,7 +72,7 @@ async function Content({
               timeZone: 'Asia/Kolkata',
             })}
       </h2>
-      <div className="grid gap-3 md:grid-cols-2">
+      <div className="history-timeline grid gap-4">
         {result.events.map((e) => (
           <EventCard key={e.id} event={e} />
         ))}

@@ -5,7 +5,7 @@ import Tournament from './tournament'
 export default function Page() {
   return (
     <div className="mx-auto max-w-6xl space-y-4 p-5">
-      <header className="premium-home-hero rounded-2xl p-5">
+      <header className="arena-hero premium-home-hero rounded-2xl p-5">
         <h1 className="text-2xl font-extrabold tracking-tight sm:text-3xl">Tournament Manager</h1>
         <p className="mt-2 text-ink-400">
           Schedule fixtures, record innings and follow the points table.

@@ -1,5 +1,8 @@
 import type { Metadata } from 'next'
 import './globals.css'
+import './experience.css'
+import { GameHistoryTracker } from '@/components/personalization/experience'
+import { MobileNavigation } from '@/components/navigation/site-navigation'
 import Navbar from '@/components/layout/navbar'
 import Footer from '@/components/layout/footer'
 import { SITE_URL } from '@/lib/site'
@@ -28,7 +31,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <script
           dangerouslySetInnerHTML={{
             __html:
-              "try{document.documentElement.dataset.theme=localStorage.getItem('cricketiq-theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch{}",
+              "try{const d=document.documentElement.dataset,t=localStorage.getItem('cricketiq-theme');d.theme=['light','dark','amoled'].includes(t)?t:(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');d.team=localStorage.getItem('cricketiq-team')||'default';d.hub=navigator.userAgent.includes('CricketIQHub/')?'true':'false'}catch{}",
           }}
         />
       </head>
@@ -38,6 +41,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <Footer />
         <Suspense fallback={null}>
           <AnalyticsLoader />
+          <GameHistoryTracker />
+          <MobileNavigation />
         </Suspense>
       </body>
     </html>

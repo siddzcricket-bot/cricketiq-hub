@@ -1,6 +1,7 @@
 import { Suspense } from 'react'
 import Link from 'next/link'
 import AuthButton from '@/components/layout/auth-button'
+import { GlobalSearch } from '@/components/navigation/site-navigation'
 import NavbarMenu from '@/components/layout/navbar-menu'
 
 export default function Navbar() {
@@ -16,6 +17,7 @@ export default function Navbar() {
 
         {/* Keep auth/role checks on the server. The client menu only controls
             responsive navigation; it does not make permission decisions. */}
+        <div className="cricket-nav-search"><GlobalSearch /></div>
         <NavbarMenu>
           <Suspense
             fallback={

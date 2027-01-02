@@ -364,7 +364,7 @@ export default function AutomaticGame({
         />
         <Metric label="Players Remaining" value={s.players?.length ?? 0} />
       </div>
-      <nav className="flex flex-wrap gap-2">
+      <nav className="live-workspace-tabs flex flex-wrap gap-2" aria-label="Auction Views">
         {[
           ['live', 'Auction desk'],
           ['pool', 'Player pool & watchlist'],
@@ -402,7 +402,7 @@ export default function AutomaticGame({
       )}
       {tab === 'live' && game.stage === 'live' && (
         <div className="grid gap-3 lg:grid-cols-[2fr_1fr]">
-          <section className={panel + ' space-y-4'}>
+          <section className={panel + ' auction-broadcast space-y-4'}>
             {s.lot ? (
               <>
                 <div className="flex flex-wrap justify-between gap-3">
@@ -470,7 +470,7 @@ export default function AutomaticGame({
                 {restricted && !passed && <p className="text-sm text-ink-400">{restricted}</p>}
               </>
             ) : (
-              <div className="py-10 text-center">
+              <div key={s.lastResult?.player ?? "waiting"} data-result={s.lastResult?.status} className="auction-result py-10 text-center">
                 <h2 className="text-xl font-bold">
                   {s.lastResult
                     ? s.lastResult.status === 'sold'

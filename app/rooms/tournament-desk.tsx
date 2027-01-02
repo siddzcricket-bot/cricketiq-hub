@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import { fixtures, standings, ballsFromOvers, type Match } from '@/features/tournaments/engine'
 import type { RoomAction } from '@/features/rooms/auction'
-import { field, button, primary, panel, ConfirmAction } from '@/components/auction/ui'
+import { field, button, primary, panel, ConfirmAction, Metric } from '@/components/auction/ui'
 
 // Tournament rooms retain their separate role and scoring workflow. The
 // multiplayer auction permission system never grants tournament score access.
@@ -48,7 +48,16 @@ export default function TournamentDesk({
   }
   return (
     <div className="space-y-4">
-      <nav className="flex flex-wrap gap-2" aria-label="Tournament Views">
+      <section aria-label="Tournament Progress" className="tournament-overview space-y-3">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+          <Metric label="Teams" value={state.tournamentTeams?.length ?? 0} />
+          <Metric label="Fixtures" value={matches.length} />
+          <Metric label="Completed" value={matches.filter(m => m.status === 'completed').length} />
+          <Metric label="Remaining" value={matches.filter(m => m.status === 'scheduled').length} />
+        </div>
+        {matches.length > 0 && <progress aria-label="Tournament progress" className="w-full" max={matches.length} value={matches.filter(m => m.status !== 'scheduled').length} />}
+      </section>
+      <nav className="live-workspace-tabs flex flex-wrap gap-2" aria-label="Tournament Views">
         {['Fixtures', 'Points Table', ...(host ? ['Setup'] : [])].map((label) => (
           <button
             key={label}

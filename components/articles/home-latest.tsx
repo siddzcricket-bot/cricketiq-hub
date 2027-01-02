@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { PersonalHome } from '@/components/personalization/experience'
 import ArticleCard from '@/components/articles/article-card'
 import {
   getHomeArticles,
@@ -47,6 +48,7 @@ export default async function HomeLatest() {
         </div>
         {!latest.length && <p className="text-ink-400">Articles coming soon.</p>}
       </section>
+      <PersonalHome stories={[...new Map([...latest, ...trending].map(a => [a.slug, { slug: a.slug, title: a.title, category: a.category }])).values()]} categories={categories.map(c => ({ slug: c.slug, name: c.name }))} />
       <section>
         <div className="premium-section-heading">
           <h2 className="text-2xl font-bold">On This Day in Cricket</h2>

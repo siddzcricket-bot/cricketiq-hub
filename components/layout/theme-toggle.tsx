@@ -1,7 +1,8 @@
 'use client'
 
 import { useSyncExternalStore } from 'react'
-import { Moon, Sun } from 'lucide-react'
+import { Moon, Sun, Monitor } from 'lucide-react'
+import { themes } from '@/lib/experience'
 
 const subscribe = (fn: () => void) => {
   window.addEventListener('cricketiq-theme', fn)
@@ -9,33 +10,14 @@ const subscribe = (fn: () => void) => {
 }
 
 export default function ThemeToggle() {
-  const light = useSyncExternalStore(
-    subscribe,
-    () => document.documentElement.dataset.theme === 'light',
-    () => false,
-  )
-  const label = light ? 'Switch to dark mode' : 'Switch to light mode'
-
+  const theme = useSyncExternalStore(subscribe, () => document.documentElement.dataset.theme || 'dark', () => 'dark')
+  const next = themes[(themes.indexOf(theme as typeof themes[number]) + 1) % themes.length]
+  const label = 'Switch to ' + (next === 'amoled' ? 'AMOLED' : next) + ' mode'
   function toggleTheme() {
-    const theme = light ? 'dark' : 'light'
-    document.documentElement.dataset.theme = theme
-    try {
-      localStorage.setItem('cricketiq-theme', theme)
-    } catch {
-      /* Storage may be unavailable. */
-    }
+    document.documentElement.dataset.theme = next
+    try { localStorage.setItem('cricketiq-theme', next) } catch { /* Storage may be unavailable. */ }
     window.dispatchEvent(new Event('cricketiq-theme'))
   }
-
-  return (
-    <button
-      type="button"
-      aria-label={label}
-      title={label}
-      className="cricket-nav-icon-button"
-      onClick={toggleTheme}
-    >
-      {light ? <Moon size={18} aria-hidden="true" /> : <Sun size={18} aria-hidden="true" />}
-    </button>
-  )
+  const Icon = theme === 'light' ? Moon : theme === 'amoled' ? Monitor : Sun
+  return <button type="button" aria-label={label} title={label} className="cricket-nav-icon-button" onClick={toggleTheme}><Icon size={18} aria-hidden="true"/></button>
 }

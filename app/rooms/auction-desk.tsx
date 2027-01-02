@@ -820,7 +820,7 @@ export default function AuctionDesk({
                   )}
                 </>
               ) : (
-                <div className="rounded-xl border border-dashed border-navy-700 bg-navy-950 p-7 text-center">
+                <div key={s.lastResult?.player ?? "waiting"} data-result={s.lastResult?.status} className="auction-result rounded-xl border border-dashed border-navy-700 bg-navy-950 p-7 text-center">
                   <Gavel className="mx-auto mb-2 text-blue-400" size={38} />
                   {s.lastResult ? (
                     <>

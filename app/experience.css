@@ -1,0 +1,107 @@
+/* Optional browser themes and shared experience styles. Keep semantic colours
+   and the main hero layout independent of a selected team. */
+:root { --club-accent: #60a5fa; }
+:root[data-theme='amoled'] {
+  color-scheme: dark;
+  --color-navy-950: #000;
+  --color-navy-900: #08090c;
+  --color-navy-800: #14161b;
+  --color-navy-700: #292d35;
+  --color-ink-100: #f1f5f9;
+  --color-ink-400: #aab5c6;
+}
+:root[data-team='india'], :root[data-team='mi'], :root[data-team='dc'] { --club-accent: #3b82f6; }
+:root[data-team='australia'], :root[data-team='csk'] { --club-accent: #eab308; }
+:root[data-team='england'], :root[data-team='rcb'], :root[data-team='pbks'] { --club-accent: #ef4444; }
+:root[data-team='south-africa'], :root[data-team='pakistan'] { --club-accent: #16a34a; }
+:root[data-team='new-zealand'] { --club-accent: #94a3b8; }
+:root[data-team='kkr'] { --club-accent: #a78bfa; }
+:root[data-team='srh'] { --club-accent: #f97316; }
+:root[data-team='rr'] { --club-accent: #ec4899; }
+:root[data-team='gt'], :root[data-team='lsg'] { --club-accent: #0891b2; }
+:root[data-team]:not([data-team='default']) .cricket-stripe { background: linear-gradient(90deg, #f97316 0 12%, var(--club-accent) 12% 100%); }
+.cricket-nav-search { margin-inline-start: auto; }
+.cricket-nav-shell { gap: 8px; }
+.site-search-dialog {
+  width: min(94vw, 650px);
+  max-height: 85dvh;
+  margin: min(10vh, 80px) auto auto;
+  padding: clamp(16px, 4vw, 28px);
+  overflow-y: auto;
+  border: 1px solid var(--color-navy-700);
+  border-radius: 20px;
+  background: var(--color-navy-900);
+  color: var(--color-ink-100);
+  box-shadow: 0 24px 80px #0005;
+}
+.site-search-dialog::backdrop { background: #000a; }
+.site-search-dialog[open] { animation: experience-in .18s ease both; }
+.mobile-site-nav { display: none; }
+@media (max-width: 767px) {
+  .mobile-site-nav {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0,1fr));
+    position: fixed;
+    z-index: 45;
+    inset: auto 0 0;
+    padding: 5px 5px calc(5px + env(safe-area-inset-bottom, 0px));
+    background: var(--color-navy-900);
+    border-top: 1px solid var(--color-navy-700);
+    box-shadow: 0 -4px 18px #0002;
+  }
+  .mobile-site-nav a { display: flex; min-height: 48px; gap: 3px; align-items: center; justify-content: center; flex-direction: column; color: var(--color-ink-400); font-size: 11px; font-weight: 650; border-radius: 10px; }
+  .mobile-site-nav a[aria-current='page'] { background: color-mix(in srgb, var(--club-accent) 13%, transparent); color: var(--color-blue-400); }
+  :root:not([data-hub='true']) body:has(.mobile-site-nav) { padding-bottom: calc(60px + env(safe-area-inset-bottom, 0px)); }
+}
+:root[data-hub='true'] .mobile-site-nav, :root[data-hub='true'] a[href='/games/auction'] { display: none !important; }
+
+.home-bento { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; grid-auto-flow: dense; }
+.home-bento-card { min-height: 145px; padding: 18px; }
+.home-bento-card.bento-feature { grid-column: span 2; background: radial-gradient(ellipse at 90% 5%, color-mix(in srgb, var(--club-accent) 20%, transparent), transparent 70%), var(--color-navy-900); border-color: color-mix(in srgb, var(--club-accent) 35%, var(--color-navy-700)); }
+@media (min-width: 640px) { .home-bento { grid-template-columns: repeat(3, minmax(0,1fr)); } .home-bento-card.bento-feature { grid-column: span 2; grid-row: span 2; } .bento-feature h3 { font-size: 1.5rem; } .bento-feature p { font-size: .9rem; } }
+@media (min-width: 1100px) { .home-bento { grid-template-columns: repeat(5, minmax(0,1fr)); } }
+.personal-home select { max-width: 100%; }
+.personal-link { display: flex; align-items: center; justify-content: space-between; min-height: 42px; gap: 10px; padding: 10px 12px; background: var(--color-navy-800); border: 1px solid var(--color-navy-700); border-radius: 10px; font-size: .88rem; line-height: 1.5; }
+.personal-link svg { flex-shrink: 0; color: var(--color-blue-400); }
+.experience-avatar { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 22px; background: color-mix(in srgb, var(--club-accent) 16%, var(--color-navy-800)); border: 1px solid color-mix(in srgb, var(--club-accent) 55%, var(--color-navy-700)); font-size: 1.4rem; font-weight: 850; flex-shrink: 0; }
+progress { accent-color: var(--club-accent); }
+.arena-hero { background: radial-gradient(ellipse at 94% 0%, color-mix(in srgb, var(--club-accent) 21%, transparent), transparent 62%), var(--color-navy-900); }
+.game-selection-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px),1fr)); gap: 16px; }
+.game-selection-card { min-height: 230px; padding: 22px; background: radial-gradient(ellipse at 85% 0%, color-mix(in srgb, var(--game-accent) 16%, transparent), transparent 70%), var(--color-navy-900); --game-accent: #3b82f6; }
+.game-selection-card[data-mode='1'] { --game-accent: #f97316; }
+.game-selection-card[data-mode='2'] { --game-accent: #14b8a6; }
+.game-selection-card[data-mode='3'] { --game-accent: #a78bfa; }
+.game-selection-card[data-mode='4'] { --game-accent: #eab308; }
+.game-selection-card .premium-module-icon { background: color-mix(in srgb, var(--game-accent) 18%, var(--color-navy-800)); }
+.friendly-lobby { border-color: color-mix(in srgb, var(--club-accent) 45%, var(--color-navy-700)); }
+.friendly-join input { scroll-margin-block: 120px 40vh; }
+.live-workspace-tabs { padding: 8px; background: var(--color-navy-900); border: 1px solid var(--color-navy-700); border-radius: 12px; }
+@media (min-width: 768px) { .live-workspace-tabs { position: sticky; top: 65px; z-index: 20; } }
+.tournament-overview { border: 1px solid var(--color-navy-700); background: var(--color-navy-900); padding: 12px; border-radius: 16px; }
+.auction-result[data-result='sold'] { border: 1px solid #16a34a80; background: color-mix(in srgb, #16a34a 12%, var(--color-navy-900)); animation: experience-in .35s ease both; }
+.auction-result[data-result='unsold'] { border: 1px solid #f9731680; background: color-mix(in srgb, #f97316 10%, var(--color-navy-900)); animation: experience-in .35s ease both; }
+.game-result { animation: experience-in .4s cubic-bezier(.12,.67,.32,1) both; }
+.game-result[data-outcome='great'] { border-color: #16a34a80; background: radial-gradient(ellipse at 50% 0%, #16a34a25, transparent 65%), var(--color-navy-900); }
+.answer-reveal { animation: experience-in .25s ease both; }
+.utility-hero { padding: clamp(18px, 3vw, 28px); border: 1px solid var(--color-navy-700); border-radius: 16px; background: var(--color-navy-900); }
+.history-timeline { max-width: 900px; margin-inline: auto; padding-inline-start: 20px; border-inline-start: 2px solid var(--color-navy-700); }
+.history-timeline .history-event { position: relative; overflow: visible; }
+.history-timeline .history-event::before { content: ''; position: absolute; width: 12px; height: 12px; border: 2px solid var(--color-navy-950); border-radius: 50%; background: var(--club-accent); left: -28px; top: 25px; }
+.premium-reading { line-height: 1.75; }
+.workspace-breadcrumb { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; max-width: 1280px; padding: 14px 24px 0; margin: 0 auto; font-size: .85rem; color: var(--color-ink-400); text-transform: capitalize; }
+.workspace-breadcrumb a { color: var(--color-blue-400); }
+.workspace-admin table, .workspace-contributor table { border-collapse: separate; border-spacing: 0; }
+.workspace-admin :is(th,td), .workspace-contributor :is(th,td) { line-height: 1.6; }
+.workspace-admin tbody tr:hover, .workspace-contributor tbody tr:hover { background: color-mix(in srgb, var(--club-accent) 5%, var(--color-navy-900)); }
+.loading-cricket-ball { animation: ball-spin 1.1s linear infinite; flex-shrink: 0; }
+@keyframes ball-spin { to { transform: rotate(360deg); } }
+@keyframes experience-in { from { opacity: 0; transform: translateY(8px) scale(.99); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .loading-cricket-ball, .game-result, .answer-reveal, .auction-result, .site-search-dialog[open] { animation: none !important; }
+}
+.editorial-hero { background: linear-gradient(110deg, color-mix(in srgb, var(--club-accent) 10%, var(--color-navy-900)), var(--color-navy-900) 55%); }
+.auction-broadcast { background: radial-gradient(ellipse at 90% 0%, #3b82f61c, transparent 65%), var(--color-navy-900); border-top: 2px solid var(--club-accent); }
+.admin-metric-link > div { height: 100%; min-height: 86px; border-top: 2px solid color-mix(in srgb, var(--club-accent) 45%, var(--color-navy-700)); }
+@media (prefers-reduced-motion: no-preference) {
+  .personal-home, .game-selection-grid, .history-timeline { animation: experience-in .28s ease both; }
+}

@@ -1,6 +1,7 @@
 import { Suspense } from 'react'
 import Link from 'next/link'
 import { requireAdmin } from '@/features/admin/auth'
+import { AnimatedNumber } from '@/components/navigation/animated-number'
 import { Metric, panel } from '@/components/auction/ui'
 
 export const metadata = { title: 'Admin Dashboard', robots: { index: false, follow: false } }
@@ -98,7 +99,7 @@ async function Dashboard() {
   ]
   return (
     <div className="space-y-6">
-      <header>
+      <header className="utility-hero">
         <h1 className="text-3xl font-extrabold">Admin Dashboard</h1>
         <p className="mt-2 text-ink-400">Manage CricketIQ content, users and activity.</p>
       </header>
@@ -107,9 +108,9 @@ async function Dashboard() {
           <Link
             key={label}
             href={'/admin/' + route}
-            className="rounded-xl transition hover:ring-1 hover:ring-blue-500"
+            className="admin-metric-link rounded-xl transition hover:ring-1 hover:ring-blue-500"
           >
-            <Metric label={label} value={value} />
+            <Metric label={label} value={typeof value === "number" ? <AnimatedNumber value={value} /> : value} />
           </Link>
         ))}
       </div>

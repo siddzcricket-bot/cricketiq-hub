@@ -11,6 +11,7 @@ import {
   History,
   Target,
   Trophy,
+  Users,
 } from 'lucide-react'
 import HomeFeatured from '@/components/articles/home-featured'
 import HomeLatest from '@/components/articles/home-latest'
@@ -83,7 +84,7 @@ export default function HomePage() {
             All games <ArrowRight size={16} />
           </Link>
         </div>
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-6">
+        <div className="home-bento">
           {[
             { name: 'Quiz Arena', href: '/quiz', desc: 'Test your knowledge', icon: Trophy },
             {
@@ -98,6 +99,7 @@ export default function HomePage() {
               desc: 'Progressive clues',
               icon: Target,
             },
+            { name: 'Friendly Challenge', href: '/games/friends', desc: 'Invite your friends', icon: Users },
             {
               name: 'Auction Simulator',
               href: '/games/auction',
@@ -112,7 +114,7 @@ export default function HomePage() {
             },
             { name: 'On This Day', href: '/history', desc: 'Cricket history', icon: History },
           ].map(({ name, href, desc, icon: Icon }, index) => (
-            <Link key={href} href={href} className="premium-module group">
+            <Link key={href} href={href} className={"premium-module group home-bento-card " + (index === 0 ? "bento-feature" : "")}>
               <span className={'premium-module-icon ' + (index % 2 ? 'premium-module-blue' : '')}>
                 <Icon size={23} aria-hidden="true" />
               </span>

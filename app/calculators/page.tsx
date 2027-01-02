@@ -7,7 +7,7 @@ export const metadata = pageMetadata('/calculators')
 export default function CalculatorsPage() {
   return (
     <div className="mx-auto max-w-6xl space-y-10 px-4 py-10">
-      <header className="space-y-3">
+      <header className="utility-hero space-y-3">
         <p className="text-sm font-bold uppercase tracking-widest text-orange-500">Tools</p>
         <h1 className="text-3xl font-extrabold sm:text-4xl">Cricket Calculators</h1>
         <p className="max-w-3xl text-ink-400">

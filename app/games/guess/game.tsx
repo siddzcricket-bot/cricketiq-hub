@@ -104,7 +104,7 @@ export default function GuessGame({ players }: { players: GuessPlayer[] }) {
     <main className="mx-auto max-w-4xl space-y-5 p-5">
       {confirmation}
 
-      <header className="premium-home-hero rounded-2xl p-4 sm:p-5">
+      <header className="arena-hero premium-home-hero rounded-2xl p-4 sm:p-5">
         <h1 className="text-2xl font-extrabold tracking-tight sm:text-3xl">Guess the Cricketer</h1>
         <p className="mt-2 text-ink-400">Three clues. Four options. Identify the player and score more points with fewer clues.</p>
       </header>
@@ -146,7 +146,7 @@ export default function GuessGame({ players }: { players: GuessPlayer[] }) {
           </section>
         </div>
       ) : finished ? (
-        <section className={panel + ' space-y-4 text-center'}>
+        <section className={panel + ' game-result space-y-4 text-center'}>
           <h2 className="text-3xl font-bold">Challenge complete!</h2>
           <p className="text-4xl font-black text-orange-400">{score} points</p>
           <p>
@@ -210,7 +210,7 @@ export default function GuessGame({ players }: { players: GuessPlayer[] }) {
               ))}
             </div>
             {answer !== null && (
-              <div role="status" className="space-y-2">
+              <div role="status" className="answer-reveal space-y-2">
                 <p className="font-bold">
                   {answer === question.player.name
                     ? 'Correct!'

@@ -1,3 +1,4 @@
+import { ReaderTracker } from '@/components/personalization/experience'
 import { readSettings } from '@/features/articles/editorial-blocks'
 import { articleBlocks } from '@/features/articles/social-embeds'
 import Link from 'next/link'
@@ -49,6 +50,7 @@ export default async function ArticleView({ params }: { params: Promise<{ slug: 
 
   return (
     <article className="premium-reading mx-auto max-w-[860px] px-5 py-5 sm:px-8 sm:py-7">
+      <ReaderTracker slug={article.slug} title={article.title} />
       <Link href="/articles" className="premium-text-link">
         ← All articles
       </Link>

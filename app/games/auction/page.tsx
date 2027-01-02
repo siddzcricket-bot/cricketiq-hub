@@ -36,7 +36,7 @@ export default function Page() {
   }
   return (
     <div className="mx-auto max-w-5xl space-y-5 p-5">
-      <header className="premium-home-hero rounded-2xl p-5">
+      <header className="arena-hero premium-home-hero rounded-2xl p-5">
         <h1 className="text-2xl font-extrabold tracking-tight sm:text-3xl">Auction Simulator</h1>
         <p className="mt-2 text-ink-400">
           Choose a franchise, manage your purse and build a winning squad.

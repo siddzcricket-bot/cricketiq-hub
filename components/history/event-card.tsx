@@ -1,7 +1,7 @@
 import type { HistoryEvent } from '@/features/history/data'
 export default function EventCard({ event }: { event: HistoryEvent }) {
   return (
-    <article className="overflow-hidden rounded-xl border border-navy-700 bg-navy-900">
+    <article className="history-event overflow-hidden rounded-xl border border-navy-700 bg-navy-900">
       <div className="flex flex-col gap-3 p-5">
         {/* Optional editorially supplied photo; never use unverified placeholder imagery. */}
         {event.image_url && (

@@ -1,3 +1,4 @@
+import { ExperienceSettings } from '@/components/personalization/experience'
 import { Suspense } from 'react'
 import Link from 'next/link'
 import { signedIn } from '@/features/contributor/data'
@@ -36,6 +37,7 @@ async function Account({ searchParams }: ProfilePageProps) {
   return (
     <div className="mx-auto max-w-3xl space-y-5 px-4 py-10">
       <h1 className="text-3xl font-bold">My Profile</h1>
+      <ExperienceSettings name={details.first_name + " " + details.last_name} />
       {status === 'invalid' && (
         <p role="alert" className="text-status-error">
           This confirmation link could not be processed. Check your current email below or request a

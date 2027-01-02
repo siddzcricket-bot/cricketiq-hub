@@ -138,7 +138,7 @@ export default function QuizGame({ questions, mode = 'standard', country }: { qu
     }
 
     return (
-      <div className="mx-auto max-w-xl rounded-2xl border border-navy-700 bg-navy-900 p-8 text-center">
+      <div data-outcome={accuracy >= 70 ? "great" : "practice"} className="game-result mx-auto max-w-xl rounded-2xl border border-navy-700 bg-navy-900 p-8 text-center">
         <h2 className="text-2xl font-extrabold">Quiz Complete</h2>
         <p className="mt-6 text-5xl font-extrabold text-orange-500">
           {score} <span className="text-ink-400">/ {review.length}</span>
@@ -333,7 +333,7 @@ export default function QuizGame({ questions, mode = 'standard', country }: { qu
           </div>
         )}
 
-        <div role="status" aria-live="polite">
+        <div role="status" aria-live="polite" className={result ? "answer-reveal" : ""}>
           {result && (
             <div className="mt-5 rounded-lg bg-navy-950 p-4">
               <p className={`font-bold ${result.isCorrect ? 'text-green-500' : 'text-red-400'}`}>
