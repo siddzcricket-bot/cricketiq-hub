@@ -1,11 +1,9 @@
-import { ArrowUpRight } from 'lucide-react'
 import Link from 'next/link'
+import { ArrowUpRight } from 'lucide-react'
 import type { Article } from '@/types/article'
 import { formatDate } from '@/lib/format-date'
-import ArticlePreviewLink from '@/components/articles/article-preview-link'
 
 export default function ArticleCard({ article }: { article: Article }) {
-  const date = formatDate(article.publishedAt)
   return (
     <article
       className="premium-article-card group flex flex-col overflow-hidden rounded-2xl"
@@ -26,15 +24,10 @@ export default function ArticleCard({ article }: { article: Article }) {
           {article.category}
         </p>
         <h3 className="mt-3 text-lg font-bold leading-7 group-hover:text-orange-400">
-          <ArticlePreviewLink
-            href={`/articles/${article.slug}`}
-            title={article.title}
-            category={article.category}
-            summary={article.summary}
-            author={article.author}
-            date={date}
-            readMinutes={article.readMinutes}
-          />
+          <Link href={`/articles/${article.slug}`} className="hover-pop">
+            {article.title}{' '}
+            <ArrowUpRight size={15} className="inline text-orange-400" aria-hidden="true" />
+          </Link>
         </h3>
         <p className="mt-3 line-clamp-3 text-sm leading-6 text-ink-400">{article.summary}</p>
         <p className="mt-auto pt-5 text-xs leading-5 text-ink-400">
@@ -43,7 +36,7 @@ export default function ArticleCard({ article }: { article: Article }) {
           ) : (
             article.author
           )}{' '}
-          · {date} · {article.readMinutes} min read
+          · {formatDate(article.publishedAt)} · {article.readMinutes} min read
         </p>
       </div>
     </article>
