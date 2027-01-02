@@ -15,6 +15,7 @@ import {
 } from 'lucide-react'
 import HomeFeatured from '@/components/articles/home-featured'
 import HomeLatest from '@/components/articles/home-latest'
+import BentoTile from '@/components/ui/bento-tile'
 
 export default function HomePage() {
   return (
@@ -116,7 +117,7 @@ export default function HomePage() {
             },
             { name: 'On This Day', href: '/history', desc: 'Cricket history', icon: History },
           ].map(({ name, href, desc, icon: Icon }, index) => (
-            <Link key={href} href={href} motion={href.startsWith('/games') || href === '/quiz' ? 'game' : 'card'} className={"premium-module group home-bento-card " + (index === 0 ? "bento-feature" : "")}>
+            <BentoTile key={href} href={href} name={name} desc={desc} game={href.startsWith('/games') || href === '/quiz'} className={"premium-module group home-bento-card " + (index === 0 ? "bento-feature" : "")}>
               <span className={'premium-module-icon ' + (index % 2 ? 'premium-module-blue' : '')}>
                 <Icon size={23} aria-hidden="true" />
               </span>
@@ -127,7 +128,7 @@ export default function HomePage() {
                 size={28}
                 aria-hidden="true"
               />
-            </Link>
+            </BentoTile>
           ))}
         </div>
       </section>
