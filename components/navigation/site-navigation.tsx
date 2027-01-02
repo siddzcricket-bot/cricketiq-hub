@@ -1,34 +1,71 @@
 'use client'
 
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { usePathname } from 'next/navigation'
 import Link from 'next/link'
 import { Home, Newspaper, Gamepad2, Trophy, UserRound, Search, X, ChevronRight } from 'lucide-react'
-import { publicLinks } from '@/lib/experience'
+import { publicLinks, getExperience, readExperience } from '@/lib/experience'
 
 export function GlobalSearch() {
   const dialog = useRef<HTMLDialogElement>(null)
   const trigger = useRef<HTMLButtonElement>(null)
-  function open() { if (dialog.current && !dialog.current.open) dialog.current.showModal() }
+  const input = useRef<HTMLInputElement>(null)
+  const [query, setQuery] = useState('')
+  const [recent, setRecent] = useState<string[]>([])
+  const searchKey = 'cricketiq-recent-searches-v1'
+
+  function open() {
+    if (dialog.current?.open) return
+    setQuery('')
+    try {
+      const saved = JSON.parse(localStorage.getItem(searchKey) || '[]')
+      setRecent(getExperience(readExperience()).historyEnabled && Array.isArray(saved)
+        ? saved.filter((v: unknown): v is string => typeof v === 'string').slice(0, 5) : [])
+    } catch { setRecent([]) }
+    dialog.current?.showModal()
+    input.current?.focus()
+  }
   useEffect(() => {
     function key(e: KeyboardEvent) {
-      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); open() }
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault()
+        trigger.current?.click()
+      }
     }
     window.addEventListener('keydown', key)
     return () => window.removeEventListener('keydown', key)
   }, [])
+
+  function saveSearch() {
+    const term = query.trim()
+    if (!term || !getExperience(readExperience()).historyEnabled) return
+    try { localStorage.setItem(searchKey, JSON.stringify([term, ...recent.filter(x => x !== term)].slice(0, 5))) } catch { /* optional storage */ }
+  }
+  function clearSearches() {
+    try { localStorage.removeItem(searchKey) } catch { /* optional storage */ }
+    setRecent([])
+  }
+  const normalized = query.trim().toLowerCase()
+  const matches = normalized
+    ? publicLinks.filter(g => normalized.split(/\s+/).every(word => (g.title + ' ' + g.description).toLowerCase().includes(word)))
+    : publicLinks.slice(0, 6)
+
   return <>
-    <button ref={trigger} type="button" className="cricket-nav-icon-button" aria-label="Search CricketIQ" onClick={open} title="Search CricketIQ"><Search size={20}/></button>
-    <dialog ref={dialog} className="site-search-dialog" onClose={() => trigger.current?.focus()} aria-labelledby="search-title">
-      <div className="flex items-center justify-between gap-3"><h2 id="search-title" className="text-xl font-bold">Search CricketIQ</h2><button className="auction-button" aria-label="Close search" onClick={() => dialog.current?.close()}><X size={19}/></button></div>
-      <form action="/search" className="mt-4 flex gap-2" onSubmit={() => dialog.current?.close()}>
-        <input autoFocus name="q" className="auction-field min-w-0 flex-1" placeholder="Articles, games, calculators…" aria-label="Search query" required maxLength={100}/>
-        <button className="auction-primary auction-button">Search</button>
+    <button ref={trigger} type="button" className="swiss-search-trigger" aria-label="Search CricketIQ" aria-haspopup="dialog" onClick={open} title="Search CricketIQ (Ctrl or Cmd + K)">
+      <Search size={18} aria-hidden="true"/><span>Search CricketIQ</span><kbd>Ctrl K</kbd>
+    </button>
+    <dialog ref={dialog} className="site-search-dialog swiss-search-dialog" onClose={() => trigger.current?.focus()} aria-labelledby="search-title">
+      <div className="swiss-search-heading"><h2 id="search-title">Search CricketIQ</h2><button type="button" className="cricket-nav-icon-button" aria-label="Close search" onClick={() => dialog.current?.close()}><X size={19}/></button></div>
+      <form action="/search" className="swiss-search-form" onSubmit={e => { if (!query.trim()) { e.preventDefault(); return } saveSearch(); dialog.current?.close() }}>
+        <Search size={20} aria-hidden="true"/><input ref={input} name="q" value={query} onChange={e => setQuery(e.target.value)} placeholder="Articles, games and cricket tools" aria-label="Search query" required maxLength={100}/>
+        <button type="submit" className="swiss-outline">Search</button>
       </form>
-      <p className="mt-5 text-sm font-semibold text-ink-400">Quick Links</p>
-      <div className="mt-2 grid gap-2 sm:grid-cols-2">
-        {publicLinks.map(g => <Link key={g.href} href={g.href} onClick={() => dialog.current?.close()} className="personal-link">{g.title}<ChevronRight size={15}/></Link>)}
-      </div>
+      {!normalized && recent.length > 0 && <section className="swiss-search-section"><div className="swiss-search-heading"><h3>Recent Searches</h3><button type="button" onClick={clearSearches} className="swiss-link">Clear</button></div><div className="swiss-recent-searches">{recent.map(term => <button type="button" key={term} onClick={() => { setQuery(term); input.current?.focus() }}>{term}</button>)}</div></section>}
+      <section className="swiss-search-section"><h3>{normalized ? 'Matching Sections' : 'Quick Links'}</h3>
+        <div className="swiss-search-results">{matches.map(g => <Link prefetch={false} key={g.href} href={g.href} onClick={() => dialog.current?.close()}><div><strong>{g.title}</strong><small>{g.description}</small></div><ChevronRight size={17}/></Link>)}</div>
+        {normalized && !matches.length && <p className="text-sm text-ink-400">Press Search to find matching articles.</p>}
+      </section>
+      <p className="swiss-search-hint">Search published articles by title, summary or author.</p>
     </dialog>
   </>
 }

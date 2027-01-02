@@ -2,6 +2,7 @@ import { Suspense } from 'react'
 import Link from 'next/link'
 import { requireAdmin } from '@/features/admin/auth'
 import { AnimatedNumber } from '@/components/navigation/animated-number'
+import { Bell, PenLine, Upload, BarChart3, Users } from 'lucide-react'
 import { Metric, panel } from '@/components/auction/ui'
 
 export const metadata = { title: 'Admin Dashboard', robots: { index: false, follow: false } }
@@ -99,10 +100,22 @@ async function Dashboard() {
   ]
   return (
     <div className="space-y-6">
-      <header className="utility-hero">
+      <header className="utility-hero admin-workspace-hero">
         <h1 className="text-3xl font-extrabold">Admin Dashboard</h1>
         <p className="mt-2 text-ink-400">Manage CricketIQ content, users and activity.</p>
+        <div className="admin-quick-actions">
+          <Link className="swiss-outline" href="/contributor/editor"><PenLine size={16}/> Write Article</Link>
+          <Link className="swiss-outline" href="/admin/quiz/import"><Upload size={16}/> Import Questions</Link>
+          <Link className="swiss-outline" href="/admin/analytics"><BarChart3 size={16}/> Analytics</Link>
+        </div>
       </header>
+      <section className="admin-review-panel" aria-label="Important Approvals">
+        <div className="swiss-section-head"><h2 className="flex items-center gap-2"><Bell size={20}/>Pending Approvals</h2></div>
+        <div className="grid sm:grid-cols-2 gap-3">
+          <Link className="swiss-outline admin-review-link" href="/admin/contributors"><Users size={18}/><span>Contributor Requests</span><strong>{values[5]}</strong></Link>
+          <Link className="swiss-outline admin-review-link" href="/admin/contributors"><PenLine size={18}/><span>Articles Awaiting Review</span><strong>{values[6]}</strong></Link>
+        </div>
+      </section>
       <div className="grid gap-3 grid-cols-2 lg:grid-cols-4">
         {cards.map(([label, value, route]) => (
           <Link

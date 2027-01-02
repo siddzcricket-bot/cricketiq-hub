@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import './globals.css'
 import './experience.css'
+import './swiss.css'
 import { GameHistoryTracker } from '@/components/personalization/experience'
 import { MobileNavigation } from '@/components/navigation/site-navigation'
 import Navbar from '@/components/layout/navbar'
@@ -35,7 +36,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           }}
         />
       </head>
-      <body className="flex min-h-screen flex-col antialiased">
+      <body className="flex min-h-screen flex-col">
         <Navbar />
         <main className="flex-1">{children}</main>
         <Footer />

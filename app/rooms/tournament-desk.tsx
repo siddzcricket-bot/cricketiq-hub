@@ -26,6 +26,18 @@ export default function TournamentDesk({
   const [overs, setOvers] = useState(state.matches?.[0]?.overs ?? 10)
   const matches = state.matches ?? []
   const [view, setView] = useState('Fixtures')
+  const teamRows = standings(state.tournamentTeams ?? [], matches)
+  const nextFixture = matches.filter(m => m.status === 'scheduled').sort((a,b) => (a.date || '9999').localeCompare(b.date || '9999'))[0]
+  // Match form derives from recorded results only. A scheduled game is excluded.
+  function recentForm(team: string) {
+    return matches.filter(m => m.status !== 'scheduled' && (m.home === team || m.away === team))
+      .slice(-5).map(m => {
+        if (m.status === 'no-result' || !m.first || !m.second) return 'NR'
+        if (m.first.runs === m.second.runs) return 'T'
+        const homeWon = m.first.runs > m.second.runs
+        return (m.home === team) === homeWon ? 'W' : 'L'
+      })
+  }
   async function generate() {
     const teams = teamText
       .split('\n')
@@ -57,6 +69,7 @@ export default function TournamentDesk({
         </div>
         {matches.length > 0 && <progress aria-label="Tournament progress" className="w-full" max={matches.length} value={matches.filter(m => m.status !== 'scheduled').length} />}
       </section>
+      {nextFixture && <section className="swiss-side-panel tournament-next"><div><p className="swiss-kicker">Next Fixture</p><h2 className="mt-1 font-bold">{nextFixture.home} vs {nextFixture.away}</h2><p className="mt-1 text-sm text-ink-400">{nextFixture.date ? nextFixture.date.replace('T', ' ') : 'Date to be announced'}{nextFixture.venue ? ' · ' + nextFixture.venue : ''}</p></div></section>}
       <nav className="live-workspace-tabs flex flex-wrap gap-2" aria-label="Tournament Views">
         {['Fixtures', 'Points Table', ...(host ? ['Setup'] : [])].map((label) => (
           <button
@@ -114,7 +127,7 @@ export default function TournamentDesk({
         <table className="w-full text-left text-sm">
           <thead className="bg-navy-800">
             <tr>
-              {['Team', 'P', 'W', 'L', 'Pts', 'NRR'].map((x) => (
+              {['Team', 'P', 'W', 'L', 'Pts', 'NRR', 'Form'].map((x) => (
                 <th key={x} className="p-3">
                   {x}
                 </th>
@@ -122,13 +135,17 @@ export default function TournamentDesk({
             </tr>
           </thead>
           <tbody>
-            {standings(state.tournamentTeams ?? [], matches).map((x) => (
+            {teamRows.map((x) => (
               <tr className="border-t border-navy-700" key={x.team}>
                 {[x.team, x.played, x.won, x.lost, x.points, x.nrr.toFixed(3)].map((v, i) => (
                   <td key={i} className="p-3">
                     {v}
                   </td>
                 ))}
+                <td className="p-3"><div className="tournament-form" aria-label={'Recent form for ' + x.team}>
+                  {recentForm(x.team).map((value,i) => <span key={i} data-form={value} title={value === 'W' ? 'Won' : value === 'L' ? 'Lost' : value === 'T' ? 'Tied' : 'No Result'}>{value}</span>)}
+                  {!recentForm(x.team).length && <span>—</span>}
+                </div></td>
               </tr>
             ))}
           </tbody>

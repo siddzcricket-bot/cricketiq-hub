@@ -28,8 +28,8 @@ export function ExperienceSettings({ name }: { name?: string }) {
     <fieldset><legend className="mb-2 text-sm font-semibold">Profile Avatar</legend><div className="flex flex-wrap gap-2">
       {avatars.map(([id, label]) => <button key={id} type="button" className="quiz-length rounded-xl border px-3 py-2 text-sm" aria-pressed={data.avatar === id} onClick={() => set({ avatar: id })}>{label}</button>)}
     </div></fieldset>
-    <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={data.historyEnabled} onChange={e => set({historyEnabled: e.target.checked, ...(!e.target.checked && {recent: [], reading: []})})}/> Remember recently opened games and reading progress on this device</label>
-    <button type="button" className="auction-button self-start" onClick={() => set({ recent: [], reading: [] })}>Clear Local Activity</button>
+    <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={data.historyEnabled} onChange={e => { if (!e.target.checked) { try { localStorage.removeItem('cricketiq-recent-searches-v1') } catch { /* optional storage */ } } set({historyEnabled: e.target.checked, ...(!e.target.checked && {recent: [], reading: []})}) }}/> Remember recently opened games, reading progress and searches on this device</label>
+    <button type="button" className="auction-button self-start" onClick={() => { try { localStorage.removeItem('cricketiq-recent-searches-v1') } catch { /* optional storage */ } set({ recent: [], reading: [] }) }}>Clear Local Activity</button>
   </section>
 }
 export function GameHistoryTracker() {

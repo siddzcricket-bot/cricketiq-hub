@@ -376,7 +376,7 @@ body {
 
 /* Use a single compact row at desktop widths, including the longest
    (signed-in admin) navigation. Below this width keep just logo + Menu. */
-@media (min-width: 1200px) {
+@media (min-width: 1350px) {
   .cricket-nav-menu {
     flex: 1;
     min-width: 0;

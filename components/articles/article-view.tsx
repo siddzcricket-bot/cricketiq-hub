@@ -1,3 +1,4 @@
+import ReadingControls from './reading-controls'
 import { ReaderTracker } from '@/components/personalization/experience'
 import { readSettings } from '@/features/articles/editorial-blocks'
 import { articleBlocks } from '@/features/articles/social-embeds'
@@ -93,13 +94,14 @@ export default async function ArticleView({ params }: { params: Promise<{ slug: 
       )}
       <hr className="my-6 border-navy-700" />
 
-      <ArticleBody markdown={article.body} promoteGames />
+      <ReadingControls />
+      <div className="reading-content"><ArticleBody markdown={article.body} promoteGames /></div>
 
       <hr className="my-6 border-navy-700" />
       <ShareLinks title={article.title} slug={article.slug} />
 
       {related.length > 0 && (
-        <section aria-labelledby="related-heading" className="mt-14">
+        <section aria-labelledby="related-heading" className="reading-related mt-14">
           <h2 id="related-heading" className="mb-5 text-2xl font-bold">
             Related Articles
           </h2>
