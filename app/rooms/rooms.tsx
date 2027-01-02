@@ -26,10 +26,12 @@ const errorText = (e: unknown) => (e instanceof Error ? e.message : String(e))
 const roomPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 
 export default function Rooms({
+  initialKind,
   initialRoom = '',
   initialCode = '',
   projector = false,
 }: {
+  initialKind?: 'auction' | 'tournament'
   initialRoom?: string
   initialCode?: string
   projector?: boolean
@@ -37,7 +39,7 @@ export default function Rooms({
   const [id, setId] = useState('')
   const [join, setJoin] = useState(initialCode)
   const [name, setName] = useState('')
-  const [kind, setKind] = useState('auction')
+  const [kind, setKind] = useState<string>(initialKind ?? 'auction')
   const [visibility, setVisibility] = useState('public')
   const [schedule, setSchedule] = useState('')
   const [inviteHours, setInviteHours] = useState(168)
@@ -53,40 +55,53 @@ export default function Rooms({
   const readCounter = useRef(0)
   const busyRef = useRef(false)
   const browser = useRef<ReturnType<typeof createBrowserSupabase> | null>(null)
-  const refresh = useCallback(async (roomId: string) => {
-    if (!roomId || currentId.current !== roomId) return false
-    const seq = ++readCounter.current
-    try {
-      // Realtime triggers immediate reads; the same protected RPC is also used
-      // for polling and server-action fallback on an unstable connection.
-      let next: RoomSnapshot
-      if (browser.current) {
-        const { data, error } = await browser.current.rpc('read_cricket_room_v2', { p_id: roomId })
-        if (error) throw Error(error.message)
-        next = data as RoomSnapshot
-      } else next = await readRoom(roomId)
-      if (currentId.current !== roomId || seq !== readCounter.current) return false
-      if (
-        latest.current?.room &&
-        next.room &&
-        Number(next.room.version) < Number(latest.current.room.version)
-      )
-        return false
-      latest.current = next
-      setSnapshot(next)
-      return true
-    } catch (e) {
-      if (currentId.current === roomId && seq === readCounter.current) {
-        const message = errorText(e)
-        setError(message)
-        if (/private room|access denied|room not found/i.test(message)) {
-          latest.current = null
+  const refresh = useCallback(
+    async (roomId: string) => {
+      if (!roomId || currentId.current !== roomId) return false
+      const seq = ++readCounter.current
+      try {
+        // Realtime triggers immediate reads; the same protected RPC is also used
+        // for polling and server-action fallback on an unstable connection.
+        let next: RoomSnapshot
+        if (browser.current) {
+          const { data, error } = await browser.current.rpc('read_cricket_room_v2', {
+            p_id: roomId,
+          })
+          if (error) throw Error(error.message)
+          next = data as RoomSnapshot
+        } else next = await readRoom(roomId)
+        if (currentId.current !== roomId || seq !== readCounter.current) return false
+        if (
+          latest.current?.room &&
+          next.room &&
+          Number(next.room.version) < Number(latest.current.room.version)
+        )
+          return false
+        if (initialKind && next.room && next.room.kind !== initialKind) {
+          setError('This room belongs to a different game.')
           setSnapshot(null)
+          setId('')
+          currentId.current = ''
+          if (!projector) window.history.replaceState(null, '', '/rooms?kind=' + initialKind)
+          return false
         }
+        latest.current = next
+        setSnapshot(next)
+        return true
+      } catch (e) {
+        if (currentId.current === roomId && seq === readCounter.current) {
+          const message = errorText(e)
+          setError(message)
+          if (/private room|access denied|room not found/i.test(message)) {
+            latest.current = null
+            setSnapshot(null)
+          }
+        }
+        return false
       }
-      return false
-    }
-  }, [])
+    },
+    [initialKind, projector],
+  )
   const enter = useCallback(
     (roomId: string) => {
       currentId.current = roomId
@@ -98,14 +113,18 @@ export default function Rooms({
       if (!projector) {
         try {
           localStorage.setItem('cricketiq-current-room', roomId)
-          window.history.replaceState(null, '', '/rooms?room=' + roomId)
+          window.history.replaceState(
+            null,
+            '',
+            '/rooms?' + (initialKind ? 'kind=' + initialKind + '&' : '') + 'room=' + roomId,
+          )
         } catch {
           /* Storage is optional. */
         }
       }
       void refresh(roomId)
     },
-    [projector, refresh],
+    [projector, refresh, initialKind],
   )
   const joinByCode = useCallback(
     async (code: string) => {
@@ -114,6 +133,11 @@ export default function Rooms({
       setBusy(true)
       setError('')
       try {
+        if (initialKind === 'tournament') {
+          if (!roomPattern.test(code.trim())) throw Error('Enter the full tournament room ID.')
+          enter(code.trim())
+          return
+        }
         const result = await joinRoom(code.trim())
         enter(result.id)
       } catch (e) {
@@ -123,7 +147,7 @@ export default function Rooms({
         setBusy(false)
       }
     },
-    [enter],
+    [enter, initialKind],
   )
   useEffect(() => {
     let active = true
@@ -136,7 +160,7 @@ export default function Rooms({
       if (!active) return
       if (initialRoom && roomPattern.test(initialRoom)) enter(initialRoom)
       else if (initialCode) void joinByCode(initialCode)
-      else if (!projector) {
+      else if (!projector && !initialKind) {
         try {
           const stored = localStorage.getItem('cricketiq-current-room')
           if (stored && roomPattern.test(stored)) enter(stored)
@@ -146,7 +170,7 @@ export default function Rooms({
       }
       void listRooms()
         .then((data) => {
-          if (active) setRecent(data)
+          if (active) setRecent(data.filter((r) => !initialKind || r.kind === initialKind))
         })
         .catch(() => {})
     }, 0)
@@ -154,7 +178,7 @@ export default function Rooms({
       active = false
       clearTimeout(timer)
     }
-  }, [initialRoom, initialCode, projector, enter, joinByCode])
+  }, [initialRoom, initialCode, projector, enter, joinByCode, initialKind])
   useEffect(() => {
     if (!id) return
     const client = browser.current
@@ -274,7 +298,7 @@ export default function Rooms({
     setJoin('')
     try {
       localStorage.removeItem('cricketiq-current-room')
-      window.history.replaceState(null, '', '/rooms')
+      window.history.replaceState(null, '', initialKind ? '/rooms?kind=' + initialKind : '/rooms')
     } catch {}
     void listRooms()
       .then(setRecent)
@@ -282,7 +306,9 @@ export default function Rooms({
   }
   async function copyRoom() {
     try {
-      await navigator.clipboard.writeText(window.location.origin + '/rooms?room=' + id)
+      await navigator.clipboard.writeText(
+        window.location.origin + '/rooms?kind=' + (snapshot?.room?.kind ?? kind) + '&room=' + id,
+      )
       setCopied(true)
       setTimeout(() => setCopied(false), 1500)
     } catch {
@@ -300,7 +326,13 @@ export default function Rooms({
                 className="ml-2 font-bold cricket-inline-action"
                 href={
                   '/login?next=' +
-                  encodeURIComponent(join.trim() ? '/rooms?code=' + join.trim() : '/rooms')
+                  encodeURIComponent(
+                    '/rooms?' +
+                      new URLSearchParams({
+                        ...(initialKind && { kind: initialKind }),
+                        ...(join.trim() && { code: join.trim() }),
+                      }),
+                  )
                 }
               >
                 Sign in and return to rooms
@@ -342,23 +374,27 @@ export default function Rooms({
               <input
                 required
                 maxLength={100}
-                placeholder="e.g. Premier League Auction"
+                placeholder={
+                  kind === 'tournament' ? 'e.g. Weekend League' : 'e.g. Premier League Auction'
+                }
                 className={field + ' mt-1 block w-full'}
                 value={name}
                 onChange={(e) => setName(e.target.value)}
               />
             </label>
-            <label className="block text-sm text-ink-400">
-              Room Type
-              <select
-                className={field + ' mt-1 block w-full'}
-                value={kind}
-                onChange={(e) => setKind(e.target.value)}
-              >
-                <option value="auction">Auction</option>
-                <option value="tournament">Tournament</option>
-              </select>
-            </label>
+            {!initialKind && (
+              <label className="block text-sm text-ink-400">
+                Room Type
+                <select
+                  className={field + ' mt-1 block w-full'}
+                  value={kind}
+                  onChange={(e) => setKind(e.target.value)}
+                >
+                  <option value="auction">Auction</option>
+                  <option value="tournament">Tournament</option>
+                </select>
+              </label>
+            )}
             {kind === 'auction' && (
               <>
                 <label className="block text-sm text-ink-400">
@@ -401,21 +437,24 @@ export default function Rooms({
             </button>
           </form>
           <form
-            className={panel + ' space-y-4'}
+            id="join"
+            className={panel + ' scroll-mt-24 space-y-4'}
             onSubmit={(e) => {
               e.preventDefault()
               void joinByCode(join)
             }}
           >
             <h2 className="flex items-center gap-2 text-xl font-bold">
-              <Users size={22} className="text-blue-400" /> Join or Watch an Auction
+              <Users size={22} className="text-blue-400" />{' '}
+              {kind === 'tournament' ? 'Follow a Tournament' : 'Join or Watch an Auction'}
             </h2>
             <p className="text-sm text-ink-400">
-              Enter the invitation code shared by the Auctioneer. Public room IDs can also be
-              watched without bidding privileges.
+              {kind === 'tournament'
+                ? 'Enter the tournament room ID shared by the host.'
+                : 'Enter the auctioneer’s invitation code or a public room ID.'}
             </p>
             <label className="block text-sm text-ink-400">
-              Invitation Code or Room ID
+              {initialKind === 'tournament' ? 'Tournament Room ID' : 'Invitation Code or Room ID'}
               <input
                 required
                 className={field + ' mt-1 block w-full'}
@@ -513,7 +552,9 @@ export default function Rooms({
                   <h2 className="text-2xl font-extrabold sm:text-3xl">{snapshot.room.name}</h2>
                   <p className="text-sm capitalize text-ink-400">
                     {snapshot.host
-                      ? 'Auctioneer / Host'
+                      ? snapshot.room.kind === 'tournament'
+                        ? 'Tournament Host'
+                        : 'Auctioneer / Host'
                       : snapshot.member?.role.replaceAll('-', ' ') || 'Spectator'}{' '}
                     {snapshot.member?.team ? ' · ' + snapshot.member.team : ''} ·{' '}
                     {snapshot.room.visibility}
@@ -548,16 +589,18 @@ export default function Rooms({
           )}
           {snapshot.room.kind === 'auction' ? (
             <>
-            {!projector && (snapshot.host || snapshot.member) && <AuctionRoomChat key={id} scope="manual" roomId={id} />}
-            <AuctionDesk
-              key={id}
-              snapshot={snapshot}
-              busy={busy}
-              act={act}
-              teamAct={teamAct}
-              fail={setError}
-              projector={projector}
-            />
+              {!projector && (snapshot.host || snapshot.member) && (
+                <AuctionRoomChat key={id} scope="manual" roomId={id} />
+              )}
+              <AuctionDesk
+                key={id}
+                snapshot={snapshot}
+                busy={busy}
+                act={act}
+                teamAct={teamAct}
+                fail={setError}
+                projector={projector}
+              />
             </>
           ) : (
             <TournamentDesk

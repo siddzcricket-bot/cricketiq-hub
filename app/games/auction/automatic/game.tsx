@@ -191,8 +191,8 @@ export default function AutomaticGame({
   if (!id)
     return (
       <div className="space-y-4">
-        <header className="cricket-hero rounded-2xl p-6">
-          <h1 className="text-4xl font-black">Automatic IPL Auction</h1>
+        <header className="premium-home-hero rounded-2xl p-5">
+          <h1 className="text-2xl font-black sm:text-3xl">Automatic IPL Auction</h1>
           <p className="text-ink-400">
             Choose a franchise. Computer-controlled teams and an automatic auctioneer run every lot.
           </p>
@@ -201,41 +201,42 @@ export default function AutomaticGame({
         <div className="grid gap-4 md:grid-cols-2">
           <section className={panel + ' space-y-3'}>
             <h2 className="text-xl font-bold">New Game</h2>
-            <label className="block text-sm">
-              Mode
-              <select
-                className={field + ' block w-full'}
-                value={mode}
-                onChange={(e) => setMode(e.target.value as 'solo' | 'multi')}
-              >
-                <option value="solo">Single Player vs Bots</option>
-                <option value="multi">Multiplayer vs Bots</option>
-              </select>
-            </label>
-            <label className="block text-sm">
-              Your Franchise
-              <select
-                className={field + ' block w-full'}
-                value={team}
-                onChange={(e) => setTeam(e.target.value)}
-              >
-                {IPL_TEAMS.map((t) => (
-                  <option key={t}>{t}</option>
-                ))}
-              </select>
-            </label>
-            <label className="block text-sm">
-              Difficulty
-              <select
-                className={field + ' block w-full'}
-                value={difficulty}
-                onChange={(e) => setDifficulty(e.target.value)}
-              >
-                {['easy', 'medium', 'hard'].map((t) => (
-                  <option key={t}>{t}</option>
-                ))}
-              </select>
-            </label>
+            {[
+              {
+                label: 'Mode',
+                options: ['solo', 'multi'],
+                selected: mode,
+                choose: (v: string) => setMode(v === 'solo' ? 'solo' : 'multi'),
+              },
+              { label: 'Your Franchise', options: IPL_TEAMS, selected: team, choose: setTeam },
+              {
+                label: 'Difficulty',
+                options: ['easy', 'medium', 'hard'],
+                selected: difficulty,
+                choose: setDifficulty,
+              },
+            ].map(({ label, options, selected, choose }) => (
+              <fieldset key={label}>
+                <legend className="mb-2 text-sm font-bold">{label}</legend>
+                <div className="flex flex-wrap gap-2">
+                  {options.map((value) => (
+                    <button
+                      key={value}
+                      type="button"
+                      aria-pressed={selected === value}
+                      className="quiz-length min-h-11 flex-auto rounded-xl border px-3 py-2 text-sm font-bold capitalize"
+                      onClick={() => choose(value)}
+                    >
+                      {value === 'solo'
+                        ? 'Single Player'
+                        : value === 'multi'
+                          ? 'Multiplayer'
+                          : value}
+                    </button>
+                  ))}
+                </div>
+              </fieldset>
+            ))}
             <label className="block text-sm">
               Timer per Bid (Seconds)
               <input
@@ -351,7 +352,9 @@ export default function AutomaticGame({
           {game.members.length} human / {10 - game.members.length} computer teams
         </span>
       </header>
-      {game.mode === 'multi' && <AuctionRoomChat key={game.id} scope="automatic" roomId={game.id} />}
+      {game.mode === 'multi' && (
+        <AuctionRoomChat key={game.id} scope="automatic" roomId={game.id} />
+      )}
       <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
         <Metric label="Your Budget" value={formatMoney(myTeam?.purse ?? 0)} />
         <Metric label="Your Squad" value={squadOf(s, game.team).length + '/25'} />

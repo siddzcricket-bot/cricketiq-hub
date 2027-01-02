@@ -20,9 +20,12 @@ export default function TournamentDesk({
   act: RoomAction
   fail: (s: string) => void
 }) {
-  const [teamText, setTeamText] = useState('Team A\nTeam B\nTeam C\nTeam D')
-  const [overs, setOvers] = useState(10)
+  const [teamText, setTeamText] = useState(
+    state.tournamentTeams?.join('\n') || 'Team A\nTeam B\nTeam C\nTeam D',
+  )
+  const [overs, setOvers] = useState(state.matches?.[0]?.overs ?? 10)
   const matches = state.matches ?? []
+  const [view, setView] = useState('Fixtures')
   async function generate() {
     const teams = teamText
       .split('\n')
@@ -39,12 +42,27 @@ export default function TournamentDesk({
       fail('Invalid teams or overs')
       return false
     }
-    return act('save', { tournamentTeams: teams, matches: fixtures(teams, overs) })
+    const saved = await act('save', { tournamentTeams: teams, matches: fixtures(teams, overs) })
+    if (saved) setView('Fixtures')
+    return saved
   }
   return (
     <div className="space-y-4">
+      <nav className="flex flex-wrap gap-2" aria-label="Tournament Views">
+        {['Fixtures', 'Points Table', ...(host ? ['Setup'] : [])].map((label) => (
+          <button
+            key={label}
+            aria-pressed={view === label}
+            onClick={() => setView(label)}
+            className="quiz-length min-h-11 rounded-xl border px-4 text-sm font-bold"
+          >
+            {label}
+          </button>
+        ))}
+      </nav>
+      {!matches.length && !host && <p>Waiting for the host to publish fixtures.</p>}
       {host && (
-        <section className={panel + ' space-y-2'}>
+        <section hidden={matches.length > 0 && view !== 'Setup'} className={panel + ' space-y-2'}>
           <h2 className="font-bold">Tournament Fixtures</h2>
           <textarea
             className={field + ' block w-full'}
@@ -80,7 +98,10 @@ export default function TournamentDesk({
           )}
         </section>
       )}
-      <div className="overflow-auto rounded-xl border border-navy-700">
+      <div
+        hidden={view !== 'Points Table'}
+        className="overflow-auto rounded-xl border border-navy-700"
+      >
         <table className="w-full text-left text-sm">
           <thead className="bg-navy-800">
             <tr>
@@ -105,10 +126,10 @@ export default function TournamentDesk({
         </table>
       </div>
       {matches.map((m) => (
-        <section key={m.id} className={panel}>
-          <h3 className="font-bold">
-            {m.home} Vs {m.away}
-          </h3>
+        <details hidden={view !== 'Fixtures'} key={m.id} className={panel}>
+          <summary className="cursor-pointer font-bold">
+            {m.home} vs {m.away} · {m.status} · {m.first?.runs ?? '—'} / {m.second?.runs ?? '—'}
+          </summary>
           <p className="text-sm text-ink-400">
             {m.date} {m.venue} · {m.status}
           </p>
@@ -172,7 +193,7 @@ export default function TournamentDesk({
               </button>
             </form>
           )}
-        </section>
+        </details>
       ))}
     </div>
   )

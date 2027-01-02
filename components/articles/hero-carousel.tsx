@@ -11,6 +11,23 @@ export type HeroSlide = {
   image?: string | null
 }
 export default function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
+  // Keep the same slide count and initial markup during hydration.
+  const [hub, setHub] = useState(false)
+  useEffect(() => {
+    if (navigator.userAgent.includes('CricketIQHub/')) setHub(true)
+  }, [])
+  if (hub)
+    slides = slides.map((slide) =>
+      slide.href === '/games/auction'
+        ? {
+            label: 'Tournament Manager',
+            title: 'Organise your own league',
+            summary: 'Plan fixtures, record results and follow the points table.',
+            meta: 'Explore Tournaments',
+            href: '/tournaments',
+          }
+        : slide,
+    )
   const [index, setIndex] = useState(0)
   const [hover, setHover] = useState(false)
   const [paused, setPaused] = useState(false)
@@ -74,10 +91,12 @@ export default function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
                 loading={i === 0 ? 'eager' : 'lazy'}
               />
             )}
-            <span className={
+            <span
+              className={
                 'w-fit rounded-full px-3 py-1 text-xs font-semibold ' +
                 (slide.image ? 'premium-slide-label' : 'bg-blue-500/20 text-blue-400')
-              }>
+              }
+            >
               {slide.label}
             </span>
             <h2 className="mt-4 line-clamp-3 text-2xl font-bold leading-snug sm:text-3xl">
@@ -86,7 +105,11 @@ export default function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
             <p className={'mt-3 line-clamp-3 ' + (slide.image ? 'text-white/85' : 'text-ink-400')}>
               {slide.summary}
             </p>
-            <p className={'mt-5 line-clamp-1 text-sm ' + (slide.image ? 'text-white/75' : 'text-ink-400')}>
+            <p
+              className={
+                'mt-5 line-clamp-1 text-sm ' + (slide.image ? 'text-white/75' : 'text-ink-400')
+              }
+            >
               {slide.meta}
             </p>
           </Link>

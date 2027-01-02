@@ -26,7 +26,8 @@ const initial: Data = {
   tie: 1,
   nr: 1,
 }
-const field = 'rounded border border-navy-700 bg-navy-800 p-2'
+const field =
+  'auction-field min-h-11 max-w-full rounded-xl border border-navy-700 bg-navy-800 px-3 py-2'
 
 // Manage fixtures, results and browser-local persistence for a single device.
 export default function Tournament() {
@@ -35,6 +36,7 @@ export default function Tournament() {
   const [data, setData] = useState<Data>(initial)
   const [names, setNames] = useState('')
   const [quota, setQuota] = useState(10)
+  const [tab, setTab] = useState('setup')
   const [notice, setNotice] = useState('')
   function save(d: Data) {
     setData(d)
@@ -60,18 +62,26 @@ export default function Tournament() {
     <div className="space-y-6">
       {confirmation}
 
-      <p className="text-ink-400">
-        Single-device tournament workspace. Save locally or export a backup. No live public sharing
-        yet.
-      </p>
+      <div>
+        <h2 className="text-xl font-bold">Local League</h2>
+        <p className="mt-1 text-sm text-ink-400">
+          Saved on this device. Export a backup to keep a copy.
+        </p>
+      </div>
       <div className="flex flex-wrap gap-2">
         <button
           className={field}
           onClick={() => {
             try {
               const raw = localStorage.getItem('cricketiq-tournament')
-              if (raw) setData(JSON.parse(raw))
-              else setNotice('No tournament has been saved in this browser.')
+              if (raw) {
+                const saved = JSON.parse(raw) as Data
+                setData(saved)
+                setNames(saved.teams.join('\n'))
+                setQuota(saved.matches[0]?.overs ?? 10)
+                setTab(saved.matches.length ? 'fixtures' : 'setup')
+                setNotice('Saved tournament loaded.')
+              } else setNotice('No tournament has been saved in this browser.')
             } catch {
               setNotice('Unable to load saved tournament')
             }
@@ -83,7 +93,27 @@ export default function Tournament() {
           Export Backup
         </button>
       </div>
-      <section className="space-y-3 rounded-xl border border-navy-700 bg-navy-900 p-5">
+      <nav aria-label="Local League" className="flex flex-wrap gap-2">
+        {[
+          ['setup', 'Setup'],
+          ['fixtures', 'Fixtures'],
+          ['standings', 'Points Table'],
+        ].map(([key, label]) => (
+          <button
+            key={key}
+            className="quiz-length rounded-xl border px-4 py-2 text-sm font-bold disabled:opacity-50"
+            aria-pressed={tab === key}
+            disabled={key !== 'setup' && !data.matches.length}
+            onClick={() => setTab(key)}
+          >
+            {label}
+          </button>
+        ))}
+      </nav>
+      <section
+        hidden={tab !== 'setup'}
+        className="space-y-3 rounded-xl border border-navy-700 bg-navy-900 p-5"
+      >
         <h2 className="text-xl font-bold">Tournament Setup</h2>
         <input
           aria-label="Tournament Name"
@@ -109,7 +139,7 @@ export default function Tournament() {
           />
         </label>
         <button
-          className="block rounded bg-blue-500 p-3 text-white"
+          className="premium-cta"
           onClick={async () => {
             const teams = names
               .split('\n')
@@ -136,6 +166,7 @@ export default function Tournament() {
             )
               return
             save({ ...data, teams, matches: fixtures(teams, quota) })
+            setTab('fixtures')
             setNotice('Fixtures generated')
           }}
         >
@@ -157,7 +188,10 @@ export default function Tournament() {
         </div>
       </section>
       {notice && <p role="status">{notice}</p>}
-      <section className="overflow-x-auto rounded-xl border border-navy-700 bg-navy-900 p-4">
+      <section
+        hidden={tab !== 'standings'}
+        className="overflow-x-auto rounded-xl border border-navy-700 bg-navy-900 p-4"
+      >
         <h2 className="text-xl font-bold">{data.name} · Points Table</h2>
         <table className="w-full text-left text-sm">
           <thead>
@@ -191,16 +225,16 @@ export default function Tournament() {
           </tbody>
         </table>
       </section>
-      <section className="space-y-3">
+      <section hidden={tab !== 'fixtures'} className="space-y-3">
         <h2 className="text-xl font-bold">Fixtures & Innings Scorecards</h2>
         {data.matches.map((m) => (
-          <article key={m.id} className="rounded-xl border border-navy-700 bg-navy-900 p-4">
-            <p className="text-sm text-orange-400">
-              {m.id} · {m.overs} overs · {m.status}
-            </p>
-            <h3 className="text-lg font-bold">
-              {m.home} Vs {m.away}
-            </h3>
+          <details key={m.id} className="rounded-xl border border-navy-700 bg-navy-900 p-4">
+            <summary className="cursor-pointer font-bold">
+              {m.home} vs {m.away}{' '}
+              <span className="text-sm text-orange-400">
+                {m.id} · {m.overs} overs · {m.status}
+              </span>
+            </summary>
             <div className="flex flex-wrap gap-2">
               <input
                 aria-label="Match Date and Time"
@@ -295,7 +329,7 @@ export default function Tournament() {
                 </button>
               </div>
             </form>
-          </article>
+          </details>
         ))}
       </section>
     </div>

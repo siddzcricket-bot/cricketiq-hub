@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
-import { ArrowRight, Gavel, RotateCcw, Users } from 'lucide-react'
+import { ArrowRight, Gavel, RotateCcw, Users, Zap, Trophy } from 'lucide-react'
 import { Metric, button, primary, field, panel } from '@/components/auction/ui'
 
 const pool = [
@@ -36,50 +36,71 @@ export default function Page() {
   }
   return (
     <div className="mx-auto max-w-5xl space-y-5 p-5">
-      <div className="cricket-hero rounded-2xl p-6 sm:p-9">
-        <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-blue-400">
-          <Gavel size={19} /> CricketIQ Auction Arena
-        </div>
-        <h1 className="mt-3 text-4xl font-black sm:text-5xl">Build Your Winning Squad</h1>
-        <p className="mt-2 max-w-2xl text-ink-400">
-          Host an IPL 2027 mock auction or create a custom local tournament auction with live teams
-          and delegated bidding permissions.
+      <header className="premium-home-hero rounded-2xl p-5">
+        <h1 className="text-2xl font-extrabold tracking-tight sm:text-3xl">Auction Simulator</h1>
+        <p className="mt-2 text-ink-400">
+          Choose a franchise, manage your purse and build a winning squad.
         </p>
-        <Link href="/rooms" className={primary + ' mt-5'}>
-          Host or join multiplayer auction <ArrowRight size={16} />
-        </Link>
-      </div>
-      <div className="grid gap-3 md:grid-cols-2">
-        <Link href="/games/auction/automatic?mode=solo" className={'interactive-card ' + panel}>
-          <h2 className="text-xl font-bold">Single Player vs Bots</h2>
-          <p className="mt-2 text-sm text-ink-400">
-            Pick a franchise and compete with nine computer-controlled teams.
-          </p>
-        </Link>
-        <Link href="/games/auction/automatic?mode=multi" className={'interactive-card ' + panel}>
-          <h2 className="text-xl font-bold">Multiplayer vs Bots</h2>
-          <p className="mt-2 text-sm text-ink-400">
-            Invite friends; the auctioneer and vacant franchises run automatically.
-          </p>
-        </Link>
-        <Link href="/rooms" className={'interactive-card ' + panel}>
-          <h2 className="flex gap-2 items-center text-xl font-bold">
-            <Users className="text-blue-400" size={20} /> IPL 2027 Preset
-          </h2>
-          <p className="mt-2 text-sm text-ink-400">
-            Preloaded players, retained squads, franchise budgets and IPL restrictions.
-          </p>
-        </Link>
-        <Link href="/rooms" className={'interactive-card ' + panel}>
-          <h2 className="flex gap-2 items-center text-xl font-bold">
-            <Gavel className="text-orange-400" size={20} /> Custom Mock Auction
-          </h2>
-          <p className="mt-2 text-sm text-ink-400">
-            Configure teams, rupees/lakhs/points, optional overseas rules and your own player list.
-          </p>
-        </Link>
-      </div>
-      <section className={panel + ' space-y-4'}>
+      </header>
+      <section className="grid gap-3 sm:grid-cols-2" aria-label="Automatic Auctions">
+        {[
+          {
+            title: 'Single Player',
+            icon: Zap,
+            mode: 'solo',
+            detail: 'Take on nine computer franchises.',
+          },
+          {
+            title: 'Play with Friends',
+            icon: Users,
+            mode: 'multi',
+            detail: 'Invite friends and let bots fill the open seats.',
+          },
+        ].map(({ title, icon: Icon, mode, detail }) => (
+          <Link
+            key={mode}
+            href={'/games/auction/automatic?mode=' + mode}
+            className={
+              (mode === 'solo' ? 'premium-quiz-card p-5' : 'premium-module flex-row') +
+              ' game-launch group flex items-center gap-4'
+            }
+          >
+            <span className="premium-module-icon">
+              <Icon size={23} />
+            </span>
+            <div className="flex-1">
+              <h2 className="text-lg font-bold">{title}</h2>
+              <p className="mt-1 text-sm text-ink-400">{detail}</p>
+            </div>
+            <ArrowRight className="game-arrow" size={18} />
+          </Link>
+        ))}
+      </section>
+      <section className="space-y-3">
+        <h2 className="text-xl font-bold">Live Auction Rooms</h2>
+        <div className="grid gap-3 sm:grid-cols-2">
+          <Link className="premium-module game-launch group" href="/rooms?kind=auction">
+            <span className="premium-module-icon premium-module-blue">
+              <Gavel size={22} />
+            </span>
+            <h3 className="mt-3 font-bold">Host an Auction</h3>
+            <p className="mt-1 text-sm text-ink-400">
+              Choose the IPL 2027 preset or upload your own player list after creating a room.
+            </p>
+          </Link>
+          <Link className="premium-module game-launch group" href="/rooms?kind=auction#join">
+            <span className="premium-module-icon">
+              <Trophy size={22} />
+            </span>
+            <h3 className="mt-3 font-bold">Join or Watch</h3>
+            <p className="mt-1 text-sm text-ink-400">
+              Enter an invitation code or follow a public auction.
+            </p>
+          </Link>
+        </div>
+      </section>
+      <details className={panel + ' space-y-4 quiz-selector'}>
+        <summary className="cursor-pointer font-bold">Solo Practice · 8 Lots</summary>
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 className="text-xl font-bold">Solo Practice</h2>
@@ -168,7 +189,7 @@ export default function Page() {
           ))}
         </div>
         {!squad.length && <p className="text-sm text-ink-400">No purchases yet.</p>}
-      </section>
+      </details>
     </div>
   )
 }
